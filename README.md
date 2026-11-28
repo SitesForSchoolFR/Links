@@ -28,7 +28,7 @@ Na coleção, o coração ao lado de cada endereço adiciona ou remove o favorit
 
 A estação oferece quizzes de matemática, português e ciências, seleção de ano, pontuação, pesquisa dos conteúdos da área de estudos e personagens fictícios identificados como tal. Português e ciências compartilham exercícios por etapa escolar; matemática tem exercícios específicos por ano. As preferências de ano e matéria ficam no navegador, mas não alteram o modo inicial de estudos.
 
-Na aba Pesquisar, enviar exatamente `Obrigado, Ryan` abre a coleção. **Esse atalho não é uma senha de segurança**: o código da página é público e executa no navegador. `Shift + A + Y` alterna os modos; `Shift + A + P` abre a coleção. O tema minimalista preto e branco é fixo em ambos os modos.
+Na aba Pesquisar, enviar exatamente `Obrigado, Ryan` abre a coleção. **Esse atalho não é uma senha de segurança**: o código da página é público e executa no navegador. `Shift + A + Y` alterna os modos; `Shift + A + P` abre a coleção. O tema minimalista claro é fixo em ambos os modos.
 
 Em dispositivos com mouse, um cursor personalizado substitui temporariamente o ponteiro nativo, com um anel que o segue e reage ao clique. O ponteiro nativo volta quando o mouse sai da página ou se o JavaScript estiver desativado. A preferência de movimento reduzido é respeitada.
 
@@ -42,8 +42,8 @@ Com Node.js 18 ou superior, execute `npm ci` e `npm test`. As dependências são
 
 Quando o usuário informar nomes para novas coleções, use exatamente esses nomes; não substitua por apelidos ou nomes semelhantes sem uma solicitação explícita.
 
-A aba **Novos** mostra as coleções marcadas em `RECENT_COLLECTIONS`, sem removê-las das abas originais. A lista é mantida manualmente: quando coleções forem adicionadas ou retiradas, informe essa mudança ao usuário; não há prazo automático de expiração.
+A aba **Novos** mostra as coleções que recebem links enviados pelo usuário, sem removê-las das abas originais. Ao incluir novos lotes, marque suas coleções como recentes e avise o usuário quando uma coleção entrar ou sair de Novos. A idade não remove esses links de Novos.
 
-A aba **Antigos** reúne endereços com data confirmada em `DATED_LINK_BATCHES` ao completarem dois meses calendários, usando a data local do navegador. `OLD_LINKS` também permite registrar exceções de idade confirmada sem data exata. Links antigos são omitidos da aba Novos, mas permanecem nas categorias originais; não se presume a idade dos demais endereços. A aba **Unblocker** usa `UNBLOCKER_COLLECTIONS`, uma classificação não verificada.
+A aba **Antigos** reúne endereços com data confirmada em `DATED_LINK_BATCHES` ao completarem dois meses calendários, usando a data local do navegador. `OLD_LINKS` também permite registrar exceções de idade confirmada sem data exata. Links datados podem aparecer simultaneamente em Novos e Antigos e permanecem nas categorias originais; não se presume a idade dos demais endereços. A aba **Unblocker** usa `UNBLOCKER_COLLECTIONS`, uma classificação não verificada.
 
 A página de estudos inclui uma calculadora local. O modo Difficult oferece operações científicas (incluindo trigonometria em graus); desativá-lo retorna ao modo padrão e limpa o visor. No modo Difficult, digitar exatamente `6700` e pressionar `=` abre a coleção. Como o código é público, esse atalho não é uma senha de segurança.
