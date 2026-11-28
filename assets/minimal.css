@@ -1,8 +1,8 @@
 /* Visual monocromático permanente em ambos os modos. */
-html[data-theme="minimal"] { background:#080808; color-scheme:dark; }
-html[data-theme="minimal"] body { background:#080808; }
+html[data-theme="minimal"] { background:#f7f7f7; color-scheme:light; }
+html[data-theme="minimal"] body { background:#f7f7f7; }
 html[data-theme="minimal"] #study,
-html[data-theme="minimal"] #links-site { filter:grayscale(1) invert(1); }
+html[data-theme="minimal"] #links-site { filter:grayscale(1); }
 html[data-theme="minimal"] #study .study-welcome-art,
 html[data-theme="minimal"] #links-site .hero-art,
 html[data-theme="minimal"] #links-site .hero:before,
@@ -20,10 +20,10 @@ html[data-theme="minimal"] :is(.hero,.study-welcome,.card,.study-panel,.subject-
 html[data-theme="minimal"] :is(.card,.subject-card):hover { transform:none; animation:none; box-shadow:none; }
 html[data-theme="minimal"] :is(button,a,input,select,textarea,summary):focus-visible { outline:3px solid #777; outline-offset:3px; }
 @media (pointer:fine) {
-  html[data-theme="minimal"] .cursor-pointer { width:10px; height:10px; background:#fff; border:1px solid #111; border-radius:50%; }
-  html[data-theme="minimal"] .cursor-ring span { border-color:#fff; background:transparent; box-shadow:0 0 0 1px #111; }
-  html[data-theme="minimal"] .cursor-ring.is-interactive span { border-color:#fff; background:#ffffff20; }
-  html[data-theme="minimal"] .cursor-ring.is-pressed span { border-color:#fff; background:#ffffff55; }
+  html[data-theme="minimal"] .cursor-pointer { width:10px; height:10px; background:#111; border:1px solid #fff; border-radius:50%; }
+  html[data-theme="minimal"] .cursor-ring span { border-color:#111; background:transparent; box-shadow:0 0 0 1px #fff; }
+  html[data-theme="minimal"] .cursor-ring.is-interactive span { border-color:#111; background:#11111120; }
+  html[data-theme="minimal"] .cursor-ring.is-pressed span { border-color:#111; background:#11111155; }
 }
 
 /* Movimentos discretos, sem alterar o layout, com respeito a movimento reduzido. */
@@ -33,8 +33,7 @@ html[data-theme="minimal"] :is(button,a,input,select,textarea,summary):focus-vis
   html[data-theme="minimal"] :is(button, .hero-button, .roulette-open):not(:disabled):active { transform:translateY(0) scale(.98); }
 }
 
-/* Mantém a marca legível contra o cabeçalho escuro após a inversão. */
-html[data-theme="minimal"] :is(.brand-logo,.study-brand-logo) { filter:invert(1); }
+/* A marca original escura mantém contraste com o cabeçalho claro. */
 .language-control { position:fixed; z-index:1000; right:16px; bottom:16px; font: 14px system-ui,sans-serif; }
 .language-control > button { border:1px solid #aaa; border-radius:30px; background:#fff; color:#171717; padding:10px 15px; box-shadow:0 5px 20px #0002; cursor:pointer; }
 .language-menu { position:absolute; bottom:52px; right:0; width:min(340px,calc(100vw - 32px)); padding:18px; background:#fff; color:#171717; border:1px solid #ddd; border-radius:18px; box-shadow:0 15px 45px #0003; }
@@ -50,3 +49,7 @@ html[data-theme="minimal"] :is(.brand-logo,.study-brand-logo) { filter:invert(1)
 @media (prefers-reduced-motion:reduce) { .language-flags button { animation:none; } }
 
 .language-menu .language-note { font-size:11px; line-height:1.4; font-weight:400; color:#555; }
+/* No tema claro, texto secundário continua legível em fundos claros. */
+html[data-theme="minimal"] :is(.study-welcome-copy>p:not(.study-pill),.study-welcome-note,.study-benefits small,.study-section-title p,.tool-heading p,.tool-status,.study-muted,.progress-label,.study-site-footer,.intro,.results,.roulette p,.notice p,.card li a) { color:#515151; }
+html[data-theme="minimal"] :is(.filters button,.card summary,.tag,.eyebrow,.study-kicker,.subject-tag,.subject-link) { color:#494949; }
+html[data-theme="minimal"] :is(.study-page,.shell) { color:#222; }

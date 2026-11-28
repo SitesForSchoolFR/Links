@@ -433,6 +433,8 @@ test('tema minimalista é permanente e não contém imagens da série', () => {
     assert.doesNotMatch(load('index.html'), /mentalista/i);
     assert.doesNotMatch(load('assets/minimal.css'), /mentalista/i);
     assert.match(load('assets/minimal.css'), /prefers-reduced-motion:no-preference/);
+    assert.match(load('assets/minimal.css'), /color-scheme:light/);
+    assert.doesNotMatch(load('assets/minimal.css'), /filter:grayscale\(1\) invert\(1\)/);
     assert.ok(d.querySelector('.cursor-pointer'));
     assert.ok(d.querySelector('.cursor-ring'));
   } finally { dom.window.close(); }
@@ -518,7 +520,7 @@ test('aba Novos mostra as coleções recentes sem duplicá-las no catálogo', ()
     button.click();
     assert.equal(button.getAttribute('aria-pressed'), 'true');
     const names = [...d.querySelectorAll('#grid .card h3')].map(item => item.textContent);
-    assert.deepEqual(names, ['Rammerhead', 'Other Links', 'Bull33', 'LuminalOS', 'Edu Rocks', 'WeSlack', 'Luna', 'Void', 'CatClass', 'Cat4z', 'YukiEDU', 'GGR', 'CalcSolver']);
+    assert.deepEqual(names, ['Tung Tung', 'StudyHub', 'Triple T HD', 'Cherri', 'Fern', 'Strawberri', 'Rammerhead', 'Other Links', 'Bull33', 'LuminalOS', 'Edu Rocks', 'WeSlack', 'Luna', 'Void', 'CatClass', 'Cat4z', 'YukiEDU', 'GGR', 'CalcSolver', 'Vale']);
     assert.equal(new Set(names).size, names.length);
     const oldTab = [...d.querySelectorAll('#filters button')].find(item => item.textContent === 'Mais links');
     oldTab.click();
@@ -622,6 +624,9 @@ test('abas prioritárias e Antigos por endereço confirmado', async () => {
     search.dispatchEvent(new w.Event('input'));
     buttons[0].click();
     assert.ok([...d.querySelectorAll('#grid h3')].some(h => h.textContent === 'Other Links'));
+    search.value = 'readinghelpsyouthink.ignorelist.com';
+    search.dispatchEvent(new w.Event('input'));
+    assert.ok([...d.querySelectorAll('#grid li a')].some(a => a.href === 'https://readinghelpsyouthink.ignorelist.com/'));
   } finally { dom.window.close(); }
 });
 
@@ -664,4 +669,22 @@ test('calculadora Difficult abre a coleção somente com entrada exata', () => {
     assert.equal(d.querySelector('#links-site').hidden, false);
     assert.equal(d.querySelector('#study').hidden, true);
   } finally { dom.window.close(); }
+});
+
+test('lotes enviados permanecem em Novos mesmo quando datados antigos', () => {
+  const data = vm.runInNewContext(load('assets/links.js') + '\n({ groups: LINK_GROUPS, isOldLink })');
+  for (const [category, name, url] of [
+    ['Estudos','Tung Tung','https://kaydes.cfd/'],
+    ['Estudos','StudyHub','https://stdyhb.jurematoz.com/'],
+    ['Mais links','Strawberri','https://strawberri.lol/'],
+    ['Mais links','Fern','https://ferndc.s3.amazonaws.com/index.html'],
+    ['Mais links','Cherri','https://chrisets.s3.amazonaws.com/index.html'],
+    ['Mais links','Vale','http://vale5.tbt.mx/'],
+    ['Filmes e séries','Triple T HD','https://triple.nondestructivetesting.ca/']
+  ]) {
+    const group = data.groups.find(g => g.category === category && g.name === name);
+    assert.ok(group?.recent, name);
+    assert.ok(group.links.includes(url), url);
+  }
+  assert.equal(data.isOldLink('https://kaydes.cfd/',new Date(2026,10,14)),true);
 });

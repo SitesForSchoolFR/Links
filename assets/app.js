@@ -38,7 +38,7 @@ function render() {
     if (category === 'IA' && group.aiVerified !== true && group.aiConfirmed !== true) continue;
     if (category === 'Unblocker' && !UNBLOCKER_COLLECTIONS.has(`${group.category}|${group.name}`)) continue;
     if (category !== 'Todos' && category !== 'Favoritos' && category !== 'Novos' && category !== 'IA' && category !== 'Unblocker' && category !== 'Antigos' && group.category !== category) continue;
-    const eligible = category === 'Antigos' ? group.urls.filter(url => isOldLink(url)) : category === 'Novos' ? group.urls.filter(url => !isOldLink(url)) : group.urls;
+    const eligible = category === 'Antigos' ? group.urls.filter(url => isOldLink(url)) : group.urls;
     const matching = eligible.filter(url => (category !== 'Favoritos' || favorites.has(url)) && `${group.name} ${group.category} ${url}`.toLocaleLowerCase('pt-BR').includes(query));
     if (!matching.length) continue;
     count++;

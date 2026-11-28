@@ -1977,7 +1977,9 @@ const RECENT_COLLECTIONS = new Set([
   'Mais links|Other Links', 'Mais links|Rammerhead', 'Mais links|Edu Rocks',
   'Mais links|Luna', 'Mais links|Void', 'Mais links|WeSlack', 'Mais links|Cat4z',
   'Mais links|CatClass', 'Mais links|YukiEDU', 'Mais links|LuminalOS',
-  'Mais links|Ivy', 'Melhores|Bull33', 'Jogos|GGR', 'Estudos|CalcSolver'
+  'Mais links|Ivy', 'Melhores|Bull33', 'Jogos|GGR', 'Estudos|CalcSolver',
+  'Estudos|Tung Tung', 'Estudos|StudyHub', 'Mais links|Strawberri',
+  'Mais links|Vale', 'Mais links|Fern', 'Mais links|Cherri', 'Filmes e séries|Triple T HD'
 ]);
 const otherLinks = LINK_GROUPS.find(group => group.category === 'Mais links' && group.name === 'Other Links');
 const luminalHosts = new Set(`bbb6b099f5f6 5119ae25ef6b fc775b4a4b11 1f156cc0da7f c54726e8a5a4 b64b6d791df1 f50e6eadae16 f4d45a1c4723 10fabf77e3c8 5638846618a5 aeaf3b808dea 991bf586baed 9de40c919226 29327c102a9b 15bfdf200867 ba68562c2468 aaf2d3883468 580627468e38 3c319aa486d0 eab82eacc59b 944daf463d7a 11ff82d53350 68cdb3f69d27 d884d6bf0158 10456887ef72 8771143a15c6 cf0fcbb41c9f 8cfcd3607635 34f81f15071f 71d5d9db6dfd`.split(' '));
@@ -2209,6 +2211,7 @@ https://borri.noordware.com/`]
 const LINK_DATES = new Map();
 for (const [category, name, date, lines] of DATED_LINK_BATCHES) {
   const group = LINK_GROUPS.find(item => item.category === category && item.name === name);
+  group.recent = true; // Links recebidos entram em Novos, mesmo após dois meses.
   const existing = new Set(group.links.split('\n').map(url => /^https?:\/\//i.test(url) ? url : `https://${url}`));
   for (const url of lines.split('\n')) {
     if (!existing.has(url)) { group.links += `\n${url}`; existing.add(url); }
@@ -2272,6 +2275,7 @@ https://mathsri.krepche.com/`],
 for (const [category, name, lines] of VERIFIED_UNDATED_BATCHES) {
   let group = LINK_GROUPS.find(item => item.category === category && item.name === name);
   if (!group) { group = { category, name, links: '' }; LINK_GROUPS.push(group); }
+  group.recent = true;
   const known = new Set(group.links.split('\n').filter(Boolean).map(url => url.replace(/^https?:\/\//, '').replace(/\/$/, '')));
   for (const url of lines.split('\n')) {
     const key = url.replace(/^https?:\/\//, '').replace(/\/$/, '');
@@ -2297,6 +2301,7 @@ const FERN_CHERRI_POSTS = [
 ];
 for (const [cat, name, date, url] of FERN_CHERRI_POSTS) {
   const group = LINK_GROUPS.find(item => item.category === cat && item.name === name);
+  group.recent = true;
   const canonical = value => value.replace(/^https?:\/\//i, '').replace(/\/$/, '');
   const existing = group.links.split('\n').find(value => canonical(value) === canonical(url));
   const address = existing ? (/^https?:\/\//i.test(existing) ? existing : `https://${existing}`) : url;
