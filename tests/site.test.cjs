@@ -433,7 +433,7 @@ test('tema minimalista é permanente e não contém imagens da série', () => {
     assert.doesNotMatch(load('index.html'), /mentalista/i);
     assert.doesNotMatch(load('assets/minimal.css'), /mentalista/i);
     assert.match(load('assets/minimal.css'), /prefers-reduced-motion:no-preference/);
-    assert.match(load('assets/minimal.css'), /color-scheme:light/);
+    assert.match(load('assets/minimal.css'), /color-scheme:dark/);
     assert.doesNotMatch(load('assets/minimal.css'), /filter:grayscale\(1\) invert\(1\)/);
     assert.ok(d.querySelector('.cursor-pointer'));
     assert.ok(d.querySelector('.cursor-ring'));
