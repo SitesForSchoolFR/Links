@@ -8,8 +8,7 @@ eaglercraft.club` },
 { category:'Jogos', name:'GTA', links:`fiveplay.lol
 https://v2.fiveplay.lol/launcher.html` },
 { category:'Jogos', name:'Subway Surfers', links:`tavvkkj.xyz/venice/original` },
-{ category:'Jogos', name:'Mantle', links:`https://mantle-menu.pages.dev
-https://mantle-menu.mantleunblocked.workers.dev
+{ category:'Jogos', name:'Mantle', links:`https://mantle-menu.mantleunblocked.workers.dev
 https://sites.google.com/view/mantle-menu
 https://getmantle.pages.dev` },
 { category:'Jogos', name:'Frogies Arcade', links:`software.freedom-tw.com
@@ -85,10 +84,8 @@ aurora.yowie.me
 aurora.zubex.net
 aurora.xzolx.org
 aurora.trustpty.com
-aurora.rublconxray.com
-http://aurora.elysiumeco.net` },
-{ category:'Estudos', name:'Galaxy V7', links:`glxy.b-cdn.net/
-hope.onlyforscholarship.online/
+aurora.rublconxray.com` },
+{ category:'Estudos', name:'Galaxy V7', links:`hope.onlyforscholarship.online/
 k-12.kwgranitecountertops.com/
 math-tutoring.streetdirectory.sg/` },
 { category:'Estudos', name:'Revault', links:`learninghelp.edu.pulsaudio.ro/
@@ -163,13 +160,10 @@ jugj.scottbaptist.com/
 off.scottbaptist.com/
 voddz.scottbaptist.com/
 pjprs.scottbaptist.com/
-olaraos.s3.amazonaws.com/index.html
-s3.amazonaws.com/solaraos/index.html
 solara.trustpty.com
 solara.rublconxray.com
 s3.amazonaws.com/studycove/index.svg
 studycove.s3.amazonaws.com/index.svg
-http://solara.elysiumeco.net
 http://quizharbor.s3.amazonaws.com/index.svg
 http://quizharbor.s3.us-east-1.amazonaws.com/index.svg
 http://s3.amazonaws.com/quizharbor/index.svg
@@ -209,7 +203,6 @@ https://cdn.jsdelivr.net/gh/opiumbest/bull33/icon.svg
 http://esm.sh/gh/OpiumBest/bull33/icon.svg?raw
 https://cdn.statically.io/gh/OpiumBest/bull33@main/icon.svg
 https://opiumbull.s3.amazonaws.com/study
-https://d2460bmcqrol01.cloudfront.net/
 https://notopm.d2otav0547hwz0.amplifyapp.com/` },
 { category:'Estudos', name:'Tung Tung', links:`dd1hfh01dlqgu.cloudfront.net/
 d2zobue1t3ey6b.cloudfront.net/
@@ -225,7 +218,6 @@ tungtung.trustpty.com
 tungtung.rublconxray.com
 https://tungtung.beauty
 https://tungtung.top
-http://tungtung.elysiumeco.net
 http://s3.amazonaws.com/pinepractice/index.html
 http://s3.us-east-1.amazonaws.com/pinepractice/index.html
 http://s3-external-1.amazonaws.com/pinepractice/index.html
@@ -236,7 +228,6 @@ studyhub.trustpty.com
 studyhub.rublconxray.com
 shub.zubex.net
 shub.xzolx.org
-http://studyhub.elysiumeco.net
 http://dzbjxct0c9fxq.cloudfront.net/
 http://brightdesk.s3.us-east-1.amazonaws.com/index.html
 http://s3.amazonaws.com/brightdesk/index.html
@@ -250,8 +241,7 @@ cinera.trustpty.com` },
 { category:'Filmes e séries', name:'Triple T HD', links:`triplet.zubex.net
 triplet.xzolx.org
 triplethd.trustpty.com
-triplethd.rublconxray.com
-http://triplethd.elysiumeco.net` },
+triplethd.rublconxray.com` },
 ];
 
 LINK_GROUPS.push(
@@ -260,14 +250,7 @@ script.google.com/macros/s/AKfycbw3KzPix7iLtyJFB7eVqm2NCWhRoqSl0G38p7YeJm6KEHlET
 script.google.com/macros/s/AKfycbw3KzPix7iLtyJFB7eVqm2NCWhRoqSl0G38p7YeJm6KEHlETcuc-8jVnom69pUcwQUk/exec?id=J4JXSS9W3N
 script.google.com/macros/s/AKfycbw3KzPix7iLtyJFB7eVqm2NCWhRoqSl0G38p7YeJm6KEHlETcuc-8jVnom69pUcwQUk/exec?id=GEMXRNAA6W
 script.google.com/macros/s/AKfycbw3KzPix7iLtyJFB7eVqm2NCWhRoqSl0G38p7YeJm6KEHlETcuc-8jVnom69pUcwQUk/exec?id=HUZSGDFGGP`},
-{category:'Estudos',name:'Refract',links:`s3.us-east-2.amazonaws.com/bravemarble93/index.html
-s3.us-east-2.amazonaws.com/roughpebble80/index.html
-s3.us-east-2.amazonaws.com/cozypillow45/index.html
-s3.us-east-2.amazonaws.com/luckypebble87/index.html
-s3.us-east-2.amazonaws.com/fancymaple62/index.html
-s3.us-east-2.amazonaws.com/boldmuffin94/index.html
-s3.us-east-2.amazonaws.com/cozymaple26/index.html
-s3.us-east-2.amazonaws.com/dustylemon10/index.html`},
+{category:'Estudos',name:'Refract',links:``},
 {category:'Estudos',name:'Astral',links:`storage.googleapis.com/passedtest/index.html
 storage.googleapis.com/proxylol/index.html
 storage.googleapis.com/psatpractice/index.html
@@ -280,16 +263,11 @@ storage.googleapis.com/twentyfivelol/index.html
 a.woodvilleweather.com
 b.woodvilleweather.com
 g1.explomillacura.cl`},
-{category:'Mais links',name:'Bagatz Pack',links:`https://achcroma.bagatz.com/
-https://bull-33.bagatz.com/
-https://edu-rocks.bagatz.com/
-https://luna.bagatz.com/
+{category:'Mais links',name:'Bagatz Pack',links:`https://bull-33.bagatz.com/
 https://void.bagatz.com/
-https://lunaris.bagatz.com/
 https://re-vault.bagatz.com/`},
 {category:'Mais links',name:'Space',links:`space.trustpty.com
-space.rublconxray.com
-http://space.elysiumeco.net`},
+space.rublconxray.com`},
 {category:'Mais links',name:'Lunar',links:`lunar.rublconxray.com
 lunar.trustpty.com`},
 {category:'Mais links',name:'Rook',links:`d1lm38j3y7voha.cloudfront.net
@@ -304,9 +282,7 @@ http://s3.amazonaws.com/rooklearn/index.svg
 http://s3.us-east-1.amazonaws.com/rooklearn/index.svg
 http://rooklearn.s3.amazonaws.com/index.svg
 http://rooklearn.s3.us-east-1.amazonaws.com/index.svg`},
-{category:'Mais links',name:'N7x',links:`s3.amazonaws.com/history-classroom/index.html
-d329oui0a76my.cloudfront.net/
-nyxlearning.plan-ted.com/
+{category:'Mais links',name:'N7x',links:`nyxlearning.plan-ted.com/
 mitstudies.hdm1.net/`},
 {category:'Mais links',name:'Kite',links:`kite.zubex.net
 kite.zarins.eu
@@ -314,16 +290,14 @@ kite.xzolx.org
 s3.amazonaws.com/kitestudy/index.html
 kitestudy.s3.amazonaws.com/index.html
 kite.trustpty.com
-kite.rublconxray.com
-http://kite.elysiumeco.net`},
+kite.rublconxray.com`},
 {category:'Mais links',name:'DogeUB',links:`doge.zubex.net
 doge.zdertis.net
 doge.zarins.eu
 doge.yowie.me
 doge.xzolx.org
 dogeub.trustpty.com
-dogeub.rublconxray.com
-http://dogeub.elysiumeco.net`},
+dogeub.rublconxray.com`},
 {category:'Mais links',name:'Flight Academy Pack',links:`galaxy.apexflightacademy.com
 imp-v2.apexflightacademy.com
 triple-t-hd.apexflightacademy.com
@@ -384,8 +358,7 @@ interstellar.xzolx.org
 zzqf.z19.web.core.windows.net
 gnd9.z13.web.core.windows.net
 interstellar.trustpty.com
-interstellar.rublconxray.com
-http://interstellar.elysiumeco.net`},
+interstellar.rublconxray.com`},
 {category:'Mais links',name:'Velara',links:`uva.jashish.com.np
 yigim.jashish.com.np
 uavar.jashish.com.np
@@ -447,7 +420,6 @@ s3.amazonaws.com/strawberrii/index.html
 stroberri.trustpty.com
 stroberri.rublconxray.com
 https://d3ff66h1gfilcx.cloudfront.net
-http://strobi.elysiumeco.net
 http://strawberrii.s3.amazonaws.com/index.svg
 http://strawberrii.s3.amazonaws.com/index.html`},
 {category:'Mais links',name:'Galaxy',links:`main.elor.site
@@ -464,8 +436,7 @@ docs.sunil7.com.np/
 host.dentist4you.com.au/
 blog.i-umix.com.ar/`},
 {category:'Mais links',name:'Flver',links:`flver.trustpty.com
-flver.rublconxray.com
-http://flver.elysiumeco.net`},
+flver.rublconxray.com`},
 {category:'Mais links',name:'Selenite',links:`iceland.is.a.goated.country-bull.corea.is
 bull-gives.freedom-tw.com
 iwant.freedom-tw.com
@@ -493,8 +464,7 @@ niigo.s3-fips.dualstack.us-east-1.amazonaws.com/index.html`},
 voya.xzolx.org
 voya.zarins.eu
 voya.rublconxray.com
-voya.trustpty.com
-http://voya.elysiumeco.net`},
+voya.trustpty.com`},
 {category:'Mais links',name:'Nebulo',links:`loft-kept8.naughtybaptistbrewery.com
 page-jail1.naughtybaptistbrewery.co
 loaf-tiny8.naughtybaptistbrewery.com
@@ -741,11 +711,10 @@ https://s3.amazonaws.com/bullsobk/logo.svg`;
 
 // Coleções confirmadas para os novos endereços.
 LINK_GROUPS.push(
-{category:'Mais links',name:'Onyx',links:`http://onyx.elysiumeco.net`},
-{category:'Mais links',name:'Sumi',links:`http://sumi.elysiumeco.net
-http://s3.amazonaws.com/sumimath/index.html
+{category:'Mais links',name:'Onyx',links:``},
+{category:'Mais links',name:'Sumi',links:`http://s3.amazonaws.com/sumimath/index.html
 http://sumimath.s3.amazonaws.com/index.html`},
-{category:'Mais links',name:'Boba',links:`http://boba.elysiumeco.net`}
+{category:'Mais links',name:'Boba',links:``}
 );
 
 // Coleções adicionadas com os nomes informados pelo usuário.
@@ -838,9 +807,7 @@ tungtung.beauty
 tungtung.top`,
   Interstellar: `zzqf.z19.web.core.windows.net/
 gnd9.z13.web.core.windows.net/`,
-  Solara: `solaraos.s3.amazonaws.com/index.html
-s3.amazonaws.com/solaraos/index.html
-quizharbor.s3.amazonaws.com/index.svg
+  Solara: `quizharbor.s3.amazonaws.com/index.svg
 s3.amazonaws.com/quizharbor/index.svg`,
   Rammerhead: `rammer.nana.englishrealm.ca/
 rammer.nana.spoofomatic.com/
@@ -916,21 +883,6 @@ rc-1207.shiwo.org
 rammer.nana.ghettohotels.com
 rammer.nana.ext-clinicaavaria.cl
 yesssssss.okzk.com
-voya.elysiumeco.net
-sumi.elysiumeco.net
-kite.elysiumeco.net
-onyx.elysiumeco.net
-dogeub.elysiumeco.net
-tungtung.elysiumeco.net
-triplethd.elysiumeco.net
-strobi.elysiumeco.net
-studyhub.elysiumeco.net
-boba.elysiumeco.net
-space.elysiumeco.net
-solara.elysiumeco.net
-flver.elysiumeco.net
-interstellar.elysiumeco.net
-aurora.elysiumeco.net
 api.staging.arkonline.org.za
 totallynotaciahoneypot.blackbooty.international
 webmail.israelmail.motorcycles
@@ -1752,8 +1704,6 @@ https://void.apexflightacademy.com/
 https://edu-rocks.apexflightacademy.com/
 https://flare.apexflightacademy.com/
 https://reds.apexflightacademy.com/
-https://edu-rocks.bagatz.com/
-https://luna.bagatz.com/
 https://void.bagatz.com/
 https://edu-rocks.voudouris.org/
 https://luna.voudouris.org/
@@ -1787,7 +1737,6 @@ http://edu-rocks.rave.ar/
 http://luna.rave.ar/
 http://void.rave.ar/
 https://objectstorage.us-sanjose-1.oraclecloud.com/n/axjcou67ax5a/b/mathlearning/o/index.svg
-https://lunaris.bagatz.com/
 https://argumentative-essay.1776arms.com/
 https://the-outsiders.olneybaptist.org/
 https://lanaris.voudouris.org/
@@ -1892,7 +1841,6 @@ http://essay-map-test.nextcomm.com.ar/
 http://essay-learning.rusticrivergear.com/
 http://idk-bro-just-do-your-work.solidaritysafaris.com/
 http://yo-give-me-link-droper-role.streetdirectory.sg/
-https://achcroma.bagatz.com/
 https://achcroma.voudouris.org/
 https://achcroma.latinliturgy.com/`],
   ["Jogos", "C00lKid Tech", `http://tech-the-kidd-that-is-cool.gatewaysuppliers.com.np/
