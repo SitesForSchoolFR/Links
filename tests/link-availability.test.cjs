@@ -16,7 +16,7 @@ test('endereços não verificáveis são ocultados sem bloquear os que carregara
     assert.equal(data.linkIsAvailableForDisplay(url), false, url);
     assert.ok(data.groups.every(group => !group.urls.includes(url)), url);
   }
-  for (const url of ['https://bull-33.bagatz.com/', 'https://void.bagatz.com/',
+  for (const url of ['https://bull-33.bagatz.com/', 'https://void.bagatz.com/', 'https://re-vault.bagatz.com/',
     'https://d65ntvxoot46b.cloudfront.net/', 'https://s3.amazonaws.com/other-bucket/index.html']) {
     assert.equal(data.linkIsAvailableForDisplay(url), true, url);
   }

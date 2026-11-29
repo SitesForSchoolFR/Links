@@ -5,7 +5,7 @@ const search = document.querySelector('#search');
 // Ocultação reversível: falhas de rede ou HTTP podem ser temporárias.
 const temporarilyUnavailable = new Set([
   'achcroma.bagatz.com/', 'edu-rocks.bagatz.com/', 'luna.bagatz.com/',
-  'lunaris.bagatz.com/', 're-vault.bagatz.com/',
+  'lunaris.bagatz.com/',
   'glxy.b-cdn.net/', 'mantle-menu.pages.dev/', 'mineral.surge.sh/',
   'olaraos.s3.amazonaws.com/index.html', 'solaraos.s3.amazonaws.com/index.html',
   's3.amazonaws.com/solaraos/index.html', 's3.amazonaws.com/history-classroom/index.html',

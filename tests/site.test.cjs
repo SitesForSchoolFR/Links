@@ -191,15 +191,13 @@ test('navega e apresenta avisos quando o armazenamento local está bloqueado', (
 test('os novos links completos estão nas coleções confirmadas', () => {
   const groups = vm.runInNewContext(load('assets/links.js') + '\nLINK_GROUPS');
   const expected = {
-    StudyHub: ['studyhub.elysiumeco.net', 'dzbjxct0c9fxq.cloudfront.net/', 'brightdesk.s3.us-east-1.amazonaws.com/index.html', 's3.amazonaws.com/brightdesk/index.html', 'brightdesk.s3.amazonaws.com/index.html'],
+    StudyHub: ['dzbjxct0c9fxq.cloudfront.net/', 'brightdesk.s3.us-east-1.amazonaws.com/index.html', 's3.amazonaws.com/brightdesk/index.html', 'brightdesk.s3.amazonaws.com/index.html'],
     Glim: ['deskloft.s3.us-east-1.amazonaws.com/index.html', 'deskloft.s3.amazonaws.com/index.html', 's3.amazonaws.com/deskloft/index.html'],
-    'Tung Tung': ['tungtung.beauty', 'tungtung.top', 'tungtung.elysiumeco.net', 's3.amazonaws.com/pinepractice/index.html', 's3.us-east-1.amazonaws.com/pinepractice/index.html', 's3-external-1.amazonaws.com/pinepractice/index.html', 'pinepractice.s3.amazonaws.com/index.html'],
-    Solara: ['solara.elysiumeco.net', 'quizharbor.s3.amazonaws.com/index.svg', 'quizharbor.s3.us-east-1.amazonaws.com/index.svg', 's3.amazonaws.com/quizharbor/index.svg', 's3.us-east-1.amazonaws.com/quizharbor/index.svg', 'd352b4vzc2msxr.cloudfront.net/index.svg'],
-    Stroberri: ['d3ff66h1gfilcx.cloudfront.net', 'strobi.elysiumeco.net', 's3.amazonaws.com/strawberrii/index.svg', 'strawberrii.s3.amazonaws.com/index.svg', 's3.amazonaws.com/strawberrii/index.html', 'strawberrii.s3.amazonaws.com/index.html'],
+    'Tung Tung': ['tungtung.beauty', 'tungtung.top', 's3.amazonaws.com/pinepractice/index.html', 's3.us-east-1.amazonaws.com/pinepractice/index.html', 's3-external-1.amazonaws.com/pinepractice/index.html', 'pinepractice.s3.amazonaws.com/index.html'],
+    Solara: ['quizharbor.s3.amazonaws.com/index.svg', 'quizharbor.s3.us-east-1.amazonaws.com/index.svg', 's3.amazonaws.com/quizharbor/index.svg', 's3.us-east-1.amazonaws.com/quizharbor/index.svg', 'd352b4vzc2msxr.cloudfront.net/index.svg'],
+    Stroberri: ['d3ff66h1gfilcx.cloudfront.net', 's3.amazonaws.com/strawberrii/index.svg', 'strawberrii.s3.amazonaws.com/index.svg', 's3.amazonaws.com/strawberrii/index.html', 'strawberrii.s3.amazonaws.com/index.html'],
     Rook: ['rook.proasist.cl', 's3.amazonaws.com/rooklearn/index.svg', 's3.us-east-1.amazonaws.com/rooklearn/index.svg', 'rooklearn.s3.amazonaws.com/index.svg', 'rooklearn.s3.us-east-1.amazonaws.com/index.svg', 'd1lm38j3y7voha.cloudfront.net/', 'd8eyjoox1mb9w.cloudfront.net/'],
-    Sumi: ['sumi.elysiumeco.net', 's3.amazonaws.com/sumimath/index.html', 'sumimath.s3.amazonaws.com/index.html'],
-    Onyx: ['onyx.elysiumeco.net'], Boba: ['boba.elysiumeco.net'],
-    Voya: ['voya.elysiumeco.net'], Kite: ['kite.elysiumeco.net'], DogeUB: ['dogeub.elysiumeco.net'], 'Triple T HD': ['triplethd.elysiumeco.net'], Space: ['space.elysiumeco.net'], Flver: ['flver.elysiumeco.net'], Interstellar: ['interstellar.elysiumeco.net'], Aurora: ['aurora.elysiumeco.net']
+    Sumi: ['s3.amazonaws.com/sumimath/index.html', 'sumimath.s3.amazonaws.com/index.html'],
   };
   const destination = value => {
     const url = new URL(/^https?:\/\//i.test(value) ? value : `https://${value}`);
@@ -463,10 +461,10 @@ test('roletas sorteiam coleção e link e oferecem abertura segura', () => {
 test('links do Discord são preservados e distribuídos nas coleções', () => {
   const { groups, batch } = vm.runInNewContext(load('assets/links.js') + '\n({ groups: LINK_GROUPS, batch: DISCORD_LINKS })');
   const all = batch.flatMap(([, , links]) => links.split('\n'));
-  assert.equal(all.length, 685);
-  assert.equal(new Set(all).size, 685);
+  assert.equal(all.length, 681);
+  assert.equal(new Set(all).size, 681);
   const crypto = require('node:crypto');
-  assert.equal(crypto.createHash('sha256').update([...all].sort().join('\n')).digest('hex'), 'cacb70fff160d006568bf066fefb1cba493ff9074d766048960f6c1a41c27cb9');
+  assert.equal(crypto.createHash('sha256').update([...all].sort().join('\n')).digest('hex'), 'd0e0e37ed23786e7bee825b8ca2e1d3aca121ace4703e2d0b5cebdc20bf1b84e');
   for (const [category, name, links] of batch) {
     for (const link of links.split('\n')) assert.ok(groups.some(group => group.links.split('\n').includes(link)), link);
   }
