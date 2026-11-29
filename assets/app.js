@@ -1,7 +1,29 @@
 const grid = document.querySelector('#grid');
 const filters = document.querySelector('#filters');
 const search = document.querySelector('#search');
-const groups = LINK_GROUPS.map(group => ({ ...group, urls: [...new Set(group.links.split('\n').map(x => x.trim()).filter(Boolean).map(x => /^https?:\/\//i.test(x) ? x : `https://${x}`))] }));
+// Endereços relatados como indisponíveis e que não carregaram nesta checagem.
+// Ocultação reversível: falhas de rede ou HTTP podem ser temporárias.
+const temporarilyUnavailable = new Set([
+  'achcroma.bagatz.com/', 'edu-rocks.bagatz.com/', 'luna.bagatz.com/',
+  'lunaris.bagatz.com/', 're-vault.bagatz.com/',
+  'glxy.b-cdn.net/', 'mantle-menu.pages.dev/', 'mineral.surge.sh/',
+  'olaraos.s3.amazonaws.com/index.html', 'solaraos.s3.amazonaws.com/index.html',
+  's3.amazonaws.com/solaraos/index.html', 's3.amazonaws.com/history-classroom/index.html',
+  ...['bravemarble93', 'roughpebble80', 'cozypillow45', 'luckypebble87',
+    'fancymaple62', 'boldmuffin94', 'cozymaple26', 'dustylemon10',
+    'calmmarble80', 'gentlefalcon86', 'swiftmarble64', 'boldotter99',
+    'mellowpillow20', 'cleverribbon38'].map(bucket => `s3.us-east-2.amazonaws.com/${bucket}/index.html`)
+]);
+function linkIsAvailableForDisplay(value) {
+  try {
+    const url = new URL(/^https?:\/\//i.test(value) ? value : `https://${value}`);
+    const host = url.hostname.toLowerCase();
+    if (host === 'elysiumeco.net' || host.endsWith('.elysiumeco.net') ||
+        host === 'pulsaudio.ro' || host.endsWith('.pulsaudio.ro')) return false;
+    return !temporarilyUnavailable.has(`${host}${url.pathname}`);
+  } catch (_) { return false; }
+}
+const groups = LINK_GROUPS.map(group => ({ ...group, urls: [...new Set(group.links.split('\n').map(x => x.trim()).filter(Boolean).map(x => /^https?:\/\//i.test(x) ? x : `https://${x}`).filter(linkIsAvailableForDisplay))] })).filter(group => group.urls.length);
 let category = 'Todos';
 const favoritesKey = 'links-for-me-favorites-v1';
 let favorites = new Set();
