@@ -1030,7 +1030,6 @@ LINK_GROUPS.push(
   { category: 'Melhores', name: 'Bull33', links: `http://hcxrt.sesaech.gob.mx/
 http://qqfum.sesaech.gob.mx/
 http://kmr.sesaech.gob.mx/
-http://aafxr.sesaech.gob.mx/
 http://gjlb.sesaech.gob.mx/
 http://superbull.s3.amazonaws.com/index.svg
 http://superbull.s3.us-east-1.amazonaws.com/index.svg
