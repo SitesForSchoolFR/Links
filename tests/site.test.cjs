@@ -329,8 +329,8 @@ test('aba Melhores mostra as coleções e os endereços informados', () => {
     assert.equal(button.getAttribute('aria-pressed'), 'true');
     const cards = [...d.querySelectorAll('#grid .card')];
     assert.deepEqual(cards.map(card => card.querySelector('h3').textContent), ['Bull33', 'Cherri', 'Fern', 'Xylora', 'Frogiees arcade', 'Duckmath', 'Red Exploit', 'Refract', 'Gust']);
-    assert.deepEqual(cards.map(card => card.querySelectorAll('li').length), [25, 6, 6, 5, 8, 9, 5, 3, 4999]);
-    assert.equal(cards[0].querySelector('a').getAttribute('href'), 'http://hcxrt.sesaech.gob.mx/');
+    assert.deepEqual(cards.map(card => card.querySelectorAll('li').length), [21, 6, 6, 5, 8, 9, 5, 3, 4999]);
+    assert.equal(cards[0].querySelector('a').getAttribute('href'), 'http://superbull.s3.amazonaws.com/index.svg');
     assert.equal(cards[7].querySelector('a').getAttribute('href'), 'https://cdn.jsdmirror.com/gh/qsnt/tinythunder46@c15440c436ad8ee3c34576f27dcb1666606da545/refract.svg');
     assert.equal(cards[8].querySelector('li:last-child a').getAttribute('href'), 'https://gcore.jsdelivr.net/gh/mayhem221-tech/gust@main/svg/site.svg?submission_id=89989977&module_item_id=8429&user_id=44192510&download=5000');
   } finally { dom.window.close(); }
@@ -461,10 +461,10 @@ test('roletas sorteiam coleção e link e oferecem abertura segura', () => {
 test('links do Discord são preservados e distribuídos nas coleções', () => {
   const { groups, batch } = vm.runInNewContext(load('assets/links.js') + '\n({ groups: LINK_GROUPS, batch: DISCORD_LINKS })');
   const all = batch.flatMap(([, , links]) => links.split('\n'));
-  assert.equal(all.length, 681);
-  assert.equal(new Set(all).size, 681);
+  assert.equal(all.length, 680);
+  assert.equal(new Set(all).size, 680);
   const crypto = require('node:crypto');
-  assert.equal(crypto.createHash('sha256').update([...all].sort().join('\n')).digest('hex'), 'd0e0e37ed23786e7bee825b8ca2e1d3aca121ace4703e2d0b5cebdc20bf1b84e');
+  assert.equal(crypto.createHash('sha256').update([...all].sort().join('\n')).digest('hex'), '742d2487749711a8513b1359a29c253e93693473704d0f0ea0f03fb88b9edee4');
   for (const [category, name, links] of batch) {
     for (const link of links.split('\n')) assert.ok(groups.some(group => group.links.split('\n').includes(link)), link);
   }
@@ -559,7 +559,7 @@ test('copia links individuais e toda a coleção mesmo com filtro, e informa fal
     assert.equal(card.querySelector('.copy-status').textContent, 'Link copiado.');
     card.querySelector('.copy-all').click();
     await new Promise(resolve => setImmediate(resolve));
-    assert.equal(copied[1].split('\n').length, 25);
+    assert.equal(copied[1].split('\n').length, 21);
     assert.ok(!copied[1].includes('aafxr.sesaech.gob.mx'));
     assert.ok(copied[1].includes('https://startreading.ixl.alternative.ignorelist.com/'));
     assert.match(card.querySelector('.copy-status').textContent, /Todos os links de Bull33/);

@@ -43,7 +43,6 @@ cdn.staticdelivr.com/gh/Sloth648/caverned-spooky-wraith/main/a2.svg
 cdn.jsdmirror.com/gh/Sloth648/caverned-spooky-wraith@main/a2.svg
 cdn.statically.io/gh/Sloth648/caverned-spooky-wraith/main/a2.svg
 esm.sh/gh/Sloth648/caverned-spooky-wraith@main/a2.svg
-education.sesaech.gob.mx
 education.pound4poundmma.ca
 cdn.jsdelivr.net/gh/Sloth648/caverned-spooky-wraith@main/a2.svg
 quantil.jsdelivr.net/gh/Sloth648/caverned-spooky-wraith@main/a2.svg
@@ -1027,11 +1026,7 @@ LINK_GROUPS.push({
 
 // Coleções selecionadas para a aba Melhores.
 LINK_GROUPS.push(
-  { category: 'Melhores', name: 'Bull33', links: `http://hcxrt.sesaech.gob.mx/
-http://qqfum.sesaech.gob.mx/
-http://kmr.sesaech.gob.mx/
-http://gjlb.sesaech.gob.mx/
-http://superbull.s3.amazonaws.com/index.svg
+  { category: 'Melhores', name: 'Bull33', links: `http://superbull.s3.amazonaws.com/index.svg
 http://superbull.s3.us-east-1.amazonaws.com/index.svg
 http://superbull.s3.dualstack.us-east-1.amazonaws.com/index.svg
 http://s3.amazonaws.com/superbull/index.svg
@@ -1672,7 +1667,6 @@ http://luna.solidaritysafaris.com/
 http://luna.streetdirectory.sg/
 http://luna.tribeoftwo.com/
 http://luna.champagnewishesandrvdreams.com/
-http://luna.cobos.mx/
 http://luna.gatewaysuppliers.com.np/
 http://luna.lakeballs.fi/
 http://luna.thefilmdatabase.com/
