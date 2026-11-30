@@ -2250,3 +2250,21 @@ for (const [cat, name, date, url] of FERN_CHERRI_POSTS) {
   const previous = LINK_DATES.get(address);
   if (!previous || date < previous) LINK_DATES.set(address, date);
 }
+
+// ProxyFox: um CDN por versão, na ordem fornecida, sem parâmetros de consulta.
+const PROXYFOX_CDNS = [
+  'https://cdn.jsdelivr.net/gh/CaptainCSS/proxyfox-mxyxt@main/v{N}/proxyfox.svg',
+  'https://fastly.jsdelivr.net/gh/CaptainCSS/proxyfox-mxyxt@main/v{N}/proxyfox.svg',
+  'https://gcore.jsdelivr.net/gh/CaptainCSS/proxyfox-mxyxt@main/v{N}/proxyfox.svg',
+  'https://testingcf.jsdelivr.net/gh/CaptainCSS/proxyfox-mxyxt@main/v{N}/proxyfox.svg',
+  'https://cdn.statically.io/gh/CaptainCSS/proxyfox-mxyxt/main/v{N}/proxyfox.svg',
+  'https://rawcdn.githack.com/CaptainCSS/proxyfox-mxyxt/main/v{N}/proxyfox.svg',
+  'https://raw.githack.com/CaptainCSS/proxyfox-mxyxt/main/v{N}/proxyfox.svg',
+  'https://raw.githubusercontent.com/CaptainCSS/proxyfox-mxyxt/main/v{N}/proxyfox.svg',
+  'https://esm.sh/gh/CaptainCSS/proxyfox-mxyxt@main/v{N}/proxyfox.svg',
+  'https://raw.esm.sh/gh/CaptainCSS/proxyfox-mxyxt@main/v{N}/proxyfox.svg'
+];
+const proxyFoxLinks = Array.from({ length: 2000 }, (_, index) =>
+  PROXYFOX_CDNS[index % PROXYFOX_CDNS.length].replace('{N}', String(index + 1).padStart(4, '0'))
+);
+LINK_GROUPS.push({ category: 'Mais links', name: 'ProxyFox', recent: true, links: proxyFoxLinks.join('\n') });
