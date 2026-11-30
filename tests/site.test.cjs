@@ -329,7 +329,7 @@ test('aba Melhores mostra as coleções e os endereços informados', () => {
     assert.equal(button.getAttribute('aria-pressed'), 'true');
     const cards = [...d.querySelectorAll('#grid .card')];
     assert.deepEqual(cards.map(card => card.querySelector('h3').textContent), ['Bull33', 'Cherri', 'Fern', 'Xylora', 'Frogiees arcade', 'Duckmath', 'Red Exploit', 'Refract', 'Gust']);
-    assert.deepEqual(cards.map(card => card.querySelectorAll('li').length), [26, 6, 6, 5, 8, 9, 5, 3, 4999]);
+    assert.deepEqual(cards.map(card => card.querySelectorAll('li').length), [25, 6, 6, 5, 8, 9, 5, 3, 4999]);
     assert.equal(cards[0].querySelector('a').getAttribute('href'), 'http://hcxrt.sesaech.gob.mx/');
     assert.equal(cards[7].querySelector('a').getAttribute('href'), 'https://cdn.jsdmirror.com/gh/qsnt/tinythunder46@c15440c436ad8ee3c34576f27dcb1666606da545/refract.svg');
     assert.equal(cards[8].querySelector('li:last-child a').getAttribute('href'), 'https://gcore.jsdelivr.net/gh/mayhem221-tech/gust@main/svg/site.svg?submission_id=89989977&module_item_id=8429&user_id=44192510&download=5000');
@@ -559,7 +559,8 @@ test('copia links individuais e toda a coleção mesmo com filtro, e informa fal
     assert.equal(card.querySelector('.copy-status').textContent, 'Link copiado.');
     card.querySelector('.copy-all').click();
     await new Promise(resolve => setImmediate(resolve));
-    assert.equal(copied[1].split('\n').length, 26);
+    assert.equal(copied[1].split('\n').length, 25);
+    assert.ok(!copied[1].includes('aafxr.sesaech.gob.mx'));
     assert.ok(copied[1].includes('https://startreading.ixl.alternative.ignorelist.com/'));
     assert.match(card.querySelector('.copy-status').textContent, /Todos os links de Bull33/);
     w.navigator.clipboard.writeText = async () => { throw new Error('denied'); };
