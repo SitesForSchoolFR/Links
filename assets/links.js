@@ -2268,3 +2268,35 @@ const proxyFoxLinks = Array.from({ length: 2000 }, (_, index) =>
   PROXYFOX_CDNS[index % PROXYFOX_CDNS.length].replace('{N}', String(index + 1).padStart(4, '0'))
 );
 LINK_GROUPS.push({ category: 'Mais links', name: 'ProxyFox', recent: true, links: proxyFoxLinks.join('\n') });
+
+// Links Bull-33 e Astra cuja interface carregou; sem data de origem confirmada.
+const BULL_ASTRA_VERIFIED = [
+  ['Melhores', 'Bull33', `https://bull33.gcranjit.com.np/
+https://playbull.stockfun.net/
+https://beautiful.thevoiceexchange.com/
+https://bull-site.thevoiceexchange.com/
+https://bull.education.veranda.co.id/
+https://student-671b51e3e8.meowd.rest/
+https://student-b082658867.anko.lol/
+https://student-3a2e363e25.meowd.rest/
+https://student-f6d0d38803.sunny.lat/
+https://bull.c00lkiddtech.live/
+https://bull.studypath.academy/
+https://bull.learninghub.fit/`],
+  ['Estudos', 'Astra', `https://mega-math22.c00lcars.media/
+https://nova-hub84.c00lkiddtech.live/
+https://vivid-learn50.learninghub.fit/
+https://dark-study97.lucario.site/
+https://sharp-bear11.reroblox.com/
+https://clever-spark19.six-seven.best/
+https://turbo-hub67.ssquatch.lol/`]
+];
+for (const [category, name, lines] of BULL_ASTRA_VERIFIED) {
+  const group = LINK_GROUPS.find(item => item.category === category && item.name === name);
+  group.recent = true;
+  const key = url => url.replace(/^https?:\/\//i, '').replace(/\/$/, '');
+  const known = new Set(group.links.split('\n').filter(Boolean).map(key));
+  for (const url of lines.split('\n')) {
+    if (!known.has(key(url))) { group.links += `\n${url}`; known.add(key(url)); }
+  }
+}
