@@ -518,7 +518,7 @@ test('aba Novos mostra as coleções recentes sem duplicá-las no catálogo', ()
     button.click();
     assert.equal(button.getAttribute('aria-pressed'), 'true');
     const names = [...d.querySelectorAll('#grid .card h3')].map(item => item.textContent);
-    assert.deepEqual(names, ['Tung Tung', 'StudyHub', 'Triple T HD', 'Cherri', 'Fern', 'Strawberri', 'Rammerhead', 'Other Links', 'Bull33', 'LuminalOS', 'Edu Rocks', 'WeSlack', 'Luna', 'Void', 'CatClass', 'Cat4z', 'YukiEDU', 'GGR', 'CalcSolver', 'Vale']);
+    assert.deepEqual(names, ['Tung Tung', 'StudyHub', 'Triple T HD', 'Cherri', 'Fern', 'Strawberri', 'Rammerhead', 'Other Links', 'Bull33', 'LuminalOS', 'Edu Rocks', 'WeSlack', 'Luna', 'Void', 'CatClass', 'Cat4z', 'YukiEDU', 'GGR', 'CalcSolver', 'Vale', 'ProxyFox']);
     assert.equal(new Set(names).size, names.length);
     const oldTab = [...d.querySelectorAll('#filters button')].find(item => item.textContent === 'Mais links');
     oldTab.click();
