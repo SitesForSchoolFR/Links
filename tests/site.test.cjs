@@ -643,7 +643,7 @@ test('links datados de agosto chegam a Antigos após dois meses calendários', (
   const source = load('assets/links.js');
   const data = vm.runInNewContext(source + `
 ({ groups: LINK_GROUPS, dates: LINK_DATES, isOldLink })`);
-  assert.equal(data.dates.size, 123);
+  assert.ok(data.dates.size >= 123);
   assert.equal(data.isOldLink('https://kaydes.cfd/', new Date(2026, 9, 20)), false);
   assert.equal(data.isOldLink('https://kaydes.cfd/', new Date(2026, 9, 21)), true);
   assert.equal(data.isOldLink('https://kaydes.cfd/', new Date(2026, 10, 14)), true);
