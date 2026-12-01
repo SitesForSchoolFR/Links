@@ -2300,3 +2300,106 @@ for (const [category, name, lines] of BULL_ASTRA_VERIFIED) {
     if (!known.has(key(url))) { group.links += `\n${url}`; known.add(key(url)); }
   }
 }
+
+// Publicações recebidas de novembro: somente interfaces verificadas; última postagem sem data.
+const NOVEMBER_VERIFIED = [
+  ['Estudos', 'StudyHub', '2026-11-01', `https://buddyagrea.fizicamedicala.ro/
+https://agrea.lifepixeled.com/
+https://buddy.cerejadoboloreceitas.com.br/`],
+  ['Mais links', 'Strawberri', '2026-11-01', `https://kizzy.familiawhite.com.ar/
+https://kizzycannot.generaloweb.com/`],
+  ['Estudos', 'Tung Tung', '2026-11-03', `https://de65f25rwcp70.cloudfront.net/
+https://s3.amazonaws.com/pinepractice/index.html
+https://s3.us-east-1.amazonaws.com/pinepractice/index.html
+https://s3-external-1.amazonaws.com/pinepractice/index.html
+https://pinepractice.s3.amazonaws.com/index.html
+https://pinepractice.s3.us-east-1.amazonaws.com/index.html
+https://pinepractice.s3-external-1.amazonaws.com/index.html`],
+  ['Mais links', 'Strawberri', '2026-11-07', `https://hi.centrodiagnosticogenetico.com/
+https://hi.chowpatty.com/
+https://hi.itworldtraders.com.np/
+https://hi.tribeoftwo.com/
+https://hi.tribuideas.cl/`],
+  ['Estudos', 'Tung Tung', '2026-11-09', `https://tungtung.beauty/
+https://tungtung.top/`],
+  ['Estudos', 'StudyHub', '2026-11-13', `https://dzbjxct0c9fxq.cloudfront.net/
+https://brightdesk.s3.amazonaws.com/index.html
+https://brightdesk.s3.us-east-1.amazonaws.com/index.html
+https://brightdesk.s3-external-1.amazonaws.com/index.html
+https://brightdesk.s3.dualstack.us-east-1.amazonaws.com/index.html
+https://s3.amazonaws.com/brightdesk/index.html
+https://s3.us-east-1.amazonaws.com/brightdesk/index.html
+https://s3-external-1.amazonaws.com/brightdesk/index.html
+https://s3.dualstack.us-east-1.amazonaws.com/brightdesk/index.html`],
+  ['Estudos', 'StudyHub', '2026-11-20', `https://notehaven.s3.amazonaws.com/index.html
+https://notehaven.s3.us-east-1.amazonaws.com/index.html
+https://notehaven.s3.dualstack.us-east-1.amazonaws.com/index.html
+https://s3.amazonaws.com/notehaven/index.html
+https://s3.us-east-1.amazonaws.com/notehaven/index.html
+https://s3.dualstack.us-east-1.amazonaws.com/notehaven/index.html
+https://notehaven.s3.amazonaws.com/app.html
+https://s3.amazonaws.com/notehaven/app.html`],
+  ['Mais links', 'Strawberri', '2026-11-20', `https://strawbloom.s3.amazonaws.com/index.html
+https://strawbloom.s3.us-east-1.amazonaws.com/index.html
+https://strawbloom.s3.dualstack.us-east-1.amazonaws.com/index.html
+https://s3.amazonaws.com/strawbloom/index.html
+https://s3.us-east-1.amazonaws.com/strawbloom/index.html
+https://s3.dualstack.us-east-1.amazonaws.com/strawbloom/index.html`],
+  ['Estudos', 'Tung Tung', '2026-11-22', `https://ttt.1copa.com/
+https://ttt.dentist4you.com.au/
+https://ttt.hotelcerna.ro/
+https://ttt.plantah2oasis.cl/
+https://ttt.smasesorias.cl/
+https://ttt.lukaschuk.com/
+https://ttt.nri.ca/
+https://ttt.plenario.ar/
+https://ttt.pranishbhandari.com.np/
+https://ttt.unbendingwill.ru/`],
+  ['Estudos', 'Tung Tung', '2026-11-23', `https://study016a069a.s3.amazonaws.com/index.html
+https://study016a069a.s3.us-east-1.amazonaws.com/index.html
+https://study016a069a.s3-external-1.amazonaws.com/index.html
+https://study016a069a.s3.dualstack.us-east-1.amazonaws.com/index.html
+https://s3.amazonaws.com/study016a069a/index.html
+https://s3.us-east-1.amazonaws.com/study016a069a/index.html
+https://s3-external-1.amazonaws.com/study016a069a/index.html
+https://s3.dualstack.us-east-1.amazonaws.com/study016a069a/index.html
+https://raphaell.b-cdn.net/
+https://studypractice.b-cdn.net/
+https://goattungers.b-cdn.net/
+https://thinkbaby.b-cdn.net/`],
+  ['Estudos', 'StudyHub', '2026-11-23', `https://revisionpad.b-cdn.net/
+https://classnotes9.b-cdn.net/
+https://notebookhub.b-cdn.net/`],
+  ['Mais links', 'Strawberri', '2026-11-23', `https://quizpractice.b-cdn.net/
+https://learnspace9.b-cdn.net/
+https://homeworkpad.b-cdn.net/`],
+  ['Estudos', 'StudyHub', null, `https://dj334tuxfntx2.cloudfront.net/
+https://s3.amazonaws.com/lessonloft/index.html
+https://s3.us-east-1.amazonaws.com/lessonloft/index.html
+https://s3.dualstack.us-east-1.amazonaws.com/lessonloft/index.html
+https://lessonloft.s3.amazonaws.com/index.html
+https://lessonloft.s3.us-east-1.amazonaws.com/index.html
+https://lessonloft.s3.dualstack.us-east-1.amazonaws.com/index.html`],
+  ['Estudos', 'Tung Tung', null, `https://fklarpers.s3.amazonaws.com/index.html
+https://s3.amazonaws.com/fklarpers/index.html
+https://fklarpers.s3.us-east-1.amazonaws.com/index.html
+https://s3.us-east-1.amazonaws.com/fklarpers/index.html
+https://fklarpers.s3.dualstack.us-east-1.amazonaws.com/index.html
+https://s3.dualstack.us-east-1.amazonaws.com/fklarpers/index.html`]
+];
+{
+  const key = url => url.replace(/^https?:\/\//i, '').replace(/\/$/, '');
+  const known = new Map();
+  for (const group of LINK_GROUPS) for (const value of group.links.split('\n').filter(Boolean)) {
+    if (!known.has(key(value))) known.set(key(value), { group, address: /^https?:\/\//i.test(value) ? value : `https://${value}` });
+  }
+  for (const [category, name, date, lines] of NOVEMBER_VERIFIED) {
+    const group = LINK_GROUPS.find(item => item.category === category && item.name === name);
+    for (const url of lines.split('\n')) {
+      let found = known.get(key(url));
+      if (!found) { group.links += `\n${url}`; found = { group, address: url }; known.set(key(url), found); }
+      found.group.recent = true;
+      if (date && (!LINK_DATES.has(found.address) || date < LINK_DATES.get(found.address))) LINK_DATES.set(found.address, date);
+    }
+  }
+}
