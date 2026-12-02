@@ -169,18 +169,11 @@ http://s3.amazonaws.com/quizharbor/index.svg
 http://s3.us-east-1.amazonaws.com/quizharbor/index.svg
 http://d352b4vzc2msxr.cloudfront.net/index.svg` },
 { category:'Estudos', name:'Astra', links:`sixseven.chanka.com
-astra-bull.noble-house.tk
 animals.solidaritysafaris.com
 bull.solidaritysafaris.com
 info.veranda.co.id
-tra.ipdz.com/
 astra-education.top/
 cdn.jsdelivr.net/gh/dragonx-astra/astra-svg@latest/logo.svg#
-oqyo.corea.is
-ryym.corea.is
-svoe.corea.is
-dvkfb.corea.is
-nxxzx.corea.is
 astra.apexflightacademy.com/` },
 { category:'Estudos', name:'Opium', links:`https://opium.best/
 https://cdn.jsdelivr.net/gh/OpiumBest/svg/icon.svg
