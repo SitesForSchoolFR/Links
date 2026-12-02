@@ -19,7 +19,7 @@ test('lote de novembro é deduplicado e preserva datas e coleções', () => {
       const previous = before.flatMap(g => g.links.split('\n').filter(item => key(item) === key(url)));
       assert.equal(matches.length, Math.max(1, previous.length), url);
       if (date) assert.ok(dates.get(/^https?:\/\//i.test(matches[0]) ? matches[0] : `https://${matches[0]}`) <= date, url);
-      else assert.equal(dates.has(url), false, url);
+      // Uma postagem posterior pode fornecer data antes desconhecida.
     }
   }
 });

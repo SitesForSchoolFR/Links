@@ -2403,3 +2403,80 @@ https://s3.dualstack.us-east-1.amazonaws.com/fklarpers/index.html`]
     }
   }
 }
+
+// Links completos das publicações SK Tech; datas são das postagens.
+const SK_TECH_NOV_DEC = [
+  ['Mais links', 'Nebulo', '2026-11-25', `https://giving.learn-turbo.org/
+https://history.onlyfriendz.shop/`],
+  ['Mais links', 'TGLSC V5', '2026-11-25', `https://education.marki.my/
+https://bircard.marki.my/`],
+  ['Mais links', 'Xylora', '2026-11-25', `https://jhgrefjdwiefhrdjcwehf.b-cdn.net/
+https://hi.fifetli.blog/`],
+  ['Jogos', 'Frogies Arcade', '2026-11-25', `https://azure-da-best-fishy-frogiee1.proasist.cl/
+https://avery-doesnt-know-wtf-to-put-here.allisons.org/`],
+  ['Estudos', 'Petezah', '2026-11-25', `https://cobalt42.b-cdn.net
+https://quiet49.b-cdn.net
+https://harbor50.b-cdn.net/
+https://spruce27.b-cdn.net
+https://glow47.b-cdn.net
+https://yard41.b-cdn.net`],
+  ['Mais links', 'Fern', '2026-11-30', `https://lt-algebrao6k77.153-76-4-10.ip.educationfr.dpdns.org/
+https://education.e1racecar.com/
+https://study.finxstudio.fi/
+https://samishim.gandhidham.com/
+https://dontblockorgay.mji.ro/`],
+  ['Mais links', 'Desync', '2026-11-30', `https://learningtopics.s3.amazonaws.com/index.html
+https://ixl.delivery/
+https://clever.christmas/
+https://loveschool.b-cdn.net/`],
+  ['Mais links', 'Xylora', '2026-11-30', `https://xylora.runs-on.dev/
+http://xylora.vexr.dev/
+https://hii.fifetli.blog/`],
+  ['Estudos', 'Opium', '2026-11-30', `https://aakash.cfd/
+https://whatever.livingit.info/
+https://dogelearning.decipherindia.com/
+https://dogelearning.hotel-ramina.ro/
+https://dogelearning.pimentas.org/`],
+  ['Jogos', 'Duck Math', '2026-11-30', `https://breezy-canyon-9e8r.view.miinideck.com/duckmath-F3v1QuQ4VqaxL8HCtygVZdzKBVQ3134`],
+  ['Mais links', 'Achroma', '2026-11-30', `https://d1rubrs8k5g8rb.cloudfront.net/
+https://9vny8a4tsx0.map.azionedge.net/`],
+  ['Jogos', 'Frogies Arcade', '2026-11-30', `https://frogseducationschoolsince1967.b-cdn.net/`],
+  ['Mais links', 'Aero', '2026-11-30', `https://cdn.jsdelivr.net/gh/aerougb/classroom@main/aero.svg?1-
+https://jsd.liiiu.cn/gh/aerougb/classroom@main/aero.svg`],
+  ['Mais links', 'Niche', '2026-11-30', `http://lt-ssxwbw2.157-173-199-182.ip.educationfr.dpdns.org/
+https://santa.jake.eu/
+http://lt-ss70dqz.157-173-199-182.nip.io/
+http://lt-sshp76x.157-173-199-182.sslip.io/`],
+  ['Estudos', 'StudyHub', '2026-12-01', `https://dj334tuxfntx2.cloudfront.net/
+https://s3.amazonaws.com/lessonloft/index.html
+https://s3.us-east-1.amazonaws.com/lessonloft/index.html
+https://s3.dualstack.us-east-1.amazonaws.com/lessonloft/index.html
+https://lessonloft.s3.amazonaws.com/index.html
+https://lessonloft.s3.us-east-1.amazonaws.com/index.html
+https://lessonloft.s3.dualstack.us-east-1.amazonaws.com/index.html`],
+  ['Estudos', 'Tung Tung', '2026-12-01', `https://fklarpers.s3.amazonaws.com/index.html
+https://fklarpers.s3.amazonaws.com/index.svg
+https://s3.amazonaws.com/fklarpers/index.html
+https://fklarpers.s3.us-east-1.amazonaws.com/index.html
+https://s3.us-east-1.amazonaws.com/fklarpers/index.html
+https://fklarpers.s3.dualstack.us-east-1.amazonaws.com/index.html
+https://s3.dualstack.us-east-1.amazonaws.com/fklarpers/index.html`],
+  ['Mais links', 'Sumi', '2026-12-01', `https://quillstudy.s3.amazonaws.com/index.html
+https://s3.amazonaws.com/quillstudy/index.html`],
+  ['Mais links', 'Interstellar', '2026-12-01', `https://oakprep.us-lax-4.linodeobjects.com/index.html
+https://cedarloft.us-lax-4.linodeobjects.com/index.html`]
+];
+{
+  const key = url => url.replace(/^https?:\/\//i, '').replace(/\/$/, '');
+  for (const [category, name, date, lines] of SK_TECH_NOV_DEC) {
+    let group = LINK_GROUPS.find(item => item.category === category && item.name === name);
+    if (!group) { group = { category, name, links: '' }; LINK_GROUPS.push(group); }
+    group.recent = true;
+    const known = new Map(group.links.split('\n').filter(Boolean).map(url => [key(url), /^https?:\/\//i.test(url) ? url : `https://${url}`]));
+    for (const url of lines.split('\n')) {
+      let address = known.get(key(url));
+      if (!address) { group.links += `${group.links ? '\n' : ''}${url}`; known.set(key(url), url); address = url; }
+      if (!LINK_DATES.has(address) || date < LINK_DATES.get(address)) LINK_DATES.set(address, date);
+    }
+  }
+}
