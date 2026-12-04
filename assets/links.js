@@ -2503,3 +2503,21 @@ for (const [category, name, lines] of RECEIVED_MIXED_LINKS) {
     if (!known.has(key(url))) { group.links += `${group.links ? '\n' : ''}${url}`; known.add(key(url)); }
   }
 }
+
+// Endereços recebidos sem data de publicação confirmada.
+const RECEIVED_ASTRA_FERN_BATCH = [
+['Estudos','Astra',`http://bull.adrian-hofer.at http://romanian-bull.clinicakinisis.ro http://idk-w.dpdenton.com http://bull.myapl.org http://darkness.personenlexikon.com http://district.slusdedu.org/`],
+['Mais links','Fern',`http://self-aware.3s2p.com http://bull-arena.adrian-hofer.at http://sorry.clinicakinisis.ro http://fern-bull.janroe.org http://software.personenlexikon.com http://ilybull.s3.amazonaws.com/math.html http://ilybull.s3.dualstack.us-east-1.amazonaws.com/math.html http://s3.amazonaws.com/ilybull/math.html http://s3.us-east-1.amazonaws.com/ilybull/math.html http://s3.dualstack.us-east-1.amazonaws.com/ilybull/math.html http://ilybull.s3.us-east-1.amazonaws.com/index.svg http://s3.amazonaws.com/ilybull/index.svg http://s3.us-east-1.amazonaws.com/ilybull/index.svg http://s3.dualstack.us-east-1.amazonaws.com/ilybull/index.svg`],
+['Mais links','Cherri',`http://education.adrian-hofer.at http://healing.clinicakinisis.ro http://quiero-una.jareas.ca http://pigeon.personenlexikon.com http://bull.pys.com.ve http://willumarrymebull.s3.amazonaws.com/math.html http://willumarrymebull.s3.us-east-1.amazonaws.com/math.html http://s3.amazonaws.com/willumarrymebull/math.html http://s3.us-east-1.amazonaws.com/willumarrymebull/math.html http://willumarrymebull.s3.amazonaws.com/index.svg http://willumarrymebull.s3.us-east-1.amazonaws.com/index.svg http://willumarrymebull.s3.dualstack.us-east-1.amazonaws.com/index.svg http://s3.dualstack.us-east-1.amazonaws.com/willumarrymebull/index.svg`],
+['Mais links','Xylora',`http://gxpsmhd9ff.nutra-it.co.kr/ http://znb5tgl0ns.nutra-it.co.kr/ http://wusntjnkmd.customiseta.com.br/ http://yuarscsal6.spboootransauto.ru/ http://xv9jly5y6k.vdthe.com/ http://gekj914wvf.montanalibre.cl/`],
+['Mais links','DaydreamX',`http://jwjshdhdu.e-rex.com http://usheheudyy.e-rex.com http://isidhdhh.murf-home.com http://jejeeueyey.murf-home.com http://jejeheyey.solary.mx`],
+['Jogos','NYX',`http://Lightspeed3.spboootransauto.ru http://Lightspeed2.vdthe.com http://Lightspeedsystems.windctrl.md http://elkdistrict.help http://specialedsupport.elkdistrict.help http://Granadahilledu.e-rex.com http://Hotdogisgoated.e-rex.com`]
+];
+for (const [category, name, lines] of RECEIVED_ASTRA_FERN_BATCH) {
+  let group = LINK_GROUPS.find(item => item.category === category && item.name === name);
+  if (!group) { group = { category, name, links: '' }; LINK_GROUPS.push(group); }
+  group.recent = true;
+  const key = value => value.replace(/^https?:\/\//i, '').replace(/\/$/, '').toLowerCase();
+  const known = new Set(group.links.split('\n').filter(Boolean).map(key));
+  for (const url of lines.split(/\s+/).filter(Boolean)) if (!known.has(key(url))) { group.links += `${group.links ? '\n' : ''}${url}`; known.add(key(url)); }
+}
