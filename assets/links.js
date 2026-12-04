@@ -2610,3 +2610,135 @@ const premiumHubLinks = [
   ...Array.from({ length: 2000 }, (_, i) => `https://${PREMIUMHUB_WORKERS[i % 3]}.ytextreem.workers.dev/daily/2026-12-02-18/PremiumHub.svg?id=${i + 1}&worker_edge=cf_${String(i + 1).padStart(5, '0')}`)
 ];
 LINK_GROUPS.push({ category: 'Mais links', name: 'PremiumHub', recent: true, links: premiumHubLinks.join('\n') });
+
+// Links recebidos no histórico; endereços incompletos e com alertas explícitos de phishing omitidos.
+const DISCORD_DECEMBER_LINKS = [
+['Jogos', '4Games', `https://4mathtutoring.99helpers.site/math4tutor.xml
+https://4mathlearning.b-cdn.net/
+https://4mathlearning2.b-cdn.net/
+https://4mathlearning3.b-cdn.net/
+https://4mathlearning4.b-cdn.net/
+https://4mathlearning5.b-cdn.net/
+https://cdn.jsdelivr.net/gh/schoolcdn/tutoring-assets/icon.xml
+https://quantil.jsdelivr.net/gh/schoolcdn/tutoring-assets/icon.xml
+https://fastly.jsdelivr.net/gh/schoolcdn/tutoring-assets/icon.xml
+https://testingcf.jsdelivr.net/gh/schoolcdn/tutoring-assets/icon.xml
+https://gcore.jsdelivr.net/gh/schoolcdn/tutoring-assets/icon.xml
+https://cdn.statically.io/gh/schoolcdn/tutoring-assets/main/icon.xml
+https://rawcdn.githack.com/schoolcdn/tutoring-assets/4447d8d24bb00ea526fc9aefe84bc9ac967a3a7d/icon.xml
+https://raw.githack.com/schoolcdn/tutoring-assets/main/icon.xml
+https://esm.sh/gh/schoolcdn/tutoring-assets/icon.xml
+https://cdn.jsdmirror.com/gh/schoolcdn/tutoring-assets/icon.xml
+https://jsdelivr.b-cdn.net/gh/schoolcdn/tutoring-assets/icon.xml
+https://4mathtutors.b-cdn.net/
+https://4mathtutors2.b-cdn.net/
+https://4mathtutors3.b-cdn.net/
+https://4mathtutoring.pagepaste.com/
+https://learning.brewpage.app/
+https://4mathgooning.99helpers.site/asdadsdasdasasddsadsadcxz.xml
+https://cdn.staticsave.com/aaaaaaaaaa/math.xml
+https://script.google.com/macros/s/AKfycbzAWnqB7x6fI-zIw1YH1gxij_3TlCT_FdMo3Q7ClBYPcLlpOLBn7pTZqftKcAtTBsf9lw/exec?id=1sazUC3p00DGukbm0PaidT1C0ztQA6Tv3
+https://script.google.com/macros/s/AKfycbzAWnqB7x6fI-zIw1YH1gxij_3TlCT_FdMo3Q7ClBYPcLlpOLBn7pTZqftKcAtTBsf9lw/exec?id=1y3Qs86CaMtVqzk1aFRCvJgwTJoMM3sxp
+https://educationfr.firebaseapp.com/lt-ela-7fd9fa7a.html
+https://host-html-user.com/p/067xfg
+https://9d1c25c9-ad45-4dfa-bfe5-0973deb8d064.bugsmashlive.io/
+https://app.shareduo.com/uuudpfa
+https://learning.boomurl.me/
+https://capable-bobble-k7zpf.ship.place/
+https://100mini.com/p/PECqdPs
+https://broad-plaza-6971.upfling.site/
+https://slate-comet-12.tinidrop.app/
+https://learning.supadrop.site/
+https://html.cloud/v/IvjfXuqM/download#woiY2WE1hpPtLoNJUQ1NvXZgYxUb6LHj9cTC6q9EHBM
+https://dochost.co/d/ddewtamg?v=c
+https://htmlshare.net/p/yu5jj7ym
+https://4mathgooning.b-cdn.net/
+https://4mathgooning2.b-cdn.net/
+https://4mathgooning3.b-cdn.net/
+https://4mathgooning4.b-cdn.net/
+https://4mathgooning5.b-cdn.net/
+https://4mathgooning6.b-cdn.net/
+https://4mathgooning7.b-cdn.net/
+https://4mathgooning8.b-cdn.net/
+https://4mathgooning9.b-cdn.net/
+https://4mathgooning10.b-cdn.net/
+https://viewhtml.app/share/XD2DpJDrSXfy
+https://mrdv9m4clw.brewpage.app/
+https://4mathtutoring.shareyourhtml.com/
+https://dochost.co/d/km7eoqbp?v=c
+https://foliodrop.app/w/HrSDNBnjCL
+https://bfbketk9hu.mgdshare.com/
+https://aired.sh/p/Inka24sXII
+https://gilded-castle-6ddw.here.now/
+https://learning.makemysitelive.com/`],
+['Mais links', 'Mugen', `https://gojoclass.s3.amazonaws.com/index.html
+https://yujiclass.s3.amazonaws.com/index.html
+https://megumiclass.s3.amazonaws.com/index.html
+https://nobaraclass.s3.amazonaws.com/index.html
+https://sukunaclass.s3.amazonaws.com/index.html
+https://nanamiclass.s3.amazonaws.com/index.html
+https://tojiclass.s3.amazonaws.com/index.html
+https://getoclass.s3.amazonaws.com/index.html
+https://yutaclass.s3.amazonaws.com/index.html
+https://makiclass.s3.amazonaws.com/index.html
+https://todoclass.s3.amazonaws.com/index.html
+https://chosoclass.s3.amazonaws.com/index.html
+https://mahitoclass.s3.amazonaws.com/index.html
+https://hakariclass.s3.amazonaws.com/index.html
+https://inumakiclass.s3.amazonaws.com/index.html
+https://frierenclass.s3.amazonaws.com/index.html
+https://fernclass.s3.amazonaws.com/index.html
+https://starkclass.s3.amazonaws.com/index.html
+https://himmelclass.s3.amazonaws.com/index.html
+https://eisenclass.s3.amazonaws.com/index.html`],
+['Mais links', 'DogeUB', `https://sambestdogeublinkdropper.corasgroup.com/
+https://dogeubv6soon.cravat-club.com/
+https://whosexcitedforv6.geo-sistemas.com.ar/
+https://securlydogeub1234.hospitalmay.com/
+https://securlydogeub.philflex.com/`],
+['Jogos', 'Duck Math', `https://duckmath.org/
+https://breezy-canyon-9e8r.view.miinideck.com/duckmath-F3v1QuQ4VqaxL8HCtygVZ7dzKBVQ3134`],
+['Estudos', 'Maths Genie', `https://mathsgenie.co.uk/
+https://old.mathsgenie.co.uk/`],
+['Jogos', 'Yakton', `https://games.yakton.net/`],
+['Mais links', 'Vale', `https://vale4.tbt.mx/`],
+['Mais links', 'Zodiac', `https://zod-4.oldquad.org/`],
+['Mais links', 'Mais descobertas', `https://naytd.woodvilleweather.com/os
+https://p01--bunni--4k4mpjxsptv6.code.run/
+https://securdianedu.spacetechnology.net/
+https://lt-ssxwbw2.157-173-199-182.ip.educationfr.dpdns.org/
+https://seniorseducation.orbitnetworkss.org/
+https://lt-ss70dqz.157-173-199-182.nip.io/
+https://s3.amazonaws.com/cleverlearning/study
+https://0.isylet.net/
+https://craterlake.world/
+https://coolmoviezone.cfd/
+https://educationfr.firebaseapp.com/lt-biology-b61c4ad7.svg
+https://jsjv.china.is/
+https://lt-algebrao6k77.153-76-4-10.ip.educationfr.dpdns.org/
+https://maple1.b-cdn.net/
+https://ember2.b-cdn.net/
+https://stone3.b-cdn.net/
+https://grove4.b-cdn.net/
+https://forest5.b-cdn.net/
+https://tide6.b-cdn.net/
+https://spruce7.b-cdn.net/
+https://shore8.b-cdn.net/
+https://radar9.b-cdn.net/`]
+];
+{
+  const key = value => value.replace(/^https?:\/\//i, '').replace(/\/$/, '').toLowerCase();
+  const known = new Map();
+  for (const group of LINK_GROUPS) for (const url of group.links.split('\n').filter(Boolean)) if (!known.has(key(url))) known.set(key(url), group);
+  for (const [category, name, lines] of DISCORD_DECEMBER_LINKS) {
+    let group = LINK_GROUPS.find(item => item.category === category && item.name === name);
+    for (const url of lines.split('\n')) {
+      const existing = known.get(key(url));
+      if (existing) existing.recent = true;
+      else {
+        if (!group) { group = { category, name, links: '', recent: true }; LINK_GROUPS.push(group); }
+        group.links += (group.links ? '\n' : '') + url; group.recent = true; known.set(key(url), group);
+      }
+    }
+  }
+}
