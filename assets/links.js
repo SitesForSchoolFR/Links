@@ -2552,3 +2552,53 @@ for (const [category, name, lines] of RECEIVED_LINODE_BATCH) {
   const known = new Set(group.links.split('\n').filter(Boolean).map(key));
   for (const url of lines.split(/\s+/).filter(Boolean)) if (!known.has(key(url))) { group.links += `\n${url}`; known.add(key(url)); }
 }
+
+// Endereços completos separados da mensagem; sem data de postagem confirmada.
+const ROOK_LINODE_RECEIVED = [
+  ['Mais links', 'Rook', `https://rookquiz.us-lax-4.linodeobjects.com/index.svg
+https://rookgrade.us-lax-4.linodeobjects.com/index.svg
+https://rookexam.us-lax-4.linodeobjects.com/index.svg
+https://rooknote.us-lax-4.linodeobjects.com/index.svg
+https://rookpage.us-lax-4.linodeobjects.com/index.svg`],
+  ['Mais links', 'Kite', `https://classbay.us-lax-4.linodeobjects.com/index.html
+https://learnpad.us-lax-4.linodeobjects.com/index.html
+https://studynook.us-lax-4.linodeobjects.com/index.html
+https://notegrid.us-lax-4.linodeobjects.com/index.html
+https://lessondesk.us-lax-4.linodeobjects.com/index.html`],
+  ['Mais links', 'Interstellar', `https://pineloft.us-lax-4.linodeobjects.com/index.html
+https://ashprep.us-lax-4.linodeobjects.com/index.html
+https://willowstudy.us-lax-4.linodeobjects.com/index.html
+https://elmloft.us-lax-4.linodeobjects.com/index.html
+https://cedardesk.us-lax-4.linodeobjects.com/index.html`],
+  ['Mais links', 'DogeUB', `https://studybase.us-lax-4.linodeobjects.com/index.html
+https://learngate.us-lax-4.linodeobjects.com/index.html
+https://notehub.us-lax-4.linodeobjects.com/index.html
+https://classgrid.us-lax-4.linodeobjects.com/index.html
+https://studywell.us-lax-4.linodeobjects.com/index.html`],
+  ['Estudos', 'Tung Tung', `https://thinkbaby4.us-lax-4.linodeobjects.com/index.html
+https://thinkbaby5.us-lax-4.linodeobjects.com/index.html
+https://thinkbaby6.us-lax-4.linodeobjects.com/index.html
+https://thinkbaby7.us-lax-4.linodeobjects.com/index.html
+https://thinkbaby8.us-lax-4.linodeobjects.com/index.html`],
+  ['Mais links', 'Flver', `https://flver.nutra-it.co.kr
+https://flver.montanalibre.cl
+https://flver.customiseta.com.br`],
+  ['Estudos', 'StudyHub', `https://fklarpers.s3.amazonaws.com/index.html
+https://fklarpers.s3.amazonaws.com/index.svg
+https://s3.amazonaws.com/fklarpers/index.html`]
+];
+{
+  const key = value => value.replace(/^https?:\/\//i, '').replace(/\/$/, '').toLowerCase();
+  const known = new Map();
+  for (const group of LINK_GROUPS) for (const url of group.links.split('\n').filter(Boolean)) {
+    if (!known.has(key(url))) known.set(key(url), group);
+  }
+  for (const [category, name, lines] of ROOK_LINODE_RECEIVED) {
+    const group = LINK_GROUPS.find(item => item.category === category && item.name === name);
+    for (const url of lines.split('\n')) {
+      const existing = known.get(key(url));
+      if (existing) existing.recent = true;
+      else { group.links += `\n${url}`; group.recent = true; known.set(key(url), group); }
+    }
+  }
+}
