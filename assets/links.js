@@ -2521,3 +2521,34 @@ for (const [category, name, lines] of RECEIVED_ASTRA_FERN_BATCH) {
   const known = new Set(group.links.split('\n').filter(Boolean).map(key));
   for (const url of lines.split(/\s+/).filter(Boolean)) if (!known.has(key(url))) { group.links += `${group.links ? '\n' : ''}${url}`; known.add(key(url)); }
 }
+
+// Endereços recebidos sem data de postagem confirmada.
+const RECEIVED_LINODE_BATCH = [
+['Mais links','Flver',`http://flver.customiseta.com.br http://flver.nutra-it.co.kr http://flver.spboootransauto.ru http://flver.montanalibre.cl http://flver.vdthe.com`],
+['Mais links','Rook',`http://rookquiz.us-lax-4.linodeobjects.com/index.svg http://rookpage.us-lax-4.linodeobjects.com/index.svg http://rook.customiseta.com.br`],
+['Mais links','Kite',`http://learnpad.us-lax-4.linodeobjects.com/index.html http://notegrid.us-lax-4.linodeobjects.com/index.html http://kite.customiseta.com.br`],
+['Mais links','Interstellar',`http://elmloft.us-lax-4.linodeobjects.com/index.html http://cedardesk.us-lax-4.linodeobjects.com/index.html http://interstellar.customiseta.com.br`],
+['Mais links','DogeUB',`http://notehub.us-lax-4.linodeobjects.com/index.html http://classgrid.us-lax-4.linodeobjects.com/index.html http://dogeub.customiseta.com.br`],
+['Estudos','Tung Tung',`http://thinkbaby6.us-lax-4.linodeobjects.com/index.html http://thinkbaby7.us-lax-4.linodeobjects.com/index.html http://tung.customiseta.com.br`],
+['Mais links','Sumi',`http://quillstudy.s3.amazonaws.com/index.html http://s3.amazonaws.com/quillstudy/index.html http://sumimath.s3.us-east-1.amazonaws.com/index.html http://sumimath.s3.amazonaws.com/index.html`],
+['Mais links','Glim',`http://s3.amazonaws.com/deskloft/index.html http://s3.us-east-1.amazonaws.com/deskloft/index.html`],
+['Mais links','Onyx',`http://s3.amazonaws.com/onyxstudy/index.html http://onyxstudy.s3.amazonaws.com/index.html http://onyx.customiseta.com.br`],
+['Mais links','Lunar',`http://s3.us-east-1.amazonaws.com/fernprep/index.html http://fernprep.s3.amazonaws.com/index.html http://lunar.customiseta.com.br`],
+['Mais links','SolaraOS',`http://s3.amazonaws.com/quizharbor/index.svg http://s3.us-east-1.amazonaws.com/quizharbor/index.svg http://solara.customiseta.com.br`],
+['Estudos','Aurora',`http://aurora.customiseta.com.br`],
+['Filmes e séries','Cinera',`http://cinera.customiseta.com.br`],
+['Filmes e séries','Triple T HD',`http://triplethd.customiseta.com.br`],
+['Mais links','Space',`http://space.customiseta.com.br`],
+['Mais links','Utopia',`http://utopia.customiseta.com.br`],
+['Estudos','StudyHub',`http://studyhub.customiseta.com.br`],
+['Mais links','Strawberri',`http://stroberri.customiseta.com.br`],
+['Mais links','Boba',`http://boba.customiseta.com.br`],
+['Mais links','Voya',`http://voya.customiseta.com.br`]
+];
+for (const [category, name, lines] of RECEIVED_LINODE_BATCH) {
+  const group = LINK_GROUPS.find(item => item.category === category && item.name === name);
+  group.recent = true;
+  const key = value => value.replace(/^https?:\/\//i, '').replace(/\/$/, '').toLowerCase();
+  const known = new Set(group.links.split('\n').filter(Boolean).map(key));
+  for (const url of lines.split(/\s+/).filter(Boolean)) if (!known.has(key(url))) { group.links += `\n${url}`; known.add(key(url)); }
+}
