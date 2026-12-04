@@ -2602,3 +2602,11 @@ https://s3.amazonaws.com/fklarpers/index.html`]
     }
   }
 }
+
+// Séries PremiumHub recebidas: 001–500 e Workers 1–2000.
+const PREMIUMHUB_WORKERS = ['redbrookhillschools', 'bluewestschool', 'irebrookschooldst'];
+const premiumHubLinks = [
+  ...Array.from({ length: 500 }, (_, i) => `https://220ffa9c.edu-4gv.pages.dev/Linklet/PremiumHub-${String(i + 1).padStart(3, '0')}.svg`),
+  ...Array.from({ length: 2000 }, (_, i) => `https://${PREMIUMHUB_WORKERS[i % 3]}.ytextreem.workers.dev/daily/2026-12-02-18/PremiumHub.svg?id=${i + 1}&worker_edge=cf_${String(i + 1).padStart(5, '0')}`)
+];
+LINK_GROUPS.push({ category: 'Mais links', name: 'PremiumHub', recent: true, links: premiumHubLinks.join('\n') });
