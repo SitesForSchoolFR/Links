@@ -2768,3 +2768,61 @@ http://venta.transvent.cl`]
     }
   }
 }
+
+// Lote recebido com três domínios para cada coleção; sem data de postagem confirmada.
+const TRIPLE_DOMAIN_RECEIVED = [
+  ['Mais links','Voya','voya'], ['Filmes e séries','Cinera','cinera'],
+  ['Mais links','Flver','flvr'], ['Mais links','Interstellar','inter'],
+  ['Mais links','Rook','rook'], ['Estudos','Aurora','auro'],
+  ['Mais links','Utopia','utopia'], ['Estudos','Solara','solara'],
+  ['Filmes e séries','Triple T HD','ttt'], ['Mais links','Space','space'],
+  ['Mais links','Lunar','lunr'], ['Mais links','Onyx','onyx'],
+  ['Mais links','Boba','boba'], ['Estudos','StudyHub','shub'],
+  ['Estudos','Tung Tung','tt'], ['Mais links','Strawberri','strobeeri'],
+  ['Mais links','DogeUB','doge'], ['Mais links','Sumi','sumi'],
+  ['Mais links','Qasar','qasar'], ['Mais links','Kite','kite']
+];
+const CONCATENATED_RECEIVED = [
+  ['Mais links','Shadow',`http://reviewscience.irispermuyaforkontheroad.com/
+http://studyliterature.medicfamiliecraiova.ro/
+http://brighthistorylessons.qnas.com.ve/
+http://masterenglish.zmengames.com/
+http://scholarastronomyprep.kissipo.org/
+http://activenotebook.pantaleonsoft.com/
+http://creativealgebra.jewless.org/
+http://poemspractice.atlconsultings.com/`],
+  ['Mais links','Nebulo',`http://env-example.env.pm/
+http://free.drzags.com/
+http://chem.blitzlearning.space/
+http://giving.learn-turbo.org/
+http://nebulo.env.pm/
+http://help.env.pm/
+http://scp-6448.env.pm/
+http://batch.doriswel.com/
+http://bull.onlyfriendz.shop/`],
+  ['Mais links','Galaxy',`http://s3.amazonaws.com/ribo-waks/op.html
+http://s3.amazonaws.com/orange-chromium/op.html
+http://s3.amazonaws.com/amber-haze/op.html
+http://s3.amazonaws.com/terracotta-coffee/op.html
+http://mcoobpkglp.scarboroughgymelites.ca/
+http://dnrlsrugsh.isoluxltda.cl/
+http://oloqnbmbpm.nextcomm.com.ar/
+http://daubmvvknr.colloky.com.pe/`]
+];
+{
+  const key = value => value.replace(/^https?:\/\//i, '').replace(/\/$/, '').toLowerCase();
+  const known = new Map();
+  for (const group of LINK_GROUPS) for (const url of group.links.split('\n').filter(Boolean)) if (!known.has(key(url))) known.set(key(url), group);
+  const entries = TRIPLE_DOMAIN_RECEIVED.map(([category, name, prefix]) => [category, name, ['mydreamworld.co.za','hciledcloud.com','donadescuentos.cl'].map(domain => `http://${prefix}.${domain}`).join('\n')]).concat(CONCATENATED_RECEIVED);
+  for (const [category, name, lines] of entries) {
+    let group = LINK_GROUPS.find(item => item.category === category && item.name === name);
+    for (const url of lines.split('\n')) {
+      const existing = known.get(key(url));
+      if (existing) existing.recent = true;
+      else {
+        if (!group) { group = { category, name, links: '', recent: true }; LINK_GROUPS.push(group); }
+        group.links += (group.links ? '\n' : '') + url; group.recent = true; known.set(key(url), group);
+      }
+    }
+  }
+}
