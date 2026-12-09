@@ -2742,3 +2742,29 @@ https://radar9.b-cdn.net/`]
     }
   }
 }
+
+// Endereços adicionais recebidos para Interstellar e Flver.
+const INTERSTELLAR_FLVER_RECEIVED = [
+  ['Interstellar', `http://is5y.z13.web.core.windows.net/
+http://isf78r.z13.web.core.windows.net/
+http://iscka2.z13.web.core.windows.net/
+http://is51jb9.z13.web.core.windows.net/`],
+  ['Flver', `http://nurse.cliftsol.com
+http://entrance.epind.tk
+http://fare.mentzer.org
+http://club.segmentonux.pt
+http://venta.transvent.cl`]
+];
+{
+  const key = value => value.replace(/^https?:\/\//i, '').replace(/\/$/, '').toLowerCase();
+  const known = new Map();
+  for (const group of LINK_GROUPS) for (const url of group.links.split('\n').filter(Boolean)) if (!known.has(key(url))) known.set(key(url), group);
+  for (const [name, lines] of INTERSTELLAR_FLVER_RECEIVED) {
+    const group = LINK_GROUPS.find(item => item.category === 'Mais links' && item.name === name);
+    for (const url of lines.split('\n')) {
+      const existing = known.get(key(url));
+      if (existing) existing.recent = true;
+      else { group.links += `\n${url}`; group.recent = true; known.set(key(url), group); }
+    }
+  }
+}
