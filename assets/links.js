@@ -2826,3 +2826,23 @@ http://daubmvvknr.colloky.com.pe/`]
     }
   }
 }
+
+// Links recebidos para ferramentas Roblox e Minecraft RUST.
+const USEFUL_LINKS_RECEIVED = [
+  ['Mais links', 'Roblox Studio', 'https://web.rustudio.org/'],
+  ['Mais links', 'Roblox Executor', 'https://roblox.zzzzhub.net/'],
+  ['Jogos', 'Minecraft RUST', 'https://web.carrot-craft.org/horizon-26-3-beta']
+];
+{
+  const key = value => value.replace(/^https?:\/\//i, '').replace(/\/$/, '').toLowerCase();
+  const known = new Map();
+  for (const group of LINK_GROUPS) for (const url of group.links.split('\n').filter(Boolean)) if (!known.has(key(url))) known.set(key(url), group);
+  for (const [category, name, url] of USEFUL_LINKS_RECEIVED) {
+    const existing = known.get(key(url));
+    if (existing) { existing.recent = true; continue; }
+    let group = LINK_GROUPS.find(item => item.category === category && item.name === name);
+    if (!group) { group = { category, name, links: '', recent: true }; LINK_GROUPS.push(group); }
+    group.links += (group.links ? '\n' : '') + url;
+    group.recent = true; known.set(key(url), group);
+  }
+}
