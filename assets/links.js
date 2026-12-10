@@ -2943,3 +2943,28 @@ https://additionmath.s3-fips.dualstack.us-east-2.amazonaws.com/index.svg`.split(
     }
   }
 }
+
+// Os nove espelhos Funny.py enviados com parâmetros de 1 a 10.
+const FUNNYPY_1_10_BASES = [
+  'https://cdn.jsdelivr.net/gh/ppkiwi-ppkiwigames/funny.py@main/fun.svg',
+  'https://unpkg.com/ppkiwi-ppkiwigames/funny.py/fun.svg',
+  'https://rawcdn.jsdelivr.net/gh/ppkiwi-ppkiwigames/funny.py@main/fun.svg',
+  'https://testingcf.jsdelivr.net/gh/ppkiwi-ppkiwigames/funny.py@main/fun.svg',
+  'https://originfastly.jsdelivr.net/gh/ppkiwi-ppkiwigames/funny.py@main/fun.svg',
+  'https://jsdelivr.b-cdn.net/gh/ppkiwi-ppkiwigames/funny.py@main/fun.svg',
+  'https://quantil.jsdelivr.net/gh/ppkiwi-ppkiwigames/funny.py@main/fun.svg',
+  'https://gcore.jsdelivr.net/gh/ppkiwi-ppkiwigames/funny.py@main/fun.svg',
+  'https://fastly.jsdelivr.net/gh/ppkiwi-ppkiwigames/funny.py@main/fun.svg'
+];
+const FUNNYPY_1_10_RECEIVED = Array.from({length: 10}, (_, i) => FUNNYPY_1_10_BASES.map(base => `${base}?${i + 1}`)).flat();
+{
+  const group = LINK_GROUPS.find(item => item.category === 'Jogos' && item.name === 'Funny.py');
+  const key = url => url.replace(/^https?:\/\//i, '');
+  const known = new Map();
+  for (const item of LINK_GROUPS) for (const url of item.links.split('\n').filter(Boolean)) if (!known.has(key(url))) known.set(key(url), item);
+  for (const url of FUNNYPY_1_10_RECEIVED) {
+    const existing = known.get(key(url));
+    if (existing) existing.recent = true;
+    else { group.links += `\n${url}`; group.recent = true; known.set(key(url), group); }
+  }
+}
