@@ -3001,3 +3001,62 @@ https://tinyurl.com/opiumdotbest`.split('\n');
     else { group.links += `\n${url}`; group.recent = true; known.set(key(url), group); }
   }
 }
+
+// Links Opium recebidos; datas apenas quando explícitas no histórico.
+const OPIUM_OTHER_RECEIVED = [
+['2026-09-13',`https://computerscience.suzannesorganicssalon.com/apple.svg
+https://4zk2x5.mimo.run/
+https://snoopy-college-tricks.edgeone.dev/apple.svg`],
+['2026-09-29',`https://quizizz.com/_media/opium.best/45146cd9-3380-4119-85cf-66f3abf739a3-v2
+https://cdn.inksoft.com/images/clipart/svg/16872/326ff327-fcf2-483e-9388-3e5f5d77/singlefile.svg
+https://www.brammersathletic.net/uploaded/files/product_options/20260928_232843_902866_singlefile.svg
+https://splitshire.nyc3.digitaloceanspaces.com/uploads/images/1790652862160_687f60e8_singlefile.svg
+https://tinidrop.com/api/file/C2oMmlrA5jUh9mfir48HH7HqMDxYvYIDyQAYzItk`],
+['2026-10-12',`https://www.fluidmath.net/api/administration/thumbnails/314`],
+['2026-11-06',`https://exam475.brandonsbench.net/
+https://exam157.seguy.cl/
+https://exam294.arnet-ag.ch/
+https://exam384.caheobay.com/
+https://exam914.thealternativemedicinecabinet.com/
+https://snoopy539.bassmanbenny.com/
+https://snoopy256.hosteriafutaleufu.cl/
+https://snoopy913.hotelconsuladoinn.com/
+https://snoopy300.garnier-audebourg.org/
+https://snoopy367.andinista.cl/`],
+['2026-11-15',`https://teachhero-production-new.s3.amazonaws.com/attachments/clever-pzI9a8DwLg.svg
+https://s3.amazonaws.com/opiumbest/study
+https://lms.rocket-soft.org/store/1047/setting/avatar.svg`],
+['2026-11-16',`https://shen.rest/`],
+['2026-11-28',`https://snoopyrunning.atlightspeed.thalamx.com/
+https://governmentverified-education.tehspinx.com/`],
+['2026-11-29',`https://dotbest.vets.co.il/
+https://readingatdogs-practice.invierteahora.cl/
+https://dogelearning.decipherindia.com/
+https://dogelearning.hotel-ramina.ro/
+https://dogelearning.pimentas.org/`],
+['2026-11-30',`https://aakash.cfd/
+https://governmenttabs.uwgraduation.org/
+https://dotbest.romppais.ca/`],
+['2026-12-01',`https://o-p-i-u-m.vercel.app/
+https://whatever.livingit.info/`],
+['2026-12-04',`https://anything.goscotland.info/
+https://snoopy314.blackravenband.com/
+https://snoopy420.ilogica-soluciones.cl/
+https://snoopy354.sunny-screw.com/`],
+['2026-12-07',`https://a.squeezebenz.shop/
+https://anything.squeezebenz.shop/
+https://script.google.com/macros/s/AKfycbznsiL9kX_Ot_LCi5zYGUQdMmR3GMWwPUm5fUi_ODkTyywXEm4JieJGl-BWqVwIjX4/exec`],
+[null,`https://ixl-backend-cdn.b-cdn.net/`]
+];
+{
+  const key = value => value.replace(/^https?:\/\//i, '').replace(/\/$/, '');
+  const group = LINK_GROUPS.find(item => item.category === 'Estudos' && item.name === 'Opium');
+  const known = new Map();
+  for (const item of LINK_GROUPS) for (const url of item.links.split('\n').filter(Boolean)) if (!known.has(key(url))) known.set(key(url), {item, url: /^https?:\/\//i.test(url) ? url : `https://${url}`});
+  for (const [date, lines] of OPIUM_OTHER_RECEIVED) for (const url of lines.split('\n')) {
+    let existing = known.get(key(url));
+    if (!existing) { group.links += `\n${url}`; existing = {item: group, url}; known.set(key(url), existing); }
+    existing.item.recent = true;
+    if (date && (!LINK_DATES.has(existing.url) || date < LINK_DATES.get(existing.url))) LINK_DATES.set(existing.url, date);
+  }
+}
