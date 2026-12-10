@@ -41,10 +41,16 @@ for (const name of categories) {
   filters.append(button);
 }
 document.querySelector('#total').textContent = `♡ ${groups.reduce((n,g) => n + g.urls.length, 0)} links na coleção`;
+function httpsLinks(text) {
+  return text.split('\n').map(value => {
+    const url = value.trim();
+    return url ? `https://${url.replace(/^https?:\/\//i, '')}` : '';
+  }).join('\n');
+}
 async function copyLinks(text, successMessage, status) {
   try {
     if (!navigator.clipboard || !navigator.clipboard.writeText) throw new Error('Área de transferência indisponível');
-    await navigator.clipboard.writeText(text);
+    await navigator.clipboard.writeText(httpsLinks(text));
     status.textContent = successMessage;
   } catch (_) {
     status.textContent = 'Não foi possível copiar. Verifique a permissão de acesso à área de transferência do navegador.';
@@ -78,6 +84,18 @@ function render() {
     copyAll.textContent = category === 'Antigos' ? 'Copiar todos os links antigos' : 'Copiar todos os links';
     copyAll.setAttribute('aria-label', `${category === 'Antigos' ? 'Copiar todos os links antigos' : 'Copiar todos os links'} da coleção ${group.name}`);
     copyAll.addEventListener('click', () => copyLinks(eligible.join('\n'), category === 'Antigos' ? `Links antigos de ${group.name} foram copiados.` : `Todos os links de ${group.name} foram copiados.`, copyStatus));
+    const download = document.createElement('button'); download.type = 'button'; download.className = 'download-links';
+    download.textContent = 'Baixar links (.txt)';
+    download.addEventListener('click', () => {
+      const content = httpsLinks(eligible.join('\n'));
+      const blob = new Blob([content], {type: 'text/plain;charset=utf-8'});
+      const objectUrl = URL.createObjectURL(blob);
+      const anchor = document.createElement('a');
+      anchor.href = objectUrl;
+      anchor.download = `${group.name.replace(/[\\/:*?"<>|\x00-\x1f]/g, '-').trim() || 'links'}.txt`;
+      document.body.append(anchor); anchor.click(); anchor.remove();
+      setTimeout(() => URL.revokeObjectURL(objectUrl), 1000);
+    });
     const list = document.createElement('ul');
     for (const url of matching) {
       const li = document.createElement('li'); const link = document.createElement('a');
@@ -114,7 +132,7 @@ function render() {
       copy.addEventListener('click', () => copyLinks(url, 'Link copiado.', copyStatus));
       li.append(link, copy, favorite); list.append(li);
     }
-    details.append(summary, copyAll, copyStatus, list);
+    details.append(summary, copyAll, download, copyStatus, list);
     if (group.note) {
       const note = document.createElement('p'); note.className = 'card-note'; note.textContent = group.note;
       details.append(note);
