@@ -2846,3 +2846,28 @@ const USEFUL_LINKS_RECEIVED = [
     group.recent = true; known.set(key(url), group);
   }
 }
+
+// Série Duck Math recebida: IDs 383–2882, com parâmetros e espelhos originais.
+const DUCKMATH_DAILY_BASES = [
+  'https://cdn.statically.io/gh/donoEla/daily-linkdrops/main/DuckMath.html',
+  'https://esm.sh/gh/donoEla/daily-linkdrops@main/DuckMath.html',
+  'https://cdn.esm.sh/gh/donoEla/daily-linkdrops@main/DuckMath.html',
+  'https://raw.esm.sh/gh/donoEla/daily-linkdrops@main/DuckMath.html',
+  'https://rawcdn.githack.com/donoEla/daily-linkdrops/main/DuckMath.html',
+  'https://raw.githack.com/donoEla/daily-linkdrops/main/DuckMath.html'
+];
+const DUCKMATH_DAILY_RECEIVED = Array.from({length: 2500}, (_, i) => {
+  const id = i + 383;
+  return `${DUCKMATH_DAILY_BASES[id % 6]}?id=${id}&mirror=v${Math.floor(id / 6) + 1}`;
+});
+{
+  const group = LINK_GROUPS.find(item => item.category === 'Jogos' && item.name === 'Duck Math');
+  const key = url => url.replace(/^https?:\/\//i, '');
+  const known = new Map();
+  for (const item of LINK_GROUPS) for (const url of item.links.split('\n').filter(Boolean)) if (!known.has(key(url))) known.set(key(url), item);
+  for (const url of DUCKMATH_DAILY_RECEIVED) {
+    const existing = known.get(key(url));
+    if (existing) existing.recent = true;
+    else { group.links += `\n${url}`; group.recent = true; known.set(key(url), group); }
+  }
+}
