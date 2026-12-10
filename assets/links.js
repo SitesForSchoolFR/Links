@@ -2871,3 +2871,75 @@ const DUCKMATH_DAILY_RECEIVED = Array.from({length: 2500}, (_, i) => {
     else { group.links += `\n${url}`; group.recent = true; known.set(key(url), group); }
   }
 }
+
+// Links visíveis no histórico recebido; anexos mencionados não foram fornecidos.
+const FUNNYPY_CDNS = ['cdn.jsdmirror.com','jsd.onmicrosoft.cn','jsdelivr.b-cdn.net','originfastly.jsdelivr.net','quantil.jsdelivr.net','testingcf.jsdelivr.net','gcore.jsdelivr.net','fastly.jsdelivr.net','cdn.jsdelivr.net'];
+const FUNNYPY_RECEIVED = [
+  ...FUNNYPY_CDNS.map(host => `https://${host}/gh/ppkiwi-ppkiwigames/this-so-fun@main/funnypy.svg`),
+  'https://cdn.statically.io/gh/ppkiwi-ppkiwigames/this-so-fun/main/funnypy.svg',
+  'https://cdn.jsdelivr.net/combine/gh/ppkiwi-ppkiwigames/this-so-fun@main/funnypy.svg',
+  ...['raw.githubusercontent.com','raw.githack.com','rawcdn.githack.com'].map(host => `https://${host}/ppkiwi-ppkiwigames/this-so-fun/main/funnypy.svg`),
+  'https://ppkiwi-ppkiwigames.github.io/this-so-fun/funnypy.svg',
+  'https://ppkiwi-ppkiwigames.codeberg.page/this-so-fun/funnypy.svg',
+  'https://ppkiwi-ppkiwigames.gitlab.io/this-so-fun/funnypy.svg',
+  'https://ghfast.top/https://raw.githubusercontent.com/ppkiwi-ppkiwigames/this-so-fun/main/funnypy.svg',
+  'https://is.gd/gZFNzI','https://v.gd/J6DGif','https://tinyurl.com/2xsls6rd','https://da.gd/zgZQXL','https://clck.ru/3X2jFD',
+  ...['submission_id=55088&module_item_id=642487&user_id=9940','submission_id=10&module_item_id=35923470&user_id=81368670','submission_id=33857&module_item_id=39&user_id=543814840419','submission_id=801292&module_item_id=7&user_id=4548829','submission_id=53601&module_item_id=137493241743&user_id=5948929902','submission_id=276&module_item_id=397349&user_id=8366'].map(q => `https://script.google.com/macros/s/AKfycbxxwmlCKmKgMNKjjgI9TwTavkoUWr5p4ijY2c1Mesxt8VDXFS5JDFcYYUqILb8AcN9L/exec?${q}&download=1`),
+  'https://script.google.com/macros/s/AKfycbyjei340Nx-ZXjMruUqByVZHvu6F8h6mBnTWQyhkvUGMgg6Jw_MBqy9Eauj3GNhABklVA/exec',
+  'https://classroomfun.b-cdn.net/',
+  ...['newupd.svg','chatting.svg','fun.svg'].flatMap(file => [...FUNNYPY_CDNS.map(host => `https://${host}/gh/ppkiwi-ppkiwigames/funny.py@main/svgs/${file}`), `https://cdn.jsdelivr.net/combine/gh/ppkiwi-ppkiwigames/funny.py@main/svgs/${file}`]),
+  ...['raw.githubusercontent.com','raw.githack.com','rawcdn.githack.com'].map(host => `https://${host}/ppkiwi-ppkiwigames/funny.py/main/svgs/newupd.svg`),
+  'https://cdn.statically.io/gh/ppkiwi-ppkiwigames/funny.py/main/svgs/newupd.svg',
+  'https://ppkiwi-ppkiwigames.github.io/funny.py/svgs/newupd.svg',
+  'https://ppkiwi-ppkiwigames.codeberg.page/funny.py/svgs/newupd.svg',
+  'https://ppkiwi-ppkiwigames.gitlab.io/funny.py/svgs/newupd.svg',
+  'https://ghfast.top/https://raw.githubusercontent.com/ppkiwi-ppkiwigames/funny.py/main/svgs/newupd.svg',
+  'https://is.gd/NOz8C9','https://v.gd/9s7lpE','https://tinyurl.com/276b857f','https://da.gd/wL04BN','https://clck.ru/3X3HF2',
+  'https://cdn.jsdelivr.net/gh/ppkiwi-ppkiwigames/funny.py@main/fun.svg?1',
+  'https://unpkg.com/ppkiwi-ppkiwigames/funny.py/fun.svg?1',
+  'https://rawcdn.jsdelivr.net/gh/ppkiwi-ppkiwigames/funny.py@main/fun.svg?1',
+  'https://testingcf.jsdelivr.net/gh/ppkiwi-ppkiwigames/funny.py@main/fun.svg?1',
+  'https://originfastly.jsdelivr.net/gh/ppkiwi-ppkiwigames/funny.py@main/fun.svg?1',
+  'https://jsdelivr.b-cdn.net/gh/ppkiwi-ppkiwigames/funny.py@main/fun.svg?1',
+  ...['cdn.jsdelivr.net','fastly.jsdelivr.net','gcore.jsdelivr.net','quantil.jsdelivr.net','jsdelivr.b-cdn.net'].map(host => `https://${host}/gh/ppkiwi-ppkiwigames/funny.py@main/svgs/fun.svg?1`),
+  'https://unpkg.com/ppkiwi-ppkiwigames/funny.py/svgs/fun.svg?1'
+];
+const PPKIWI_RECEIVED = [
+  ['Jogos','Funny.py',FUNNYPY_RECEIVED],
+  ['Mais links','Zodiac',['https://zodiac.china.is/','https://zodiac.g2g.asia/','https://zodiac.g2g.my/','https://zodiac.japan.is/','https://zodiac.tb2.net/']],
+  ['Mais links','Achroma',Array.from({length:6}, (_, i) => `https://script.google.com/macros/s/AKfycbz3UtTfMUVlhw8YK0e5vstTY3ZBe8h4jrDqZP3Hfmgs9g5B8yNmCRGt5yH9cWMBsbWC/exec?id=${i+1}&key=${i+1}`)],
+  ['Jogos','Duck Math',`http://tatuta20.172.93.103.248.nip.io/
+http://lanusi38.172.93.103.248.sslip.io/
+http://warija89.172.93.103.248.nip.io/
+http://rusorura87.172.93.103.248.sslip.io/
+http://cutoju13.172.93.103.248.nip.io/
+http://tiziko61.172.93.103.248.sslip.io/
+http://zojoto23.172.93.103.248.nip.io/
+http://wisunamo11.172.93.103.248.sslip.io/
+http://macuzi27.172.93.103.248.nip.io/
+http://sehikine30.172.93.103.248.sslip.io/`.split('\n')],
+  ['Mais links','Mais descobertas',`https://additionmath.s3.us-east-2.amazonaws.com/index.html
+https://additionmath.s3.dualstack.us-east-2.amazonaws.com/index.html
+https://addtionmath.s3-fips.us-east-2.amazonaws.com/index.html
+https://additionmath.s3-fips.dualstack.us-east-2.amazonaws.com/index.html
+https://additionmath.s3.us-east-2.amazonaws.com/index.svg
+https://additionmath.s3.dualstack.us-east-2.amazonaws.com/index.svg
+https://addtionmath.s3-fips.us-east-2.amazonaws.com/index.svg
+https://additionmath.s3-fips.dualstack.us-east-2.amazonaws.com/index.svg`.split('\n')]
+];
+{
+  const key = value => value.replace(/^https?:\/\//i, '').replace(/\/$/, '');
+  const known = new Map();
+  for (const group of LINK_GROUPS) for (const url of group.links.split('\n').filter(Boolean)) if (!known.has(key(url))) known.set(key(url), group);
+  for (const [category, name, urls] of PPKIWI_RECEIVED) {
+    let group = LINK_GROUPS.find(item => item.category === category && item.name === name);
+    for (const url of urls) {
+      const existing = known.get(key(url));
+      if (existing) existing.recent = true;
+      else {
+        if (!group) { group = { category, name, links: '', recent: true }; LINK_GROUPS.push(group); }
+        group.links += (group.links ? '\n' : '') + url; group.recent = true; known.set(key(url), group);
+      }
+    }
+  }
+}
