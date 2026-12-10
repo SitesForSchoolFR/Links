@@ -2968,3 +2968,36 @@ const FUNNYPY_1_10_RECEIVED = Array.from({length: 10}, (_, i) => FUNNYPY_1_10_BA
     else { group.links += `\n${url}`; group.recent = true; known.set(key(url), group); }
   }
 }
+
+// Links oficiais Opium enviados em novembro de 2026.
+const OPIUM_OFFICIAL_RECEIVED = `https://opium.best/
+https://s3.amazonaws.com/opiumbest/study
+https://cdn.jsdelivr.net/gh/OpiumBest/svg@main/icon.svg
+https://opiumbest.s3.amazonaws.com/study
+https://storage.googleapis.com/opiumbest/study.html
+https://opiumbest.storage.googleapis.com/study.html
+https://cdn.statically.io/gh/OpiumBest/svg@main/icon.svg
+https://opiumbest.github.io/
+https://jsdelivr.b-cdn.net/gh/OpiumBest/svg@main/icon.svg
+http://esm.sh/gh/OpiumBest/svg/icon.svg?raw
+https://s3.amazonaws.com/cleverlearning/study
+https://cleverlearning.s3.amazonaws.com/study
+https://storage.googleapis.com/gclassroom/study.html
+https://gclassroom.storage.googleapis.com/study.html
+https://s3.amazonaws.com/opiumbull/study
+https://cdn.jsdelivr.net/gh/opiumbest/bull33@main/icon.svg
+http://esm.sh/gh/OpiumBest/bull33/icon.svg?raw
+https://cdn.statically.io/gh/OpiumBest/bull33@main/icon.svg
+https://opiumbull.s3.amazonaws.com/study
+https://tinyurl.com/opiumdotbest`.split('\n');
+{
+  const key = url => url.replace(/^https?:\/\//i, '').replace(/\/$/, '');
+  const group = LINK_GROUPS.find(item => item.category === 'Estudos' && item.name === 'Opium');
+  const known = new Map();
+  for (const item of LINK_GROUPS) for (const url of item.links.split('\n').filter(Boolean)) if (!known.has(key(url))) known.set(key(url), item);
+  for (const url of OPIUM_OFFICIAL_RECEIVED) {
+    const existing = known.get(key(url));
+    if (existing) existing.recent = true;
+    else { group.links += `\n${url}`; group.recent = true; known.set(key(url), group); }
+  }
+}
