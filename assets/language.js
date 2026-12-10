@@ -4,6 +4,7 @@
     'Novos': ['New', 'Nuevos'], 'Jogos': ['Games', 'Juegos'], 'Estudos': ['Study', 'Estudios'],
     'Todos': ['All', 'Todos'], 'Favoritos': ['Favorites', 'Favoritos'], 'Antigos': ['Old', 'Antiguos'],
     'Mais links': ['More links', 'Más enlaces'], 'Melhores': ['Best', 'Mejores'], 'Filmes e séries': ['Movies and series', 'Películas y series'],
+    'Baixar links (.txt)': ['Download links (.txt)', 'Descargar enlaces (.txt)'],
     'Copiar': ['Copy', 'Copiar'], 'Copiar todos os links': ['Copy all links', 'Copiar todos los enlaces'],
     'Copiar todos os links antigos': ['Copy all old links', 'Copiar todos los enlaces antiguos'],
     'Link copiado.': ['Link copied.', 'Enlace copiado.'], 'Abrir em about:blank': ['Open in about:blank', 'Abrir en about:blank'],
