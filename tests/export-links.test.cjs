@@ -13,6 +13,8 @@ test('cópia individual, coleção e download preservam URL com HTTPS', async ()
   const source = fs.readFileSync(path.join(__dirname,'../assets/app.js'),'utf8').split('// O som é opt-in')[0];
   w.eval(`const LINK_GROUPS = [{category:'Jogos',name:'Teste',links:'http://example.com/a?id=1&x=2\\nhttps://example.org/b\\nexample.net/c',recent:true}]; const UNBLOCKER_COLLECTIONS = new Set(); function isOldLink(){return true;}\n${source}`);
   const doc=w.document;
+  const details = doc.querySelector('details');
+  details.open = true; details.dispatchEvent(new w.Event('toggle'));
   doc.querySelector('.copy-link').click(); await new Promise(r => setImmediate(r));
   assert.equal(copied, 'https://example.com/a?id=1&x=2');
   doc.querySelector('.copy-all').click(); await new Promise(r => setImmediate(r));
