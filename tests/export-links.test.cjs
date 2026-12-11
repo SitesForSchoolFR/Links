@@ -1,0 +1,24 @@
+const { test } = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const { JSDOM } = require('jsdom');
+test('cópia individual, coleção e download preservam URL com HTTPS', async () => {
+  const dom = new JSDOM('<div id="filters"></div><input id="search"><span id="total"></span><div id="grid"></div><span id="results"></span><span id="empty"></span>', {url:'https://example.org/',runScripts:'outside-only'});
+  const w = dom.window; let copied; let blob; let filename;
+  Object.defineProperty(w.navigator, 'clipboard', {value:{writeText: async x => { copied = x; }}});
+  w.URL.createObjectURL = b => { blob = b; return 'blob:test'; };
+  w.URL.revokeObjectURL = () => {};
+  w.HTMLAnchorElement.prototype.click = function() { filename = this.download; };
+  const source = fs.readFileSync(path.join(__dirname,'../assets/app.js'),'utf8').split('// O som é opt-in')[0];
+  w.eval(`const LINK_GROUPS = [{category:'Jogos',name:'Teste',links:'http://example.com/a?id=1&x=2\\nhttps://example.org/b\\nexample.net/c',recent:true}]; const UNBLOCKER_COLLECTIONS = new Set(); function isOldLink(){return true;}\n${source}`);
+  const doc=w.document;
+  doc.querySelector('.copy-link').click(); await new Promise(r => setImmediate(r));
+  assert.equal(copied, 'https://example.com/a?id=1&x=2');
+  doc.querySelector('.copy-all').click(); await new Promise(r => setImmediate(r));
+  assert.equal(copied, 'https://example.com/a?id=1&x=2\nhttps://example.org/b\nhttps://example.net/c');
+  doc.querySelector('.download-links').click();
+  assert.equal(filename, 'Teste.txt');
+  const text = await new Promise((resolve,reject) => { const r=new w.FileReader(); r.onload=()=>resolve(r.result); r.onerror=reject; r.readAsText(blob); });
+  assert.equal(text, copied); dom.window.close();
+});

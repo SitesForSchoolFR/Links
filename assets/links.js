@@ -2871,3 +2871,192 @@ const DUCKMATH_DAILY_RECEIVED = Array.from({length: 2500}, (_, i) => {
     else { group.links += `\n${url}`; group.recent = true; known.set(key(url), group); }
   }
 }
+
+// Links visíveis no histórico recebido; anexos mencionados não foram fornecidos.
+const FUNNYPY_CDNS = ['cdn.jsdmirror.com','jsd.onmicrosoft.cn','jsdelivr.b-cdn.net','originfastly.jsdelivr.net','quantil.jsdelivr.net','testingcf.jsdelivr.net','gcore.jsdelivr.net','fastly.jsdelivr.net','cdn.jsdelivr.net'];
+const FUNNYPY_RECEIVED = [
+  ...FUNNYPY_CDNS.map(host => `https://${host}/gh/ppkiwi-ppkiwigames/this-so-fun@main/funnypy.svg`),
+  'https://cdn.statically.io/gh/ppkiwi-ppkiwigames/this-so-fun/main/funnypy.svg',
+  'https://cdn.jsdelivr.net/combine/gh/ppkiwi-ppkiwigames/this-so-fun@main/funnypy.svg',
+  ...['raw.githubusercontent.com','raw.githack.com','rawcdn.githack.com'].map(host => `https://${host}/ppkiwi-ppkiwigames/this-so-fun/main/funnypy.svg`),
+  'https://ppkiwi-ppkiwigames.github.io/this-so-fun/funnypy.svg',
+  'https://ppkiwi-ppkiwigames.codeberg.page/this-so-fun/funnypy.svg',
+  'https://ppkiwi-ppkiwigames.gitlab.io/this-so-fun/funnypy.svg',
+  'https://ghfast.top/https://raw.githubusercontent.com/ppkiwi-ppkiwigames/this-so-fun/main/funnypy.svg',
+  'https://is.gd/gZFNzI','https://v.gd/J6DGif','https://tinyurl.com/2xsls6rd','https://da.gd/zgZQXL','https://clck.ru/3X2jFD',
+  ...['submission_id=55088&module_item_id=642487&user_id=9940','submission_id=10&module_item_id=35923470&user_id=81368670','submission_id=33857&module_item_id=39&user_id=543814840419','submission_id=801292&module_item_id=7&user_id=4548829','submission_id=53601&module_item_id=137493241743&user_id=5948929902','submission_id=276&module_item_id=397349&user_id=8366'].map(q => `https://script.google.com/macros/s/AKfycbxxwmlCKmKgMNKjjgI9TwTavkoUWr5p4ijY2c1Mesxt8VDXFS5JDFcYYUqILb8AcN9L/exec?${q}&download=1`),
+  'https://script.google.com/macros/s/AKfycbyjei340Nx-ZXjMruUqByVZHvu6F8h6mBnTWQyhkvUGMgg6Jw_MBqy9Eauj3GNhABklVA/exec',
+  'https://classroomfun.b-cdn.net/',
+  ...['newupd.svg','chatting.svg','fun.svg'].flatMap(file => [...FUNNYPY_CDNS.map(host => `https://${host}/gh/ppkiwi-ppkiwigames/funny.py@main/svgs/${file}`), `https://cdn.jsdelivr.net/combine/gh/ppkiwi-ppkiwigames/funny.py@main/svgs/${file}`]),
+  ...['raw.githubusercontent.com','raw.githack.com','rawcdn.githack.com'].map(host => `https://${host}/ppkiwi-ppkiwigames/funny.py/main/svgs/newupd.svg`),
+  'https://cdn.statically.io/gh/ppkiwi-ppkiwigames/funny.py/main/svgs/newupd.svg',
+  'https://ppkiwi-ppkiwigames.github.io/funny.py/svgs/newupd.svg',
+  'https://ppkiwi-ppkiwigames.codeberg.page/funny.py/svgs/newupd.svg',
+  'https://ppkiwi-ppkiwigames.gitlab.io/funny.py/svgs/newupd.svg',
+  'https://ghfast.top/https://raw.githubusercontent.com/ppkiwi-ppkiwigames/funny.py/main/svgs/newupd.svg',
+  'https://is.gd/NOz8C9','https://v.gd/9s7lpE','https://tinyurl.com/276b857f','https://da.gd/wL04BN','https://clck.ru/3X3HF2',
+  'https://cdn.jsdelivr.net/gh/ppkiwi-ppkiwigames/funny.py@main/fun.svg?1',
+  'https://unpkg.com/ppkiwi-ppkiwigames/funny.py/fun.svg?1',
+  'https://rawcdn.jsdelivr.net/gh/ppkiwi-ppkiwigames/funny.py@main/fun.svg?1',
+  'https://testingcf.jsdelivr.net/gh/ppkiwi-ppkiwigames/funny.py@main/fun.svg?1',
+  'https://originfastly.jsdelivr.net/gh/ppkiwi-ppkiwigames/funny.py@main/fun.svg?1',
+  'https://jsdelivr.b-cdn.net/gh/ppkiwi-ppkiwigames/funny.py@main/fun.svg?1',
+  ...['cdn.jsdelivr.net','fastly.jsdelivr.net','gcore.jsdelivr.net','quantil.jsdelivr.net','jsdelivr.b-cdn.net'].map(host => `https://${host}/gh/ppkiwi-ppkiwigames/funny.py@main/svgs/fun.svg?1`),
+  'https://unpkg.com/ppkiwi-ppkiwigames/funny.py/svgs/fun.svg?1'
+];
+const PPKIWI_RECEIVED = [
+  ['Jogos','Funny.py',FUNNYPY_RECEIVED],
+  ['Mais links','Zodiac',['https://zodiac.china.is/','https://zodiac.g2g.asia/','https://zodiac.g2g.my/','https://zodiac.japan.is/','https://zodiac.tb2.net/']],
+  ['Mais links','Achroma',Array.from({length:6}, (_, i) => `https://script.google.com/macros/s/AKfycbz3UtTfMUVlhw8YK0e5vstTY3ZBe8h4jrDqZP3Hfmgs9g5B8yNmCRGt5yH9cWMBsbWC/exec?id=${i+1}&key=${i+1}`)],
+  ['Jogos','Duck Math',`http://tatuta20.172.93.103.248.nip.io/
+http://lanusi38.172.93.103.248.sslip.io/
+http://warija89.172.93.103.248.nip.io/
+http://rusorura87.172.93.103.248.sslip.io/
+http://cutoju13.172.93.103.248.nip.io/
+http://tiziko61.172.93.103.248.sslip.io/
+http://zojoto23.172.93.103.248.nip.io/
+http://wisunamo11.172.93.103.248.sslip.io/
+http://macuzi27.172.93.103.248.nip.io/
+http://sehikine30.172.93.103.248.sslip.io/`.split('\n')],
+  ['Mais links','Mais descobertas',`https://additionmath.s3.us-east-2.amazonaws.com/index.html
+https://additionmath.s3.dualstack.us-east-2.amazonaws.com/index.html
+https://addtionmath.s3-fips.us-east-2.amazonaws.com/index.html
+https://additionmath.s3-fips.dualstack.us-east-2.amazonaws.com/index.html
+https://additionmath.s3.us-east-2.amazonaws.com/index.svg
+https://additionmath.s3.dualstack.us-east-2.amazonaws.com/index.svg
+https://addtionmath.s3-fips.us-east-2.amazonaws.com/index.svg
+https://additionmath.s3-fips.dualstack.us-east-2.amazonaws.com/index.svg`.split('\n')]
+];
+{
+  const key = value => value.replace(/^https?:\/\//i, '').replace(/\/$/, '');
+  const known = new Map();
+  for (const group of LINK_GROUPS) for (const url of group.links.split('\n').filter(Boolean)) if (!known.has(key(url))) known.set(key(url), group);
+  for (const [category, name, urls] of PPKIWI_RECEIVED) {
+    let group = LINK_GROUPS.find(item => item.category === category && item.name === name);
+    for (const url of urls) {
+      const existing = known.get(key(url));
+      if (existing) existing.recent = true;
+      else {
+        if (!group) { group = { category, name, links: '', recent: true }; LINK_GROUPS.push(group); }
+        group.links += (group.links ? '\n' : '') + url; group.recent = true; known.set(key(url), group);
+      }
+    }
+  }
+}
+
+// Os nove espelhos Funny.py enviados com parâmetros de 1 a 10.
+const FUNNYPY_1_10_BASES = [
+  'https://cdn.jsdelivr.net/gh/ppkiwi-ppkiwigames/funny.py@main/fun.svg',
+  'https://unpkg.com/ppkiwi-ppkiwigames/funny.py/fun.svg',
+  'https://rawcdn.jsdelivr.net/gh/ppkiwi-ppkiwigames/funny.py@main/fun.svg',
+  'https://testingcf.jsdelivr.net/gh/ppkiwi-ppkiwigames/funny.py@main/fun.svg',
+  'https://originfastly.jsdelivr.net/gh/ppkiwi-ppkiwigames/funny.py@main/fun.svg',
+  'https://jsdelivr.b-cdn.net/gh/ppkiwi-ppkiwigames/funny.py@main/fun.svg',
+  'https://quantil.jsdelivr.net/gh/ppkiwi-ppkiwigames/funny.py@main/fun.svg',
+  'https://gcore.jsdelivr.net/gh/ppkiwi-ppkiwigames/funny.py@main/fun.svg',
+  'https://fastly.jsdelivr.net/gh/ppkiwi-ppkiwigames/funny.py@main/fun.svg'
+];
+const FUNNYPY_1_10_RECEIVED = Array.from({length: 10}, (_, i) => FUNNYPY_1_10_BASES.map(base => `${base}?${i + 1}`)).flat();
+{
+  const group = LINK_GROUPS.find(item => item.category === 'Jogos' && item.name === 'Funny.py');
+  const key = url => url.replace(/^https?:\/\//i, '');
+  const known = new Map();
+  for (const item of LINK_GROUPS) for (const url of item.links.split('\n').filter(Boolean)) if (!known.has(key(url))) known.set(key(url), item);
+  for (const url of FUNNYPY_1_10_RECEIVED) {
+    const existing = known.get(key(url));
+    if (existing) existing.recent = true;
+    else { group.links += `\n${url}`; group.recent = true; known.set(key(url), group); }
+  }
+}
+
+// Links oficiais Opium enviados em novembro de 2026.
+const OPIUM_OFFICIAL_RECEIVED = `https://opium.best/
+https://s3.amazonaws.com/opiumbest/study
+https://cdn.jsdelivr.net/gh/OpiumBest/svg@main/icon.svg
+https://opiumbest.s3.amazonaws.com/study
+https://storage.googleapis.com/opiumbest/study.html
+https://opiumbest.storage.googleapis.com/study.html
+https://cdn.statically.io/gh/OpiumBest/svg@main/icon.svg
+https://opiumbest.github.io/
+https://jsdelivr.b-cdn.net/gh/OpiumBest/svg@main/icon.svg
+http://esm.sh/gh/OpiumBest/svg/icon.svg?raw
+https://s3.amazonaws.com/cleverlearning/study
+https://cleverlearning.s3.amazonaws.com/study
+https://storage.googleapis.com/gclassroom/study.html
+https://gclassroom.storage.googleapis.com/study.html
+https://s3.amazonaws.com/opiumbull/study
+https://cdn.jsdelivr.net/gh/opiumbest/bull33@main/icon.svg
+http://esm.sh/gh/OpiumBest/bull33/icon.svg?raw
+https://cdn.statically.io/gh/OpiumBest/bull33@main/icon.svg
+https://opiumbull.s3.amazonaws.com/study
+https://tinyurl.com/opiumdotbest`.split('\n');
+{
+  const key = url => url.replace(/^https?:\/\//i, '').replace(/\/$/, '');
+  const group = LINK_GROUPS.find(item => item.category === 'Estudos' && item.name === 'Opium');
+  const known = new Map();
+  for (const item of LINK_GROUPS) for (const url of item.links.split('\n').filter(Boolean)) if (!known.has(key(url))) known.set(key(url), item);
+  for (const url of OPIUM_OFFICIAL_RECEIVED) {
+    const existing = known.get(key(url));
+    if (existing) existing.recent = true;
+    else { group.links += `\n${url}`; group.recent = true; known.set(key(url), group); }
+  }
+}
+
+// Links Opium recebidos; datas apenas quando explícitas no histórico.
+const OPIUM_OTHER_RECEIVED = [
+['2026-09-13',`https://computerscience.suzannesorganicssalon.com/apple.svg
+https://4zk2x5.mimo.run/
+https://snoopy-college-tricks.edgeone.dev/apple.svg`],
+['2026-09-29',`https://quizizz.com/_media/opium.best/45146cd9-3380-4119-85cf-66f3abf739a3-v2
+https://cdn.inksoft.com/images/clipart/svg/16872/326ff327-fcf2-483e-9388-3e5f5d77/singlefile.svg
+https://www.brammersathletic.net/uploaded/files/product_options/20260928_232843_902866_singlefile.svg
+https://splitshire.nyc3.digitaloceanspaces.com/uploads/images/1790652862160_687f60e8_singlefile.svg
+https://tinidrop.com/api/file/C2oMmlrA5jUh9mfir48HH7HqMDxYvYIDyQAYzItk`],
+['2026-10-12',`https://www.fluidmath.net/api/administration/thumbnails/314`],
+['2026-11-06',`https://exam475.brandonsbench.net/
+https://exam157.seguy.cl/
+https://exam294.arnet-ag.ch/
+https://exam384.caheobay.com/
+https://exam914.thealternativemedicinecabinet.com/
+https://snoopy539.bassmanbenny.com/
+https://snoopy256.hosteriafutaleufu.cl/
+https://snoopy913.hotelconsuladoinn.com/
+https://snoopy300.garnier-audebourg.org/
+https://snoopy367.andinista.cl/`],
+['2026-11-15',`https://teachhero-production-new.s3.amazonaws.com/attachments/clever-pzI9a8DwLg.svg
+https://s3.amazonaws.com/opiumbest/study
+https://lms.rocket-soft.org/store/1047/setting/avatar.svg`],
+['2026-11-16',`https://shen.rest/`],
+['2026-11-28',`https://snoopyrunning.atlightspeed.thalamx.com/
+https://governmentverified-education.tehspinx.com/`],
+['2026-11-29',`https://dotbest.vets.co.il/
+https://readingatdogs-practice.invierteahora.cl/
+https://dogelearning.decipherindia.com/
+https://dogelearning.hotel-ramina.ro/
+https://dogelearning.pimentas.org/`],
+['2026-11-30',`https://aakash.cfd/
+https://governmenttabs.uwgraduation.org/
+https://dotbest.romppais.ca/`],
+['2026-12-01',`https://o-p-i-u-m.vercel.app/
+https://whatever.livingit.info/`],
+['2026-12-04',`https://anything.goscotland.info/
+https://snoopy314.blackravenband.com/
+https://snoopy420.ilogica-soluciones.cl/
+https://snoopy354.sunny-screw.com/`],
+['2026-12-07',`https://a.squeezebenz.shop/
+https://anything.squeezebenz.shop/
+https://script.google.com/macros/s/AKfycbznsiL9kX_Ot_LCi5zYGUQdMmR3GMWwPUm5fUi_ODkTyywXEm4JieJGl-BWqVwIjX4/exec`],
+[null,`https://ixl-backend-cdn.b-cdn.net/`]
+];
+{
+  const key = value => value.replace(/^https?:\/\//i, '').replace(/\/$/, '');
+  const group = LINK_GROUPS.find(item => item.category === 'Estudos' && item.name === 'Opium');
+  const known = new Map();
+  for (const item of LINK_GROUPS) for (const url of item.links.split('\n').filter(Boolean)) if (!known.has(key(url))) known.set(key(url), {item, url: /^https?:\/\//i.test(url) ? url : `https://${url}`});
+  for (const [date, lines] of OPIUM_OTHER_RECEIVED) for (const url of lines.split('\n')) {
+    let existing = known.get(key(url));
+    if (!existing) { group.links += `\n${url}`; existing = {item: group, url}; known.set(key(url), existing); }
+    existing.item.recent = true;
+    if (date && (!LINK_DATES.has(existing.url) || date < LINK_DATES.get(existing.url))) LINK_DATES.set(existing.url, date);
+  }
+}

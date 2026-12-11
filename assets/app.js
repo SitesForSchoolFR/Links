@@ -29,7 +29,12 @@ const favoritesKey = 'links-for-me-favorites-v1';
 let favorites = new Set();
 try { const saved = JSON.parse(localStorage.getItem(favoritesKey) || '[]'); if (Array.isArray(saved)) favorites = new Set(saved.filter(item => typeof item === 'string')); } catch (_) { /* navegação privada ou armazenamento indisponível */ }
 const priorityCategories = ['Novos', 'Jogos', 'Unblocker', 'Estudos'];
-const categories = [...priorityCategories, 'Todos', 'Favoritos', 'IA', ...new Set(groups.map(g => g.category).filter(name => !priorityCategories.includes(name))), 'Antigos'];
+// Primeiro as categorias principais, depois filtros gerais e demais categorias, sem repetição.
+const fixedCategories = [...priorityCategories, 'Todos', 'Favoritos', 'IA'];
+const otherCategories = [...new Set(groups.map(g => g.category))]
+  .filter(name => !fixedCategories.includes(name) && name !== 'Antigos')
+  .sort((a, b) => a.localeCompare(b, 'pt-BR'));
+const categories = [...fixedCategories, ...otherCategories, 'Antigos'];
 const icons = { 'Jogos': '✳', 'Estudos': '✿', 'Filmes e séries': '♡', 'Filmes': '♡' };
 for (const name of categories) {
   const button = document.createElement('button');
@@ -41,10 +46,16 @@ for (const name of categories) {
   filters.append(button);
 }
 document.querySelector('#total').textContent = `♡ ${groups.reduce((n,g) => n + g.urls.length, 0)} links na coleção`;
+function httpsLinks(text) {
+  return text.split('\n').map(value => {
+    const url = value.trim();
+    return url ? `https://${url.replace(/^https?:\/\//i, '')}` : '';
+  }).join('\n');
+}
 async function copyLinks(text, successMessage, status) {
   try {
     if (!navigator.clipboard || !navigator.clipboard.writeText) throw new Error('Área de transferência indisponível');
-    await navigator.clipboard.writeText(text);
+    await navigator.clipboard.writeText(httpsLinks(text));
     status.textContent = successMessage;
   } catch (_) {
     status.textContent = 'Não foi possível copiar. Verifique a permissão de acesso à área de transferência do navegador.';
@@ -78,6 +89,18 @@ function render() {
     copyAll.textContent = category === 'Antigos' ? 'Copiar todos os links antigos' : 'Copiar todos os links';
     copyAll.setAttribute('aria-label', `${category === 'Antigos' ? 'Copiar todos os links antigos' : 'Copiar todos os links'} da coleção ${group.name}`);
     copyAll.addEventListener('click', () => copyLinks(eligible.join('\n'), category === 'Antigos' ? `Links antigos de ${group.name} foram copiados.` : `Todos os links de ${group.name} foram copiados.`, copyStatus));
+    const download = document.createElement('button'); download.type = 'button'; download.className = 'download-links';
+    download.textContent = 'Baixar links (.txt)';
+    download.addEventListener('click', () => {
+      const content = httpsLinks(eligible.join('\n'));
+      const blob = new Blob([content], {type: 'text/plain;charset=utf-8'});
+      const objectUrl = URL.createObjectURL(blob);
+      const anchor = document.createElement('a');
+      anchor.href = objectUrl;
+      anchor.download = `${group.name.replace(/[\\/:*?"<>|\x00-\x1f]/g, '-').trim() || 'links'}.txt`;
+      document.body.append(anchor); anchor.click(); anchor.remove();
+      setTimeout(() => URL.revokeObjectURL(objectUrl), 1000);
+    });
     const list = document.createElement('ul');
     for (const url of matching) {
       const li = document.createElement('li'); const link = document.createElement('a');
@@ -114,7 +137,7 @@ function render() {
       copy.addEventListener('click', () => copyLinks(url, 'Link copiado.', copyStatus));
       li.append(link, copy, favorite); list.append(li);
     }
-    details.append(summary, copyAll, copyStatus, list);
+    details.append(summary, copyAll, download, copyStatus, list);
     if (group.note) {
       const note = document.createElement('p'); note.className = 'card-note'; note.textContent = group.note;
       details.append(note);
@@ -181,19 +204,6 @@ searchToggle.addEventListener('click', () => {
 });
 search.addEventListener('keydown', event => { if (event.key === 'Escape') { searchToggle.click(); searchToggle.focus(); } });
 
-// Rastro limitado em frequência; nunca interfere em cliques, toque ou movimento reduzido.
-const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-const finePointer = window.matchMedia('(pointer: fine)');
-let lastSparkle = 0;
-document.addEventListener('pointermove', event => {
-  if (document.documentElement.dataset.theme === 'minimal' || event.pointerType !== 'mouse' || reducedMotion.matches || !finePointer.matches || event.timeStamp - lastSparkle < 80) return;
-  lastSparkle = event.timeStamp;
-  const particle = document.createElement('span');
-  particle.className = 'sparkle-particle'; particle.setAttribute('aria-hidden', 'true');
-  particle.textContent = '✦'; particle.style.left = `${event.clientX}px`; particle.style.top = `${event.clientY}px`;
-  document.body.append(particle); setTimeout(() => particle.remove(), 500);
-}, { passive: true });
-
 // Cada abertura ou retorno do cache começa em estudos; o modo nunca é salvo.
 const studyPage = document.querySelector('#study');
 const linksSite = document.querySelector('#links-site');
@@ -252,43 +262,6 @@ document.querySelectorAll('[data-scroll]').forEach(link => link.addEventListener
 // Só normaliza o endereço no domínio oficial; previews locais continuam utilizáveis.
 if (location.hostname.toLowerCase() === 'sitesforschoolfr.github.io' && location.pathname.toLowerCase().startsWith('/links/')) {
   history.replaceState(null, '', '/Links/');
-}
-
-// Ponteiro próprio e anel com leve atraso; o ponteiro nativo volta caso o mouse saia da página.
-if (finePointer.matches) {
- const pointer = document.createElement('span'); pointer.className = 'cursor-pointer'; pointer.setAttribute('aria-hidden','true'); pointer.hidden = true;
- const ring = document.createElement('span'); ring.className = 'cursor-ring'; ring.setAttribute('aria-hidden','true'); ring.hidden = true;
- const ringShape = document.createElement('span'); ring.append(ringShape); document.body.append(ring, pointer);
- let x = 0, y = 0, ringX = 0, ringY = 0, visible = false, frame = null;
- function draw() {
-   frame = null;
-   if (!visible) return;
-   if (reducedMotion.matches) { ringX = x; ringY = y; }
-   else { ringX += (x - ringX) * .22; ringY += (y - ringY) * .22; }
-   ring.style.transform = `translate(${ringX}px, ${ringY}px) translate(-50%, -50%)`;
-   if (Math.abs(x - ringX) + Math.abs(y - ringY) > .3) frame = requestAnimationFrame(draw);
- }
- function move(event) {
-   if (event.pointerType !== 'mouse') return;
-   x = event.clientX; y = event.clientY;
-   if (!visible) { ringX = x; ringY = y; visible = true; pointer.hidden = false; ring.hidden = false; document.documentElement.classList.add('custom-cursor-active'); }
-   pointer.style.transform = `translate(${x}px, ${y}px) translate(-50%, -50%)`;
-   const interactive = event.target instanceof Element && !!event.target.closest('a,button,summary,select,input,textarea,label');
-   ring.classList.toggle('is-interactive', interactive);
-   if (frame === null) frame = requestAnimationFrame(draw);
- }
- function resetCursor() {
-   visible = false; pointer.hidden = true; ring.hidden = true; ring.classList.remove('is-pressed');
-   document.documentElement.classList.remove('custom-cursor-active');
-   if (frame !== null) { cancelAnimationFrame(frame); frame = null; }
- }
- document.addEventListener('pointermove', move, {passive:true});
- document.addEventListener('pointerdown', event => { if (event.pointerType === 'mouse') { move(event); ring.classList.add('is-pressed'); } });
- document.addEventListener('pointerup', event => { if (event.pointerType === 'mouse') ring.classList.remove('is-pressed'); });
- document.addEventListener('pointercancel', resetCursor);
- document.addEventListener('pointerout', event => { if (!event.relatedTarget) resetCursor(); });
- window.addEventListener('blur', resetCursor);
- document.addEventListener('visibilitychange', () => { if (document.hidden) resetCursor(); });
 }
 
 // Sorteio uniforme entre coleções, seguido de sorteio uniforme entre seus links.
