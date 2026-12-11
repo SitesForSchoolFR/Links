@@ -3060,3 +3060,35 @@ https://script.google.com/macros/s/AKfycbznsiL9kX_Ot_LCi5zYGUQdMmR3GMWwPUm5fUi_O
     if (date && (!LINK_DATES.has(existing.url) || date < LINK_DATES.get(existing.url))) LINK_DATES.set(existing.url, date);
   }
 }
+
+// Endereços Cherri recebidos: IDs 122–2622, com espelho e parâmetros exatos.
+const CHERRI_BUTTON_MIRRORS = [
+  'https://cdn.statically.io/gh/donoEla/daily-linkdrops/main/Cherri-Button.html',
+  'https://esm.sh/gh/donoEla/daily-linkdrops@main/Cherri-Button.html',
+  'https://cdn.esm.sh/gh/donoEla/daily-linkdrops@main/Cherri-Button.html',
+  'https://raw.esm.sh/gh/donoEla/daily-linkdrops@main/Cherri-Button.html',
+  'https://rawcdn.githack.com/donoEla/daily-linkdrops/main/Cherri-Button.html',
+  'https://raw.githack.com/donoEla/daily-linkdrops/main/Cherri-Button.html'
+];
+const CHERRI_BUTTON_122_2622 = Array.from({length: 2501}, (_, i) => {
+  const id = i + 122;
+  return `${CHERRI_BUTTON_MIRRORS[id % 6]}?id=${id}&mirror=v${Math.floor(id / 6) + 1}`;
+});
+{
+  const key = url => url.replace(/^https?:\/\//i, '').replace(/\/$/, '');
+  const known = new Map();
+  for (const group of LINK_GROUPS) for (const url of group.links.split('\n').filter(Boolean)) {
+    if (!known.has(key(url))) known.set(key(url), group);
+  }
+  for (const [category, name, urls] of [
+    ['Mais links', 'Cherri', CHERRI_BUTTON_122_2622],
+    ['Jogos', 'GTA', ['http://playgta5.com']]
+  ]) {
+    const target = LINK_GROUPS.find(group => group.category === category && group.name === name);
+    for (const url of urls) {
+      const existing = known.get(key(url));
+      if (existing) existing.recent = true;
+      else { target.links += `\n${url}`; target.recent = true; known.set(key(url), target); }
+    }
+  }
+}
