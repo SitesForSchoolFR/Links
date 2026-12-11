@@ -433,8 +433,8 @@ test('tema minimalista é permanente e não contém imagens da série', () => {
     assert.match(load('assets/minimal.css'), /prefers-reduced-motion:no-preference/);
     assert.match(load('assets/minimal.css'), /color-scheme:dark/);
     assert.doesNotMatch(load('assets/minimal.css'), /filter:grayscale\(1\) invert\(1\)/);
-    assert.ok(d.querySelector('.cursor-pointer'));
-    assert.ok(d.querySelector('.cursor-ring'));
+    assert.equal(d.querySelector('.cursor-pointer, .cursor-ring, .sparkle-particle'), null);
+    assert.doesNotMatch(load('assets/style.css'), /cursor:\s*(?:none|url\()/);
   } finally { dom.window.close(); }
 });
 
