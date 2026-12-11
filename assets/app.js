@@ -72,7 +72,7 @@ function render() {
     if (category === 'Unblocker' && !UNBLOCKER_COLLECTIONS.has(`${group.category}|${group.name}`)) continue;
     if (category !== 'Todos' && category !== 'Favoritos' && category !== 'Novos' && category !== 'IA' && category !== 'Unblocker' && category !== 'Antigos' && group.category !== category) continue;
     const eligible = category === 'Antigos' ? group.urls.filter(url => isOldLink(url)) : group.urls;
-    const matching = eligible.filter(url => (category !== 'Favoritos' || favorites.has(url)) && `${group.name} ${group.category} ${url}`.toLocaleLowerCase('pt-BR').includes(query));
+    const matching = eligible.filter(url => (category !== 'Favoritos' || favorites.has(url)) && (!query || `${group.name} ${group.category} ${url}`.toLocaleLowerCase('pt-BR').includes(query)));
     if (!matching.length) continue;
     count++;
     const card = document.createElement('article'); card.className = 'card'; card.dataset.group = JSON.stringify([group.category, group.name]);
@@ -102,7 +102,16 @@ function render() {
       setTimeout(() => URL.revokeObjectURL(objectUrl), 1000);
     });
     const list = document.createElement('ul');
-    for (const url of matching) {
+    // Só cria os elementos visíveis quando a coleção é aberta, em páginas pequenas.
+    let renderedLinks = 0;
+    const pageSize = 50;
+    const loadMore = document.createElement('button');
+    loadMore.type = 'button'; loadMore.className = 'load-more-links';
+    function renderNextPage() {
+      const fragment = document.createDocumentFragment();
+      const end = Math.min(renderedLinks + pageSize, matching.length);
+      for (; renderedLinks < end; renderedLinks++) {
+      const url = matching[renderedLinks];
       const li = document.createElement('li'); const link = document.createElement('a');
       link.href = url; link.target = '_blank'; link.rel = 'noopener noreferrer';
       link.textContent = url.replace(/^https?:\/\//, '');
@@ -124,6 +133,7 @@ function render() {
           if (hadFocus) {
             // Mantém o teclado dentro da lista, ou no filtro se não houver outro favorito.
             const sameGroup = [...grid.querySelectorAll('.card')].find(item => item.dataset.group === groupKey);
+            if (sameGroup) { const restored = sameGroup.querySelector('details'); restored.open = true; restored.dispatchEvent(new Event('toggle')); }
             const next = sameGroup?.querySelector('.favorite') || grid.querySelector('.favorite');
             if (next) { next.closest('details').open = true; next.focus(); }
             else [...filters.children].find(button => button.dataset.category === 'Favoritos')?.focus();
@@ -135,9 +145,17 @@ function render() {
       const copy = document.createElement('button'); copy.type = 'button'; copy.className = 'copy-link';
       copy.textContent = 'Copiar'; copy.setAttribute('aria-label', `Copiar link: ${url}`);
       copy.addEventListener('click', () => copyLinks(url, 'Link copiado.', copyStatus));
-      li.append(link, copy, favorite); list.append(li);
+      li.append(link, copy, favorite); fragment.append(li);
+      }
+      list.append(fragment);
+      loadMore.hidden = renderedLinks >= matching.length;
+      loadMore.textContent = `Mostrar mais links (${renderedLinks}/${matching.length})`;
     }
-    details.append(summary, copyAll, download, copyStatus, list);
+    loadMore.addEventListener('click', renderNextPage);
+    details.addEventListener('toggle', () => { if (details.open && renderedLinks === 0) renderNextPage(); });
+    loadMore.hidden = true;
+    if (details.open) renderNextPage();
+    details.append(summary, copyAll, download, copyStatus, list, loadMore);
     if (group.note) {
       const note = document.createElement('p'); note.className = 'card-note'; note.textContent = group.note;
       details.append(note);
