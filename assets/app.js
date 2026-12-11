@@ -29,7 +29,12 @@ const favoritesKey = 'links-for-me-favorites-v1';
 let favorites = new Set();
 try { const saved = JSON.parse(localStorage.getItem(favoritesKey) || '[]'); if (Array.isArray(saved)) favorites = new Set(saved.filter(item => typeof item === 'string')); } catch (_) { /* navegação privada ou armazenamento indisponível */ }
 const priorityCategories = ['Novos', 'Jogos', 'Unblocker', 'Estudos'];
-const categories = [...priorityCategories, 'Todos', 'Favoritos', 'IA', ...new Set(groups.map(g => g.category).filter(name => !priorityCategories.includes(name))), 'Antigos'];
+// Primeiro as categorias principais, depois filtros gerais e demais categorias, sem repetição.
+const fixedCategories = [...priorityCategories, 'Todos', 'Favoritos', 'IA'];
+const otherCategories = [...new Set(groups.map(g => g.category))]
+  .filter(name => !fixedCategories.includes(name) && name !== 'Antigos')
+  .sort((a, b) => a.localeCompare(b, 'pt-BR'));
+const categories = [...fixedCategories, ...otherCategories, 'Antigos'];
 const icons = { 'Jogos': '✳', 'Estudos': '✿', 'Filmes e séries': '♡', 'Filmes': '♡' };
 for (const name of categories) {
   const button = document.createElement('button');
