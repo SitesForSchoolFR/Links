@@ -53,3 +53,25 @@ test('contador do catálogo publicado usa URLs únicas e mantém os dois totais 
   assert.equal(entries.length,41391);
   assert.equal(new Set(entries.map(url=>new URL(url).href)).size,41177);
 });
+
+test('seção final carrega e copia exatamente o HTML completo', async () => {
+  const html=fs.readFileSync('links-for-me-completo.html','utf8');
+  const vc=new VirtualConsole(); const errors=[]; vc.on('jsdomError',e=>errors.push(e));
+  let requested, copied;
+  const dom=new JSDOM(html,{url:'https://example.org/links-for-me-completo.html',runScripts:'dangerously',virtualConsole:vc,beforeParse(w){
+    w.matchMedia=()=>({matches:true});
+    w.fetch=async url=>{requested=url;return {ok:true,text:async()=>html}};
+    Object.defineProperty(w.navigator,'clipboard',{value:{writeText:async text=>{copied=text;}}});
+  }});
+  const d=dom.window.document, details=d.querySelector('#source-details');
+  details.open=true; details.dispatchEvent(new dom.window.Event('toggle'));
+  await new Promise(resolve=>setImmediate(resolve));
+  assert.equal(requested,'./links-for-me-completo.html');
+  assert.equal(d.querySelector('#source-code').value,html);
+  assert.equal(d.querySelector('#source-copy').disabled,false);
+  d.querySelector('#source-copy').click(); await new Promise(resolve=>setImmediate(resolve));
+  assert.equal(copied,html);
+  assert.match(d.querySelector('#source-status').textContent,/copiado/i);
+  assert.equal(errors.length,0,errors.map(e=>e.message).join('\n'));
+  dom.window.close();
+});
