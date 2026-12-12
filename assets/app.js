@@ -30,11 +30,12 @@ let favorites = new Set();
 try { const saved = JSON.parse(localStorage.getItem(favoritesKey) || '[]'); if (Array.isArray(saved)) favorites = new Set(saved.filter(item => typeof item === 'string')); } catch (_) { /* navegação privada ou armazenamento indisponível */ }
 const priorityCategories = ['Novos', 'Jogos', 'Unblocker', 'Estudos'];
 // Primeiro as categorias principais, depois filtros gerais e demais categorias, sem repetição.
-const fixedCategories = [...priorityCategories, 'Todos', 'Favoritos', 'IA', 'Mais de 1.000 links', 'amazonaws.com'];
+const fixedCategories = [...priorityCategories, 'Todos', 'Favoritos', 'IA', 'OS', 'Mais de 1.000 links', 'amazonaws.com'];
 const otherCategories = [...new Set(groups.map(g => g.category))]
   .filter(name => !fixedCategories.includes(name) && name !== 'Antigos')
   .sort((a, b) => a.localeCompare(b, 'pt-BR'));
 const categories = [...fixedCategories, ...otherCategories, 'Antigos'];
+const OS_COLLECTIONS = new Set(['Mais links|SolaraOS', 'Estudos|Solara', 'Estudos|Aurora', 'Estudos|Revault', 'Estudos|Galaxy V7', 'Mais links|FigureOS']);
 const icons = { 'Jogos': '✳', 'Estudos': '✿', 'Filmes e séries': '♡', 'Filmes': '♡' };
 for (const name of categories) {
   const button = document.createElement('button');
@@ -96,9 +97,10 @@ function render() {
   for (const group of groups) {
     if (category === 'Novos' && group.recent !== true) continue;
     if (category === 'Mais de 1.000 links' && group.urls.length <= 1000) continue;
+    if (category === 'OS' && !OS_COLLECTIONS.has(`${group.category}|${group.name}`)) continue;
     if (category === 'IA' && group.aiVerified !== true && group.aiConfirmed !== true) continue;
     if (category === 'Unblocker' && !UNBLOCKER_COLLECTIONS.has(`${group.category}|${group.name}`)) continue;
-    if (category !== 'Todos' && category !== 'Favoritos' && category !== 'Novos' && category !== 'IA' && category !== 'Unblocker' && category !== 'Antigos' && category !== 'Mais de 1.000 links' && category !== 'amazonaws.com' && group.category !== category) continue;
+    if (category !== 'Todos' && category !== 'Favoritos' && category !== 'Novos' && category !== 'IA' && category !== 'OS' && category !== 'Unblocker' && category !== 'Antigos' && category !== 'Mais de 1.000 links' && category !== 'amazonaws.com' && group.category !== category) continue;
     const eligible = category === 'Antigos' ? group.urls.filter(url => isOldLink(url)) : category === 'amazonaws.com' ? group.urls.filter(url => url.toLowerCase().includes('amazonaws.com')) : group.urls;
     const matching = eligible.filter(url => (category !== 'Favoritos' || favorites.has(url)) && (!query || `${group.name} ${group.category} ${url}`.toLocaleLowerCase('pt-BR').includes(query)));
     if (!matching.length) continue;
