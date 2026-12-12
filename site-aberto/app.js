@@ -290,3 +290,43 @@ function drawLink(kind) {
 }
 rouletteButtons[0].addEventListener('click', () => drawLink('game'));
 rouletteButtons[1].addEventListener('click', () => drawLink('unblocker'));
+
+// Carrega sob demanda o arquivo único publicado, sem duplicar o catálogo no DOM inicial.
+const sourceSection = document.querySelector('.source-section');
+const sourceDetails = document.querySelector('#source-details');
+const sourceCode = document.querySelector('#source-code');
+const sourceStatus = document.querySelector('#source-status');
+const sourceCopy = document.querySelector('#source-copy');
+const sourceSelect = document.querySelector('#source-select');
+let sourceRequest;
+function loadSourceCode() {
+  if (!sourceRequest) {
+    sourceStatus.textContent = 'Carregando o HTML completo…';
+    sourceRequest = fetch(sourceSection.dataset.codeUrl)
+      .then(response => { if (!response.ok) throw new Error('Falha ao carregar'); return response.text(); })
+      .then(text => {
+        if (!/^\s*<!doctype html/i.test(text)) throw new Error('Resposta não é HTML');
+        sourceCode.value = text;
+        sourceCopy.disabled = false;
+        sourceSelect.disabled = false;
+        sourceStatus.textContent = 'Código pronto. Copie pelo botão ou selecione a caixa.';
+      })
+      .catch(() => {
+        sourceRequest = null;
+        sourceStatus.textContent = 'Não foi possível carregar o código. Feche e abra esta seção para tentar novamente.';
+      });
+  }
+  return sourceRequest;
+}
+sourceDetails.addEventListener('toggle', () => { if (sourceDetails.open) loadSourceCode(); });
+sourceSelect.addEventListener('click', () => { sourceCode.focus(); sourceCode.select(); sourceStatus.textContent = 'Código selecionado. Pressione Ctrl+C para copiar.'; });
+sourceCopy.addEventListener('click', async () => {
+  try {
+    if (!navigator.clipboard || !navigator.clipboard.writeText) throw new Error('Clipboard indisponível');
+    await navigator.clipboard.writeText(sourceCode.value);
+    sourceStatus.textContent = 'HTML completo copiado!';
+  } catch (_) {
+    sourceCode.focus(); sourceCode.select();
+    sourceStatus.textContent = 'Código selecionado. Pressione Ctrl+C para copiar.';
+  }
+});

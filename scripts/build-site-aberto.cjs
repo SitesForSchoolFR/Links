@@ -4,6 +4,7 @@ const path = require('node:path');
 const root = path.resolve(__dirname, '..');
 const read = name => fs.readFileSync(path.join(root, 'site-aberto', name), 'utf8');
 let html = read('index.html').replace('<link rel="stylesheet" href="style.css">', `<style>\n${read('style.css')}\n</style>`);
+html = html.replace('data-code-url="../links-for-me-completo.html"', 'data-code-url="./links-for-me-completo.html"');
 let scripts = '';
 for (const file of ['links.js', 'unblockers.js', 'app.js']) {
   const source = read(file);
