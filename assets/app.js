@@ -28,9 +28,9 @@ let category = 'Todos';
 const favoritesKey = 'links-for-me-favorites-v1';
 let favorites = new Set();
 try { const saved = JSON.parse(localStorage.getItem(favoritesKey) || '[]'); if (Array.isArray(saved)) favorites = new Set(saved.filter(item => typeof item === 'string')); } catch (_) { /* navegação privada ou armazenamento indisponível */ }
-const priorityCategories = ['Novos', 'Jogos', 'Unblocker', 'Estudos'];
+const priorityCategories = ['Todos', 'Novos', 'Jogos', 'Unblocker', 'Estudos', 'OS'];
 // Primeiro as categorias principais, depois filtros gerais e demais categorias, sem repetição.
-const fixedCategories = [...priorityCategories, 'Todos', 'Favoritos', 'IA', 'OS', 'Mais de 1.000 links', 'amazonaws.com'];
+const fixedCategories = [...priorityCategories, 'Favoritos', 'IA', 'Mais de 1.000 links', 'amazonaws.com'];
 const otherCategories = [...new Set(groups.map(g => g.category))]
   .filter(name => !fixedCategories.includes(name) && name !== 'Antigos')
   .sort((a, b) => a.localeCompare(b, 'pt-BR'));

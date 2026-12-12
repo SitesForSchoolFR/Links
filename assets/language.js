@@ -83,6 +83,32 @@
     'Study Hobby, ir para início': ['Study Hobby, go home', 'Study Hobby, ir al inicio']
   });
   Object.assign(dictionary, {
+    'questões diferentes acertadas': ['different questions answered correctly', 'preguntas diferentes respondidas correctamente'],
+    'Para jogar, estudar e descobrir coisas novas.': ['Play, study, and discover new things.', 'Juega, estudia y descubre cosas nuevas.'],
+    'Escolha seu próximo destino e divirta-se!': ['Choose your next destination and have fun!', '¡Elige tu próximo destino y diviértete!'],
+    'Links de terceiros podem estar indisponíveis. A classificação de unblockers é uma seleção não verificada.': ['Third-party links may be unavailable. The unblocker classification is an unverified selection.', 'Los enlaces de terceros pueden no estar disponibles. La clasificación de desbloqueadores es una selección no verificada.'],
+    '♡ preparando a coleção': ['♡ preparing the collection', '♡ preparando la colección'],
+    '✦ feito com carinho ✦': ['✦ made with care ✦', '✦ hecho con cariño ✦'],
+    'Uma coleção feita com carinho. Alguns links têm créditos ao ByePassHub no GitHub. ♡': ['A collection made with care. Some links are credited to ByePassHub on GitHub. ♡', 'Una colección hecha con cariño. Algunos enlaces acreditan a ByePassHub en GitHub. ♡'],
+    'Digite algo para pesquisar.': ['Type something to search.', 'Escribe algo para buscar.'],
+    'Nenhum resultado encontrado. Tente outra palavra.': ['No results found. Try another word.', 'No se encontraron resultados. Prueba con otra palabra.'],
+    'Companheiro fictício': ['Fictional character', 'Personaje ficticio'], 'Área de estudos': ['Study area', 'Área de estudio'], 'Praticar': ['Practice', 'Practicar'], 'Companheiros': ['Companions', 'Compañeros'],
+    'Anotações disponíveis apenas durante esta visita.': ['Notes are available only during this visit.', 'Las notas solo están disponibles durante esta visita.'],
+    'Não foi possível salvar neste navegador.': ['Could not save in this browser.', 'No se pudo guardar en este navegador.'],
+    'Não foi possível salvar seu progresso neste navegador.': ['Could not save your progress in this browser.', 'No se pudo guardar tu progreso en este navegador.'],
+    'Não foi possível limpar o progresso salvo.': ['Could not clear the saved progress.', 'No se pudo borrar el progreso guardado.'],
+    'Você ainda não favoritou nenhum link. ♡': ['You have not favorited any links yet. ♡', 'Todavía no has añadido enlaces a favoritos. ♡'],
+    'Nenhuma coleção com IA confirmada por enquanto. ♡': ['No collections with confirmed AI yet. ♡', 'Todavía no hay colecciones con IA confirmada. ♡'],
+    'Ainda não há links antigos com data confirmada.': ['There are no old links with a confirmed date yet.', 'Todavía no hay enlaces antiguos con fecha confirmada.'],
+    'Nenhum link encontrado. Tente outra busca ♡': ['No links found. Try another search ♡', 'No se encontraron enlaces. Prueba otra búsqueda ♡'],
+    'Não foi possível salvar favoritos neste navegador.': ['Could not save favorites in this browser.', 'No se pudieron guardar los favoritos en este navegador.'],
+    'Não foi possível copiar. Verifique a permissão de acesso à área de transferência do navegador.': ['Could not copy. Check your browser clipboard permissions.', 'No se pudo copiar. Comprueba los permisos del portapapeles del navegador.'],
+    'Permita pop-ups para abrir o site em about:blank.': ['Allow pop-ups to open the site in about:blank.', 'Permite ventanas emergentes para abrir el sitio en about:blank.'],
+    'Não foi possível abrir a nova aba. Tente novamente.': ['Could not open the new tab. Try again.', 'No se pudo abrir la nueva pestaña. Inténtalo de nuevo.'],
+    'Nenhuma coleção disponível para o sorteio.': ['No collections are available for the draw.', 'No hay colecciones disponibles para el sorteo.'],
+    'Girando a roleta…': ['Spinning the wheel…', 'Girando la ruleta…']
+  });
+  Object.assign(dictionary, {
     'FERRAMENTA DE ESTUDO': ['STUDY TOOL', 'HERRAMIENTA DE ESTUDIO'], 'Calculadora': ['Calculator', 'Calculadora'],
     'Faça suas contas sem sair da página.': ['Do your calculations without leaving the page.', 'Haz tus cálculos sin salir de la página.'],
     'Modo Difficult': ['Difficult mode', 'Modo Difficult'], 'Visor da calculadora': ['Calculator display', 'Pantalla de la calculadora'],
@@ -94,10 +120,27 @@
     'Fatorial exige um inteiro entre 0 e 170.': ['Factorial requires an integer between 0 and 170.', 'El factorial requiere un entero entre 0 y 170.'],
     'Expressão longa demais.': ['Expression is too long.', 'La expresión es demasiado larga.']
   });
+  Object.assign(dictionary, {
+    'IA': ['AI', 'IA'], 'Mais de 1.000 links': ['Over 1,000 links', 'Más de 1.000 enlaces'],
+    'Código HTML completo': ['Complete HTML code', 'Código HTML completo'],
+    'Copie o catálogo original em um único HTML, sem a página de disfarce.': ['Copy the original catalog as a single HTML file, without the cover page.', 'Copia el catálogo original en un solo archivo HTML, sin la página de portada.'],
+    'Mostrar código HTML completo': ['Show complete HTML code', 'Mostrar código HTML completo'],
+    'Se não conseguir copiar pelo botão, selecione a caixa e pressione Ctrl+C.': ['If the button cannot copy, select the box and press Ctrl+C.', 'Si el botón no copia, selecciona el cuadro y pulsa Ctrl+C.'],
+    'Copiar HTML completo': ['Copy complete HTML', 'Copiar HTML completo'], 'Selecionar código': ['Select code', 'Seleccionar código'],
+    'Abra esta seção para carregar o código.': ['Open this section to load the code.', 'Abre esta sección para cargar el código.'],
+    'Carregando o HTML completo…': ['Loading complete HTML…', 'Cargando el HTML completo…'],
+    'Código pronto para copiar.': ['Code ready to copy.', 'Código listo para copiar.'],
+    'Código selecionado. Pressione Ctrl+C.': ['Code selected. Press Ctrl+C.', 'Código seleccionado. Pulsa Ctrl+C.'],
+    'HTML completo copiado!': ['Complete HTML copied!', '¡HTML completo copiado!'],
+    'Não foi possível carregar o código. Feche e abra esta seção para tentar novamente.': ['Could not load the code. Close and reopen this section to try again.', 'No se pudo cargar el código. Cierra y abre esta sección para volver a intentarlo.'],
+    'Tentando baixar o HTML…': ['Trying to download HTML…', 'Intentando descargar el HTML…'],
+    'HTML baixado. Arquivos externos podem não estar incluídos.': ['HTML downloaded. External files may not be included.', 'HTML descargado. Es posible que los archivos externos no estén incluidos.'],
+    'Não foi possível baixar: o site pode bloquear CORS, não oferecer HTML ou estar indisponível.': ['Could not download: the site may block CORS, not provide HTML, or be unavailable.', 'No se pudo descargar: el sitio puede bloquear CORS, no ofrecer HTML o no estar disponible.']
+  });
   const toggle = document.querySelector('#language-toggle'), menu = document.querySelector('#language-menu');
   const originals = new WeakMap();
-  let language = 'pt-BR';
-  try { const saved = localStorage.getItem('links-language'); if (['pt-BR','en-US','es-ES'].includes(saved)) language = saved; } catch (_) {}
+  // Cada abertura começa em inglês; a escolha manual permanece disponível durante a visita.
+  let language = 'en-US';
   // Quem já escolheu um idioma não precisa rever o painel em cada visita.
   try { if (localStorage.getItem('links-language')) { menu.hidden = true; toggle.setAttribute('aria-expanded', 'false'); } } catch (_) {}
   function translation(text) {
@@ -105,7 +148,9 @@
     if (language === 'pt-BR') return text;
     let result = dictionary[trimmed]?.[index];
     if (!result) {
-      let m = trimmed.match(/^de (\d+) questões diferentes acertadas$/);
+      let m = trimmed.match(/^(\d+) resultados? na área de estudos$/);
+      if (m) result = language === 'en-US' ? `${m[1]} study results` : `${m[1]} resultados en el área de estudio`;
+      m = trimmed.match(/^de (\d+) questões diferentes acertadas$/);
       if (m) result = language === 'en-US' ? `of ${m[1]} different questions answered correctly` : `de ${m[1]} preguntas diferentes respondidas correctamente`;
       m = trimmed.match(/^(\d+)º ano$/);
       if (m) result = language === 'en-US' ? `Year ${m[1]}` : `Curso ${m[1]}`;

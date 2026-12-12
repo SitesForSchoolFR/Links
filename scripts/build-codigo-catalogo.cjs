@@ -18,5 +18,5 @@ const scripts = files.map(file => {
   if (/<\/script/i.test(source)) throw new Error(`Fechamento de script em ${file}`);
   return `<script>\n${source}\n</script>`;
 }).join('\n');
-const html = `<!doctype html>\n<html lang="pt-BR" data-theme="minimal"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Links for me</title><link rel="icon" href="${logo}"><style>\n${css}\n</style></head><body>${control}${site}${scripts}</body></html>\n`;
+const html = `<!doctype html>\n<html lang="en-US" data-theme="minimal"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Links for me</title><link rel="icon" href="${logo}"><style>\n${css}\n</style></head><body>${control}${site}${scripts}</body></html>\n`;
 fs.writeFileSync(path.join(root,'assets/codigo-catalogo.txt'),html);
