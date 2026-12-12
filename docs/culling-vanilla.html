@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Exemplo de culling acessível</title>
+  <style>
+    body { font: 16px system-ui; margin: 0 auto; max-width: 800px; padding: 1rem; }
+    #counter { position: sticky; top: 0; background: white; padding: .8rem; z-index: 1; }
+    article { border: 1px solid #aaa; border-radius: .5rem; padding: 1rem; margin: 1rem 0; }
+    @supports (content-visibility: auto) {
+      article { content-visibility: auto; contain-intrinsic-size: auto 180px; }
+    }
+  </style>
+</head>
+<body>
+  <h1>Culling com conteúdo preservado no DOM</h1>
+  <p id="counter">Preparando…</p>
+  <main id="list"></main>
+  <script>
+    // Ajuste antes de executar; afeta a observação, não o limiar interno do navegador.
+    const overscanPx = 200;
+    const list = document.querySelector('#list');
+    const counter = document.querySelector('#counter');
+    const fragment = document.createDocumentFragment();
+    for (let i = 1; i <= 100; i++) {
+      const article = document.createElement('article');
+      const title = document.createElement('h2'); title.textContent = `Item ${i}`;
+      const label = document.createElement('label'); label.textContent = 'Anotação: ';
+      const input = document.createElement('input'); label.append(input);
+      const checkLabel = document.createElement('label');
+      const checkbox = document.createElement('input'); checkbox.type = 'checkbox';
+      checkLabel.append(checkbox, ' Concluído');
+      article.append(title, label, checkLabel); fragment.append(article);
+    }
+    list.append(fragment);
+    const cards = [...list.children];
+    if ('IntersectionObserver' in window) {
+      const nearby = new Set();
+      const update = () => { counter.textContent = `Na viewport + ${overscanPx}px: ${nearby.size} / ${cards.length} elementos no DOM`; };
+      const observer = new IntersectionObserver(entries => {
+        for (const entry of entries) entry.isIntersecting ? nearby.add(entry.target) : nearby.delete(entry.target);
+        update();
+      }, { rootMargin: `${overscanPx}px 0px` });
+      update(); cards.forEach(card => observer.observe(card));
+    } else counter.textContent = `${cards.length} elementos no DOM; IntersectionObserver indisponível.`;
+  </script>
+</body>
+</html>
