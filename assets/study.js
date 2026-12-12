@@ -94,6 +94,12 @@ function getStudyQuestions(grade, subject) {
  const stage = gradeIndex < 4 ? 0 : gradeIndex < 8 ? 1 : 2;
  return [...otherSubjects[subject][stage], ...extraStudyQuestions[subject][stage]];
 }
+// Preserve original questions as stable progress keys; translate only the displayed content.
+function localizeStudyQuestion(entry) {
+ const [question, answers, correct, explanation] = entry;
+ const translated = document.documentElement.lang === 'en-US' && typeof QUIZ_EN !== 'undefined' ? QUIZ_EN[question] : null;
+ return translated ? [translated.question, translated.answers || answers, correct, translated.explanation] : entry;
+}
 const progressKey = 'study-progress-v1';
 let progress = new Set();
 try { const saved = JSON.parse(localStorage.getItem(progressKey) || '[]'); if (Array.isArray(saved)) progress = new Set(saved.filter(item => typeof item === 'string')); } catch (_) {}
@@ -111,7 +117,8 @@ function updateProgress() {
 }
 updateProgress();
 document.querySelector('#progress-reset').addEventListener('click', () => {
- if (!window.confirm('Limpar seu progresso de questões acertadas neste navegador?')) return;
+ const prompt = document.documentElement.lang === 'en-US' ? 'Clear your saved quiz progress in this browser?' : document.documentElement.lang === 'es-ES' ? '¿Borrar tu progreso de preguntas en este navegador?' : 'Limpar seu progresso de questões acertadas neste navegador?';
+ if (!window.confirm(prompt)) return;
  progress.clear(); updateProgress();
  try { localStorage.removeItem(progressKey); document.querySelector('#progress-status').textContent = 'Progresso limpo.'; }
  catch (_) { document.querySelector('#progress-status').textContent = 'Não foi possível limpar o progresso salvo.'; }
@@ -123,7 +130,9 @@ function showQuestions(shuffle = false) {
   const solved = new Set();
   const updateCount = () => { document.querySelector('#quiz-count').textContent = `${solved.size} de ${questions.length} corretas · ${subjectSelect.selectedOptions[0].textContent}`; };
   updateCount();
-  questions.forEach(([question, answers, correct, explanation], index) => {
+  questions.forEach((entry, index) => {
+    const originalQuestion = entry[0];
+    const [question, answers, correct, explanation] = localizeStudyQuestion(entry);
     const card = document.createElement('article'); card.className = 'question';
     const number = document.createElement('span'); number.className = 'question-number'; number.textContent = `QUESTÃO ${String(index + 1).padStart(2, '0')}`;
     const title = document.createElement('h3'); title.textContent = question;
@@ -136,7 +145,7 @@ function showQuestions(shuffle = false) {
         const isCorrect = answerIndex === correct;
         if (isCorrect) {
           solved.add(index);
-          const key = JSON.stringify([subjectSelect.value, question]);
+          const key = JSON.stringify([subjectSelect.value, originalQuestion]);
           if (!progress.has(key)) {
             progress.add(key); updateProgress();
             try { localStorage.setItem(progressKey, JSON.stringify([...progress])); } catch (_) { document.querySelector('#progress-status').textContent = 'Não foi possível salvar seu progresso neste navegador.'; }
@@ -154,7 +163,8 @@ function showQuestions(shuffle = false) {
     card.append(number, title, options, feedback, explanationButton, explanationText); questionContainer.append(card);
   });
 }
-gradeSelect.addEventListener('change', () => { saveStudyPreferences(); showQuestions(); }); subjectSelect.addEventListener('change', () => { saveStudyPreferences(); showQuestions(); }); document.querySelector('#quiz-reset').addEventListener('click', () => showQuestions()); document.querySelector('#quiz-shuffle').addEventListener('click', () => showQuestions(true)); showQuestions();
+gradeSelect.addEventListener('change', () => { saveStudyPreferences(); showQuestions(); }); subjectSelect.addEventListener('change', () => { saveStudyPreferences(); showQuestions(); }); document.querySelector('#quiz-reset').addEventListener('click', () => showQuestions()); document.querySelector('#quiz-shuffle').addEventListener('click', () => showQuestions(true));
+document.addEventListener('study-language-change', () => showQuestions()); showQuestions();
 
 const studyTabs = document.querySelectorAll('[data-study-tab]');
 function openStudyTab(name) {
@@ -175,13 +185,15 @@ searchForm.addEventListener('submit', event => {
  if (!query) { studyResults.textContent = 'Digite algo para pesquisar.'; return; }
  const results = [];
  for (const grade of Object.keys(studyQuestions)) for (const [subject, label] of [['math','Matemática'],['portuguese','Português'],['science','Ciências']]) {
-   getStudyQuestions(grade, subject).forEach(([question, answers, , explanation], index) => {
-     const text = `${grade} ${label} ${question} ${answers.join(' ')} ${explanation}`;
+   getStudyQuestions(grade, subject).forEach((entry, index) => {
+     const [question, answers, , explanation] = localizeStudyQuestion(entry);
+     const englishLabel = {math:'math mathematics', portuguese:'portuguese', science:'science'}[subject];
+     const text = `${grade} ${label} ${englishLabel} ${question} ${answers.join(' ')} ${explanation} ${entry[0]} ${entry[1].join(' ')} ${entry[3]}`;
      const topics = [];
-     if (subject === 'math' && /\d\s*\/\s*\d/.test(text)) topics.push('fração frações');
-     if (subject === 'math' && /[+−×÷]/.test(text)) topics.push('operações cálculo contas');
-     if (subject === 'math' && /triângulo|retângulo|ângulo|perímetro|área/i.test(text)) topics.push('geometria figuras');
-     if (subject === 'science' && /planta|raiz|árvore|fotossíntese/i.test(text)) topics.push('plantas natureza');
+     if (subject === 'math' && /\d\s*\/\s*\d/.test(text)) topics.push('fração frações fraction fractions');
+     if (subject === 'math' && /[+−×÷]/.test(text)) topics.push('operações cálculo contas operations arithmetic calculation');
+     if (subject === 'math' && /triângulo|retângulo|ângulo|perímetro|área/i.test(text)) topics.push('geometria figuras geometry shapes');
+     if (subject === 'science' && /planta|raiz|árvore|fotossíntese/i.test(text)) topics.push('plantas natureza plants nature');
      if (fold(`${text} ${topics.join(' ')}`).includes(query)) results.push({grade, subject, label, question, index});
    });
  }
