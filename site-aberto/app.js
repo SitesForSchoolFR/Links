@@ -46,17 +46,16 @@ for (const name of categories) {
   button.addEventListener('click', () => { category = name; for (const b of filters.children) b.setAttribute('aria-pressed', String(b === button)); render(); });
   filters.append(button);
 }
-document.querySelector('#total').textContent = `♡ ${groups.reduce((n,g) => n + g.urls.length, 0)} links na coleção`;
-function httpsLinks(text) {
-  return text.split('\n').map(value => {
-    const url = value.trim();
-    return url ? `https://${url.replace(/^https?:\/\//i, '')}` : '';
-  }).join('\n');
-}
+// URL.href normaliza hostname, portas padrão e a barra inicial para contar sem
+// confundir variações equivalentes; não altera os endereços exibidos/exportados.
+const linkEntries = groups.reduce((n, group) => n + group.urls.length, 0);
+const uniqueLinks = new Set(groups.flatMap(group => group.urls.map(url => new URL(url).href))).size;
+document.querySelector('#total').textContent = `✦ ${uniqueLinks.toLocaleString('pt-BR')} links únicos · ${linkEntries.toLocaleString('pt-BR')} nas coleções`;
+document.querySelector('#total').title = 'Links únicos contam cada URL uma vez; o total nas coleções inclui URLs presentes em mais de uma coleção. HTTP e HTTPS são distintos.';
 async function copyLinks(text, successMessage, status) {
   try {
     if (!navigator.clipboard || !navigator.clipboard.writeText) throw new Error('Área de transferência indisponível');
-    await navigator.clipboard.writeText(httpsLinks(text));
+    await navigator.clipboard.writeText(text);
     status.textContent = successMessage;
   } catch (_) {
     status.textContent = 'Não foi possível copiar. Verifique a permissão de acesso à área de transferência do navegador.';
@@ -124,13 +123,13 @@ function render() {
     const summary = document.createElement('summary'); summary.textContent = `Ver ${matching.length} ${matching.length === 1 ? 'link' : 'links'}`;
     const copyStatus = document.createElement('p'); copyStatus.className = 'copy-status'; copyStatus.setAttribute('role', 'status');
     const copyAll = document.createElement('button'); copyAll.type = 'button'; copyAll.className = 'copy-all';
-    copyAll.textContent = category === 'Antigos' ? 'Copiar todos os links antigos' : 'Copiar todos os links';
-    copyAll.setAttribute('aria-label', `${category === 'Antigos' ? 'Copiar todos os links antigos' : 'Copiar todos os links'} da coleção ${group.name}`);
-    copyAll.addEventListener('click', () => copyLinks(eligible.join('\n'), category === 'Antigos' ? `Links antigos de ${group.name} foram copiados.` : `Todos os links de ${group.name} foram copiados.`, copyStatus));
+    copyAll.textContent = 'Copiar links exibidos';
+    copyAll.setAttribute('aria-label', `Copiar links exibidos da coleção ${group.name}`);
+    copyAll.addEventListener('click', () => copyLinks(matching.join('\n'), `Links exibidos de ${group.name} foram copiados.`, copyStatus));
     const download = document.createElement('button'); download.type = 'button'; download.className = 'download-links';
-    download.textContent = 'Baixar links (.txt)';
+    download.textContent = 'Baixar links exibidos (.txt)';
     download.addEventListener('click', () => {
-      const content = httpsLinks(eligible.join('\n'));
+      const content = matching.join('\n');
       const blob = new Blob([content], {type: 'text/plain;charset=utf-8'});
       const objectUrl = URL.createObjectURL(blob);
       const anchor = document.createElement('a');

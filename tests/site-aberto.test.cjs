@@ -21,3 +21,35 @@ test('arquivo completo abre sem disfarce e sorteia somente links da coleção fi
   assert.ok([...d.querySelectorAll('#filters button')].find(b=>b.dataset.category==='OS'));
   dom.window.close();
 });
+
+test('total distingue URLs únicas de ocorrências e exportação respeita filtro e protocolo', async () => {
+  const dom = new JSDOM('<div id="filters"></div><input id="search"><span id="total"></span><div id="grid"></div><span id="results"></span><span id="empty"></span><span id="favorite-status"></span>', {url:'https://example.org/',runScripts:'outside-only'});
+  const w = dom.window; let copied; let blob;
+  Object.defineProperty(w.navigator, 'clipboard', {value:{writeText: async text=>{copied=text;}}});
+  w.URL.createObjectURL = b => { blob=b; return 'blob:test'; }; w.URL.revokeObjectURL = ()=>{};
+  w.HTMLAnchorElement.prototype.click = function() {};
+  const source = fs.readFileSync('site-aberto/app.js','utf8').split('// O som é opt-in')[0];
+  w.eval(`const LINK_GROUPS=[{category:'Jogos',name:'Grupo A',links:'http://example.com/?x=1\\nhttps://example.org/a\\nhttps://example.org/b'},{category:'Estudos',name:'Grupo B',links:'http://example.com?x=1\\nhttps://example.net/'}]; const UNBLOCKER_COLLECTIONS=new Set(); function isOldLink(){return false;}\n${source}`);
+  const d=w.document;
+  assert.match(d.querySelector('#total').textContent,/4 links únicos · 5 nas coleções/);
+  d.querySelector('#search').value='example.org/a'; d.querySelector('#search').dispatchEvent(new w.Event('input'));
+  d.querySelector('.copy-all').click(); await new Promise(r=>setImmediate(r));
+  assert.equal(copied,'https://example.org/a');
+  d.querySelector('.download-links').click();
+  const result=await new Promise((resolve,reject)=>{const reader=new w.FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsText(blob)});
+  assert.equal(result,'https://example.org/a');
+  d.querySelector('#search').value='http://example.com'; d.querySelector('#search').dispatchEvent(new w.Event('input'));
+  d.querySelector('.copy-all').click(); await new Promise(r=>setImmediate(r));
+  assert.equal(copied,'http://example.com/?x=1');
+  dom.window.close();
+});
+
+test('contador do catálogo publicado usa URLs únicas e mantém os dois totais explícitos',()=>{
+  const vm=require('node:vm');
+  const app=fs.readFileSync('site-aberto/app.js','utf8');
+  const context=vm.createContext({URL});
+  vm.runInContext(fs.readFileSync('site-aberto/links.js','utf8')+'\n'+app.slice(app.indexOf('// Endereços relatados'),app.indexOf('let category'))+'\nthis.groups=groups;',context);
+  const entries=context.groups.flatMap(g=>g.urls);
+  assert.equal(entries.length,41391);
+  assert.equal(new Set(entries.map(url=>new URL(url).href)).size,41177);
+});
