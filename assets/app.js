@@ -276,7 +276,7 @@ const studyPage = document.querySelector('#study');
 const linksSite = document.querySelector('#links-site');
 function showMode(showLinks) {
   studyPage.hidden = showLinks; linksSite.hidden = !showLinks;
-  document.title = showLinks ? 'Links for me ✿' : 'Study Hobby | Seu site de estudos para o Brasil';
+  document.title = showLinks ? 'Links for me ✿' : 'Study Hobby | Your study space';
   window.scrollTo(0, 0);
 }
 window.addEventListener('pageshow', event => { if (studyPage && event.persisted) showMode(false); });

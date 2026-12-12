@@ -6211,7 +6211,7 @@ const studyPage = document.querySelector('#study');
 const linksSite = document.querySelector('#links-site');
 function showMode(showLinks) {
   studyPage.hidden = showLinks; linksSite.hidden = !showLinks;
-  document.title = showLinks ? 'Links for me ✿' : 'Study Hobby | Seu site de estudos para o Brasil';
+  document.title = showLinks ? 'Links for me ✿' : 'Study Hobby | Your study space';
   window.scrollTo(0, 0);
 }
 window.addEventListener('pageshow', event => { if (studyPage && event.persisted) showMode(false); });
@@ -6329,7 +6329,7 @@ rouletteButtons[1].addEventListener('click', () => drawLink('unblocker'));
   Object.assign(dictionary, {
     'Idioma / Language': ['Language', 'Idioma'],
     'Escolha seu idioma / Choose your language': ['Choose your language', 'Elige tu idioma'],
-    'Tradução parcial da interface; quizzes em português.': ['Quiz content is in Portuguese.', 'El contenido de los cuestionarios está en portugués.'],
+    'Tradução parcial da interface; quizzes em português.': ['Portuguese quiz examples remain in Portuguese.', 'Los ejemplos del cuestionario de portugués siguen en portugués.'],
     'seu cantinho de estudos': ['your little study space', 'tu rincón de estudio'],
     'Começar a estudar': ['Start studying', 'Empezar a estudiar'],
     'FEITO PARA QUEM QUER APRENDER': ['MADE FOR THOSE WHO WANT TO LEARN', 'HECHO PARA QUIENES QUIEREN APRENDER'],
@@ -6424,6 +6424,9 @@ rouletteButtons[1].addEventListener('click', () => drawLink('unblocker'));
   });
   Object.assign(dictionary, {
     'IA': ['AI', 'IA'], 'Mais de 1.000 links': ['Over 1,000 links', 'Más de 1.000 enlaces'],
+    'um cantinho da internet': ['a little corner of the internet', 'un rincón de internet'],
+    'Questões diferentes acertadas': ['Different questions answered correctly', 'Preguntas diferentes respondidas correctamente'],
+    'O código aparecerá aqui.': ['The code will appear here.', 'El código aparecerá aquí.'],
     'Código HTML completo': ['Complete HTML code', 'Código HTML completo'],
     'Copie o catálogo original em um único HTML, sem a página de disfarce.': ['Copy the original catalog as a single HTML file, without the cover page.', 'Copia el catálogo original en un solo archivo HTML, sin la página de portada.'],
     'Mostrar código HTML completo': ['Show complete HTML code', 'Mostrar código HTML completo'],
@@ -6439,33 +6442,6 @@ rouletteButtons[1].addEventListener('click', () => drawLink('unblocker'));
     'HTML baixado. Arquivos externos podem não estar incluídos.': ['HTML downloaded. External files may not be included.', 'HTML descargado. Es posible que los archivos externos no estén incluidos.'],
     'Não foi possível baixar: o site pode bloquear CORS, não oferecer HTML ou estar indisponível.': ['Could not download: the site may block CORS, not provide HTML, or be unavailable.', 'No se pudo descargar: el sitio puede bloquear CORS, no ofrecer HTML o no estar disponible.']
   });
-  // A first reviewed set of quiz translations; untranslated material remains in Portuguese.
-  const reviewedQuizEnglish = {
-    'Quanto é 3/4 + 1/8?': 'What is 3/4 + 1/8?',
-    '3/4 equivale a 6/8; então 6/8 + 1/8 = 7/8.': '3/4 equals 6/8, so 6/8 + 1/8 = 7/8.',
-    'Um produto custa R$ 80 e tem 25% de desconto. Qual é o preço final?': 'A product costs R$ 80 and has a 25% discount. What is the final price?',
-    '25% de 80 é 20; portanto 80 − 20 = 60.': '25% of 80 is 20, so 80 − 20 = 60.',
-    'Qual é a área de um retângulo de 9 cm por 5 cm?': 'What is the area of a 9 cm by 5 cm rectangle?',
-    'Área = base × altura = 9 × 5 = 45 cm².': 'Area = base × height = 9 × 5 = 45 cm².',
-    'Quanto é 1,5 + 2,75?': 'What is 1,5 + 2,75?',
-    'Qual é 10% de 240?': 'What is 10% of 240?',
-    '10% corresponde a um décimo: 240 ÷ 10 = 24.': '10% is one tenth: 240 ÷ 10 = 24.',
-    'Quanto é 2/3 − 1/3?': 'What is 2/3 − 1/3?',
-    'Os denominadores são iguais, então 2/3 − 1/3 = 1/3.': 'The denominators are equal, so 2/3 − 1/3 = 1/3.',
-    'Qual é o volume de um cubo de aresta 3 cm?': 'What is the volume of a cube with edges of 3 cm?',
-    'Uma receita usa 250 ml de leite. Para 3 receitas, quanto é necessário?': 'A recipe uses 250 ml of milk. How much is needed for 3 recipes?',
-    'Qual é o maior número?': 'Which number is greatest?',
-    '21 é maior que 20, 19 e 12.': '21 is greater than 20, 19, and 12.',
-    'Quantos lados tem um quadrado?': 'How many sides does a square have?',
-    'Um quadrado tem quatro lados.': 'A square has four sides.',
-    'Ana tem 5 balas e ganha mais 8. Quantas tem agora?': 'Ana has 5 candies and gets 8 more. How many does she have now?',
-    'Quanto é 8 + 7?': 'What is 8 + 7?',
-    'Somando 8 e 7, encontramos 15.': 'Adding 8 and 7 gives 15.',
-    'Qual número vem imediatamente antes de 30?': 'Which number comes immediately before 30?',
-    'O antecessor de 30 é 29.': 'The number immediately before 30 is 29.',
-    'Uma caixa tem 12 lápis. Se tirarmos 4, quantos restam?': 'A box has 12 pencils. If 4 are taken away, how many remain?'
-  };
-  for (const [original, english] of Object.entries(reviewedQuizEnglish)) dictionary[original] = [english, original];
   const toggle = document.querySelector('#language-toggle'), menu = document.querySelector('#language-menu');
   const originals = new WeakMap();
   // Cada abertura começa em inglês; a escolha manual permanece disponível durante a visita.
@@ -6497,6 +6473,23 @@ rouletteButtons[1].addEventListener('click', () => drawLink('unblocker'));
       if (m) result = language === 'en-US' ? `QUESTION ${m[1]}` : `PREGUNTA ${m[1]}`;
       m = trimmed.match(/^Ver (\d+) (links?)$/);
       if (m) result = language === 'en-US' ? `View ${m[1]} ${m[2]}` : `Ver ${m[1]} ${m[1] === '1' ? 'enlace' : 'enlaces'}`;
+      m = trimmed.match(/^(Matemática|Português|Ciências) · (.+)$/);
+      if (m) result = `${translation(m[1])} · ${translation(m[2])}`;
+      m = trimmed.match(/^(Copiar todos os links antigos|Copiar todos os links) da coleção (.+)$/);
+      if (m) result = language === 'en-US' ? `${translation(m[1])} from the ${m[2]} collection` : `${translation(m[1])} de la colección ${m[2]}`;
+      m = trimmed.match(/^(Adicionar aos favoritos|Remover dos favoritos|Copiar link|Baixar HTML de):? (.+)$/);
+      if (m) {
+        const labels = {'Adicionar aos favoritos':['Add to favorites','Añadir a favoritos'],'Remover dos favoritos':['Remove from favorites','Eliminar de favoritos'],'Copiar link':['Copy link','Copiar enlace'],'Baixar HTML de':['Download HTML of','Descargar HTML de']};
+        result = `${labels[m[1]][index]}: ${m[2]}`;
+      }
+      m = trimmed.match(/^(Links antigos de|Todos os links de) (.+) foram copiados\.$/);
+      if (m) result = language === 'en-US' ? `${m[1] === 'Links antigos de' ? 'Old links' : 'All links'} from ${m[2]} were copied.` : `Se copiaron los enlaces de ${m[2]}.`;
+      m = trimmed.match(/^Mostrar mais links \((\d+)\/(\d+)\)$/);
+      if (m) result = language === 'en-US' ? `Show more links (${m[1]}/${m[2]})` : `Mostrar más enlaces (${m[1]}/${m[2]})`;
+      m = trimmed.match(/^Coleções no DOM: (\d+) \(observação da viewport indisponível\)$/);
+      if (m) result = language === 'en-US' ? `Collections in DOM: ${m[1]} (viewport observation unavailable)` : `Colecciones en DOM: ${m[1]} (observación no disponible)`;
+      m = trimmed.match(/^Coleções na viewport \+ margem de (\d+)px: (\d+) \/ (\d+) no DOM$/);
+      if (m) result = language === 'en-US' ? `Collections near viewport (${m[1]}px margin): ${m[2]} / ${m[3]} in DOM` : `Colecciones cerca de la ventana (${m[1]}px): ${m[2]} / ${m[3]} en DOM`;
       m = trimmed.match(/^(\d+) coleç(?:ão encontrada|ões encontradas)$/);
       if (m) result = language === 'en-US' ? `${m[1]} collections found` : `${m[1]} colecciones encontradas`;
       m = trimmed.match(/^♡ (\d+) links na coleção$/);
@@ -6519,12 +6512,12 @@ rouletteButtons[1].addEventListener('click', () => drawLink('unblocker'));
   }
   function update(node) {
     if (node.nodeType === 3) {
-      if (!node.parentElement || node.parentElement.closest('[data-lang], script, style, [data-never-translate]')) return;
+      if (!node.parentElement || node.parentElement.closest('[data-lang], script, style, #questions h3, #questions .answer-options, #questions .explanation-text')) return;
       let saved = originals.get(node);
       if (!saved || node.nodeValue !== saved.last) saved = { source: node.nodeValue, last: node.nodeValue };
       const value = translation(saved.source); saved.last = value; originals.set(node, saved);
       if (node.nodeValue !== value) node.nodeValue = value;
-    } else if (node.nodeType === 1 && !node.closest('[data-lang], script, style, [data-never-translate]')) {
+    } else if (node.nodeType === 1 && !node.closest('[data-lang], script, style, #questions h3, #questions .answer-options, #questions .explanation-text')) {
       updateAttributes(node);
       for (const child of node.childNodes) update(child);
     }
@@ -6533,12 +6526,13 @@ rouletteButtons[1].addEventListener('click', () => drawLink('unblocker'));
     document.documentElement.lang = language;
     document.querySelectorAll('[data-lang]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.lang === language)));
     update(document.body);
+    document.dispatchEvent(new Event('study-language-change'));
   }
   toggle.addEventListener('click', () => { menu.hidden = !menu.hidden; toggle.setAttribute('aria-expanded', String(!menu.hidden)); if (!menu.hidden) menu.querySelector('[data-lang]').focus(); });
   menu.addEventListener('click', event => { const button = event.target.closest('[data-lang]'); if (!button) return; language = button.dataset.lang; try { localStorage.setItem('links-language', language); } catch (_) {} apply(); menu.hidden = true; toggle.setAttribute('aria-expanded', 'false'); toggle.focus(); });
   menu.addEventListener('keydown', event => { if (event.key === 'Escape') { menu.hidden = true; toggle.setAttribute('aria-expanded', 'false'); toggle.focus(); } });
-  apply();
   new MutationObserver(records => { for (const record of records) { if (record.type === 'characterData') update(record.target); else if (record.type === 'attributes') updateAttributes(record.target); else for (const node of record.addedNodes) update(node); } }).observe(document.body, { childList: true, characterData: true, attributes: true, attributeFilter: ['placeholder', 'aria-label'], subtree: true });
+  apply();
 })();
 
 </script>

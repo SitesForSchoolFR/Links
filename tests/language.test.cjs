@@ -90,14 +90,3 @@ test('inicia sempre em inglês, mesmo com idioma salvo, e permite mudar nesta vi
     w.close();
   }
 });
-
-test('perguntas revisadas, explicações e feedback mudam ao trocar de idioma', async () => {
-  const dom=new JSDOM('<button id="language-toggle"></button><div id="language-menu"><button data-lang="pt-BR"></button><button data-lang="en-US"></button><button data-lang="es-ES"></button></div><div id="questions"><article><h3>Qual é 10% de 240?</h3><p class="explanation-text">10% corresponde a um décimo: 240 ÷ 10 = 24.</p><div class="answer-options"><button>24</button></div><p class="answer-feedback">Muito bem! 10% corresponde a um décimo: 240 ÷ 10 = 24.</p></article></div>',{url:'https://example.org/',runScripts:'outside-only'});
-  const w=dom.window,d=w.document;w.eval(fs.readFileSync('assets/language.js','utf8'));
-  assert.equal(d.querySelector('h3').textContent,'What is 10% of 240?');
-  assert.equal(d.querySelector('.explanation-text').textContent,'10% is one tenth: 240 ÷ 10 = 24.');
-  assert.equal(d.querySelector('.answer-feedback').textContent,'Well done! 10% is one tenth: 240 ÷ 10 = 24.');
-  d.querySelector('[data-lang="pt-BR"]').click();assert.equal(d.querySelector('h3').textContent,'Qual é 10% de 240?');
-  d.querySelector('[data-lang="en-US"]').click();assert.equal(d.querySelector('h3').textContent,'What is 10% of 240?');
-  w.close();
-});
