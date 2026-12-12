@@ -175,7 +175,25 @@ function render() {
       const copy = document.createElement('button'); copy.type = 'button'; copy.className = 'copy-link';
       copy.textContent = 'Copiar'; copy.setAttribute('aria-label', `Copiar link: ${url}`);
       copy.addEventListener('click', () => copyLinks(url, 'Link copiado.', copyStatus));
-      li.append(link, copy, favorite); fragment.append(li);
+      const htmlDownload = document.createElement('button'); htmlDownload.type = 'button'; htmlDownload.className = 'download-html';
+      htmlDownload.textContent = 'HTML'; htmlDownload.setAttribute('aria-label', `Baixar HTML de ${url}`);
+      htmlDownload.addEventListener('click', async () => {
+        htmlDownload.disabled = true; copyStatus.textContent = 'Tentando baixar o HTML…';
+        try {
+          const response = await fetch(url, { mode: 'cors', credentials: 'omit' });
+          if (!response.ok) throw new Error('HTTP');
+          const type = response.headers.get('content-type') || '';
+          if (!/^(text\/html|application\/xhtml\+xml)(?:\s*;|\s*$)/i.test(type)) throw new Error('Não é HTML');
+          const source = await response.text();
+          const objectUrl = URL.createObjectURL(new Blob([source], { type: 'text/html;charset=utf-8' }));
+          const anchor = document.createElement('a'); anchor.href = objectUrl;
+          anchor.download = `${new URL(url).hostname.replace(/[^a-zA-Z0-9.-]/g, '-') || 'pagina'}.html`;
+          document.body.append(anchor); anchor.click(); anchor.remove(); setTimeout(() => URL.revokeObjectURL(objectUrl), 1000);
+          copyStatus.textContent = 'HTML baixado. Arquivos externos podem não estar incluídos.';
+        } catch (_) { copyStatus.textContent = 'Não foi possível baixar: o site pode bloquear CORS, não oferecer HTML ou estar indisponível.'; }
+        finally { htmlDownload.disabled = false; }
+      });
+      li.append(link, copy, htmlDownload, favorite); fragment.append(li);
       }
       list.append(fragment);
       loadMore.hidden = renderedLinks >= matching.length;
@@ -261,8 +279,8 @@ function showMode(showLinks) {
   document.title = showLinks ? 'Links for me ✿' : 'Study Hobby | Seu site de estudos para o Brasil';
   window.scrollTo(0, 0);
 }
-window.addEventListener('pageshow', event => { if (event.persisted) showMode(false); });
-document.addEventListener('open-links', () => showMode(true));
+window.addEventListener('pageshow', event => { if (studyPage && event.persisted) showMode(false); });
+document.addEventListener('open-links', () => { if (studyPage) showMode(true); });
 // Abre uma nova aba apenas após o clique; não redireciona se o navegador bloquear o pop-up.
 document.querySelector('#open-blank').addEventListener('click', () => {
   const status = document.querySelector('#blank-status');
@@ -293,6 +311,7 @@ document.querySelector('#open-blank').addEventListener('click', () => {
 });
 const heldKeys = new Set();
 document.addEventListener('keydown', event => {
+  if (!studyPage) return;
   if (['KeyA', 'KeyY', 'KeyP', 'KeyK'].includes(event.code)) heldKeys.add(event.code);
   if (event.shiftKey && heldKeys.has('KeyA') && heldKeys.has('KeyP') && !event.repeat) {
     event.preventDefault(); heldKeys.clear(); showMode(true);

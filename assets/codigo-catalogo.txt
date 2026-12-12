@@ -1,3 +1,136 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="minimal"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Links for me</title><link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJMaW5rcyBmb3IgbWUiPjxyZWN0IHg9IjIiIHk9IjIiIHdpZHRoPSI2MCIgaGVpZ2h0PSI2MCIgcng9IjE2IiBmaWxsPSIjMTExIi8+PHBhdGggZD0iTTI2IDM5bDEyLTE0TTIzIDQ1aC0yYTEwIDEwIDAgMDEwLTIwaDZNNDEgMTloMmExMCAxMCAwIDAxMCAyMGgtNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxjaXJjbGUgY3g9IjQ4IiBjeT0iMTYiIHI9IjMiIGZpbGw9IiNmZmYiLz48L3N2Zz4K"><style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Nunito:wght@600;700;800;900&family=Playfair+Display:wght@600;700&display=swap');
+:root{font-family:'DM Sans',sans-serif;color:#51414a;background:#fffaf8;scroll-behavior:smooth}*{box-sizing:border-box}body{margin:0}button,input{font:inherit}.shell{max-width:1440px;margin:auto}.top{height:88px;padding:0 8%;display:flex;align-items:center;justify-content:space-between;background:#fffdfc}.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#493d46;font-family:Nunito,sans-serif;font-size:20px;font-weight:900;line-height:1}.brand-icon{display:grid;place-items:center;width:39px;height:39px;color:#e58698;background:#fce8eb;border-radius:13px;font-size:25px}.brand small{display:block;font-family:'DM Sans',sans-serif;color:#ac969c;font-size:10px;font-weight:500;letter-spacing:.03em;margin-top:5px}.top-note{font-size:12px;color:#a8939b}.top-note span{font-size:18px;color:#e798a8;margin-left:4px}.hero{margin:0 5%;min-height:408px;background:#fcebee;border-radius:22px;position:relative;display:flex;justify-content:space-between;overflow:hidden;padding:66px 8% 55px}.hero-copy{z-index:1}.eyebrow{font-size:10px;letter-spacing:.17em;font-weight:700;color:#c98193;margin:0 0 19px}.eyebrow span{font-size:14px;margin-right:5px}.hero h1,.section-heading h2{font-family:Nunito,sans-serif;letter-spacing:-.04em}.hero h1{font-size:clamp(38px,4.2vw,58px);line-height:1.12;margin:0;color:#51404a;font-weight:900}.hero h1 em{color:#dd8b9f;font-style:normal}.sparkle{font-size:24px;color:#eeb9c4}.intro{font-size:14px;line-height:1.8;color:#8c737c;margin:21px 0 24px}.hero-button{display:inline-flex;gap:28px;align-items:center;padding:13px 18px;background:#dd8da0;color:white;border-radius:9px;text-decoration:none;font-size:12px;font-weight:700;box-shadow:0 6px 15px #e5a4b04d}.hero-button span{font-size:17px}.hero-bottom{position:absolute;bottom:24px;left:8%;font-size:8px;font-weight:700;letter-spacing:.16em;color:#d2a8b1}.hero-bottom span{font-size:14px}.hero-art{position:relative;width:38%;display:grid;place-items:center}.art-window{width:252px;height:226px;background:#fffaf8;border:5px solid white;border-radius:17px;box-shadow:0 17px 30px #d599a32b;transform:rotate(5deg);position:relative}.window-bar{height:34px;border-bottom:1px solid #f5e6e6;color:#e9b2bd;font-size:10px;display:flex;align-items:center;justify-content:space-between;padding:0 12px}.window-bar span:last-child{font-size:17px}.art-content{position:relative;text-align:center}.cloud{font-size:130px;line-height:140px;color:#f6d9df;text-shadow:0 4px #f0c5d0}.face{position:absolute;top:70px;left:0;right:0;display:flex;justify-content:center;gap:14px;color:#a36d7c;font-size:17px}.art-caption{font-size:10px;color:#cf99a4;letter-spacing:.08em}.art-star,.art-heart,.art-spark{position:absolute;color:#e8a2b3}.star-one{top:10px;left:10%;font-size:35px}.star-two{right:2%;top:35px;font-size:42px}.art-heart{bottom:22px;left:12%;font-size:30px;transform:rotate(-20deg)}.art-spark{right:4%;bottom:30px;font-size:29px}.collection{padding:76px 8% 20px}.section-heading{display:flex;align-items:end;justify-content:space-between;gap:15px}.section-heading .eyebrow{margin-bottom:11px}.section-heading h2{font-size:32px;margin:0;color:#51404a}.section-heading h2 span{color:#e89aab;font-size:24px}.section-heading p:last-child{font-size:13px;color:#aa969c;margin:8px 0 0}.count{font-size:11px;color:#bd8e9a;background:#fdf0f1;border-radius:20px;padding:9px 13px;white-space:nowrap}.toolbar{display:flex;justify-content:space-between;gap:16px;margin:30px 0 0;border-bottom:1px solid #f1e6e4;padding-bottom:17px}.filters{display:flex;gap:7px;flex-wrap:wrap}.filters button{border:0;background:transparent;border-radius:8px;padding:10px 15px;font-size:12px;color:#9b858c;cursor:pointer}.filters button[aria-pressed=true]{background:#f5dfe4;color:#bd6f82;font-weight:700}.search{display:flex;align-items:center;gap:8px;background:white;border:1px solid #f1e5e4;border-radius:9px;padding:0 12px;color:#d29eaa}.search span{font-size:23px}.search input{border:0;outline:0;width:170px;font-size:12px;color:#51414a;background:transparent}.search input::placeholder{color:#c2b2b5}.results{font-size:11px;color:#b7a6aa;margin:20px 0 14px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.card{background:#fff;border:1px solid #f2e7e5;border-radius:14px;padding:20px;box-shadow:0 6px 20px #74535908;align-self:start}.card-head{display:flex;gap:13px;align-items:center;margin-bottom:18px}.card-icon{display:grid;place-items:center;width:43px;height:43px;flex:none;border-radius:12px;background:#fbe9ed;color:#df8fa3;font-size:25px}.card:nth-child(3n+2) .card-icon{background:#f4eefb;color:#b39acb}.card:nth-child(3n) .card-icon{background:#fff1e3;color:#dcb488}.tag{text-transform:uppercase;letter-spacing:.12em;font-size:9px;font-weight:700;color:#c7a1ab}.card h3{font:800 16px Nunito,sans-serif;margin:4px 0 0;color:#57444d}.card details{border-top:1px solid #f6eeed;padding-top:14px}.card summary{cursor:pointer;font-size:12px;font-weight:700;color:#cf8194;list-style:none}.card summary::-webkit-details-marker{display:none}.card summary:after{content:'↗';float:right}.card details[open] summary:after{content:'−'}.card ul{list-style:none;margin:12px 0 0;padding:0;max-height:280px;overflow:auto}.card li+li{border-top:1px solid #f8f0ef}.card li a{display:block;padding:9px 0;color:#806d75;text-decoration:none;font-size:11px;overflow-wrap:anywhere;line-height:1.5}.card li a:hover{text-decoration:underline;color:#c16f85}.empty{text-align:center;padding:35px;color:#a78e96}.notice{margin:55px 8% 70px;background:#f8f1f7;border-radius:14px;padding:20px 24px;display:flex;gap:15px;align-items:center}.notice-icon{display:grid;place-items:center;background:#fff;color:#c69cbd;border-radius:12px;width:40px;height:40px;flex:none;font-size:23px}.notice strong{font:800 13px Nunito,sans-serif;color:#806b7c}.notice p{margin:5px 0 0;font-size:11px;line-height:1.6;color:#a18e9d}footer{border-top:1px solid #f1e9e7;padding:25px 8% 32px;display:flex;align-items:center;justify-content:space-between;gap:20px;color:#bca9ad;font-size:10px}footer span{font:900 13px Nunito,sans-serif;color:#a4818a}footer a{color:#bc8996;text-decoration:none;white-space:nowrap}button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #bc7b90;outline-offset:3px}@media(max-width:760px){.top{height:72px;padding:0 6%}.hero{margin:0 4%;padding:42px 7% 48px;min-height:auto}.hero-art{width:34%}.art-window{width:150px;height:150px}.cloud{font-size:80px;line-height:95px}.face{top:45px;font-size:12px;gap:8px}.art-caption{font-size:8px}.art-star,.art-heart,.art-spark{display:none}.hero-bottom{display:none}.collection{padding:55px 6% 10px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.notice{margin:40px 6%}footer{padding:24px 6%;flex-wrap:wrap}.toolbar{flex-direction:column}.search{height:42px}.search input{width:100%}}@media(max-width:480px){.top-note{display:none}.hero{display:block}.hero-art{display:none}.hero h1{font-size:37px}.section-heading{align-items:start;flex-direction:column}.grid{grid-template-columns:1fr}.filters button{padding:9px 11px}.count{margin-top:5px}}
+.sound-toggle{border:1px solid #f1dce1;background:#fff8fa;color:#bf7f90;border-radius:20px;font-size:11px;font-weight:700;padding:9px 13px;cursor:pointer}.sound-toggle[aria-pressed=true]{background:#f8e3e9}.hero:before,.hero:after{content:'✧  ·  ♡  ·  ✧';position:absolute;color:#edbdc8;font-size:18px;letter-spacing:18px;opacity:.65}.hero:before{right:5%;top:25px}.hero:after{right:12%;bottom:18px}.card{transition:transform .2s,box-shadow .2s}.card:hover{transform:translateY(-3px);box-shadow:0 10px 25px #c68c9d18}@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+/* Uma superfície perolada discreta, com textura local e sem imagens externas. */
+body{background:linear-gradient(135deg,#fff5f7 0%,#f7f2fc 52%,#eff8fc 100%);background-attachment:fixed}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:10;opacity:.035;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 150 150' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.top{background:rgba(255,253,252,.78)}
+.hero h1{font-family:'Playfair Display',Georgia,serif;letter-spacing:-.035em;font-weight:700}
+@keyframes card-wobble{0%{transform:translateY(0) rotate(0)}35%{transform:translateY(-2px) rotate(-.6deg)}70%{transform:translateY(-3px) rotate(.5deg)}100%{transform:translateY(-3px) rotate(0)}}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){.card:hover{animation:card-wobble .28s ease-out;box-shadow:0 0 0 1px #f2b9ca,0 8px 25px #e9aaba55}}
+.retro-badge{display:inline-block;border:2px double #c890a5!important;border-radius:4px;background:#fff8fb;padding:6px 8px!important;color:#a86580!important;font:700 9px 'DM Sans',sans-serif!important;letter-spacing:.07em;text-transform:uppercase;transform:rotate(-3deg);white-space:nowrap}
+.search{min-height:42px;padding:0 8px;gap:0}.search-toggle{border:0;background:none;color:#bb7f90;font-size:23px;width:30px;height:38px;padding:0;line-height:1}.search input{width:0;opacity:0;transform:translateX(-8px);transition:width .25s ease,opacity .25s ease,transform .25s ease}.search.is-open{gap:8px}.search.is-open input{width:170px;opacity:1;transform:translateX(0)}.search input[hidden]{display:none}
+@media(max-width:760px){.search{align-self:flex-end}.search.is-open input{width:min(52vw,220px)}}
+@media(prefers-reduced-motion:reduce){.card:hover{animation:none;transform:none}.search input{transition:none}}
+[hidden]{display:none!important}
+.study-page{min-height:100vh;background:#f5f8fc;color:#243653;font-family:'DM Sans',sans-serif}
+.study-header{max-width:1200px;margin:auto;padding:25px 7%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #e4eaf1}
+.study-logo{font:800 19px Nunito,sans-serif;color:#304d78}.study-logo span{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:11px;background:#e4edfa;color:#527bb7;font-size:22px;margin-right:7px}.study-header-note{font-size:12px;color:#8594aa}
+.study-main{max-width:1100px;margin:auto;padding:65px 7% 30px}.study-intro{max-width:620px}.study-kicker{font-size:10px!important;letter-spacing:.14em;font-weight:700;color:#6688b2!important}.study-intro h1{font:900 clamp(32px,4vw,48px) Nunito,sans-serif;letter-spacing:-.04em;margin:10px 0;color:#283f62}.study-intro p:not(.study-kicker){color:#718199;font-size:14px;line-height:1.8}.study-panel{background:white;border:1px solid #e5ebf2;border-radius:18px;padding:30px;margin-top:35px;box-shadow:0 12px 40px #4261820b}.study-panel-head{display:flex;align-items:end;justify-content:space-between;gap:20px;border-bottom:1px solid #edf1f5;padding-bottom:22px}.study-panel-head h2{font:800 23px Nunito,sans-serif;margin:8px 0}.study-panel-head p:not(.study-kicker){font-size:13px;color:#8998aa;margin:0}.study-panel-head label{font-size:11px;font-weight:700;color:#70839a;display:grid;gap:7px}.study-panel-head select{border:1px solid #dce5f0;background:#f8fafd;border-radius:8px;padding:10px 32px 10px 12px;color:#314b70;font:600 13px 'DM Sans',sans-serif;max-width:250px}.study-questions{display:grid;gap:20px;margin-top:25px}.question{background:#f9fbfe;border:1px solid #e9eff6;border-radius:12px;padding:22px}.question-number{font-size:10px;letter-spacing:.12em;color:#7e9aba;font-weight:700}.question h3{font:800 16px Nunito,sans-serif;margin:10px 0 16px;color:#304360}.answer-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.answer-options button{border:1px solid #dfe8f2;border-radius:8px;text-align:left;padding:11px 14px;background:#fff;color:#536b88;font-size:13px;cursor:pointer}.answer-options button:hover{border-color:#88abd2;background:#f4f8fe}.answer-options button.correct{border-color:#7bbca2;background:#ebf8f1;color:#276d4c}.answer-options button.incorrect{border-color:#e6acac;background:#fff2f2;color:#a85353}.answer-feedback{font-size:13px;line-height:1.6;margin:12px 0 0;color:#708198}.answer-feedback:empty{display:none}.answer-feedback.success{color:#347b5c}.answer-feedback.retry{color:#a75555}.study-footer{text-align:center;color:#9ba8b9;font-size:12px;margin:30px 0}
+.card li{display:flex;align-items:center;gap:6px}.card li a{min-width:0;flex:1}.favorite{flex:none;border:0;background:none;color:#ce7f96;font-size:20px;line-height:1;min-width:34px;min-height:36px;border-radius:8px;opacity:0;transition:opacity .15s,background .15s}.card li:hover .favorite,.card li:focus-within .favorite,.favorite[aria-pressed=true]{opacity:1}.favorite:hover{background:#fcebf0}.favorite-status{font-size:12px;color:#a44c64}.favorite-status:empty{display:none}@media(hover:none){.favorite{opacity:1}}@media(max-width:600px){.study-header-note{display:none}.study-main{padding-top:40px}.study-panel{padding:20px}.study-panel-head{align-items:start;flex-direction:column}.answer-options{grid-template-columns:1fr}}
+/* PNG é aceito como cursor por mais navegadores que SVG; o hotspot fica no centro da figura. */
+/* Estação de estudos: conteúdo simples, ajustável e pesquisável. */
+.study-page{background:#f7f9fc}.study-main{padding-top:48px}.study-intro h1{max-width:640px}.study-nav{display:flex;gap:8px;margin-top:32px;border-bottom:1px solid #e2e9f2;overflow-x:auto}.study-nav button{border:0;border-bottom:2px solid transparent;background:transparent;padding:13px 16px;color:#788ba3;white-space:nowrap;font-size:13px;font-weight:700;cursor:pointer}.study-nav button[aria-pressed=true]{color:#426b9f;border-bottom-color:#7298c7}.study-panel{margin-top:24px}.study-panel h2{font:800 23px Nunito,sans-serif;color:#304360;margin:8px 0 12px}.study-selects{display:flex;gap:12px;flex-wrap:wrap}.study-selects label{min-width:130px}.quiz-controls{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:20px;font-size:12px;color:#72869e}.quiz-controls button{border:0;background:none;font-size:12px;color:#527aaa;font-weight:700;cursor:pointer}.study-questions{margin-top:15px}.study-muted{font-size:13px;line-height:1.7;color:#71849b}.study-search-form{display:flex;gap:10px;margin:25px 0}.study-search-form input{flex:1;min-width:0;border:1px solid #dce5f0;background:#f8fafd;border-radius:9px;padding:13px;color:#314b70}.study-search-form button{border:0;border-radius:9px;padding:12px 20px;background:#5e82b0;color:white;font-weight:700}.study-results{display:grid;gap:9px}.study-result{display:grid;text-align:left;gap:5px;width:100%;border:1px solid #e4ebf3;border-radius:9px;background:#f9fbfe;padding:13px;color:#364f70}.study-result:hover{border-color:#88abd2}.study-result small{font-size:11px;color:#7892af}.study-result strong{font-size:13px}.companions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:25px}.companions article{background:#f8fafd;border:1px solid #e7eef6;border-radius:12px;padding:18px}.companion-avatar{display:grid;place-items:center;width:44px;height:44px;background:#e6eef9;border-radius:14px;color:#6d89b1;font-weight:800}.companions h3{font:800 15px Nunito,sans-serif;color:#304360}.companions p{font-size:12px;color:#7c8da2;line-height:1.6}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+/* Configurações dos temas Tomboy. */
+.top-actions{display:flex;gap:8px;align-items:center}.settings-toggle{border:1px solid #f1dce1;background:#fff8fa;color:#bf7f90;border-radius:20px;font-size:11px;font-weight:700;padding:9px 13px}.theme-settings{margin:0 5% 20px;padding:24px;border:1px solid #f1e4e7;background:#fffafd;border-radius:16px}.theme-settings h2{font:800 22px Nunito,sans-serif;margin:0;color:#584652}.theme-settings p:not(.eyebrow){font-size:12px;line-height:1.5;color:#9f8790}.theme-settings .eyebrow{margin-bottom:10px}.theme-options{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-top:18px}.theme-choice{display:flex;align-items:center;gap:10px;text-align:left;min-width:0;background:white;border:1px solid #eee1e5;border-radius:10px;padding:10px;color:#66535b}.theme-choice[aria-pressed=true]{border-color:#c8849b;box-shadow:0 0 0 2px #efcbd6}.theme-swatch{flex:none;width:28px;height:28px;border-radius:9px}.theme-choice strong,.theme-choice small{display:block}.theme-choice strong{font-size:11px}.theme-choice small{font-size:10px;color:#ac98a0;margin-top:3px}
+#links-site:not([data-theme="kawaii"]){background:var(--theme-bg);color:var(--theme-ink);min-height:100vh}#links-site:not([data-theme="kawaii"]) .top{background:var(--theme-bg)}#links-site:not([data-theme="kawaii"]) .hero{background-color:#303448;background-size:cover;background-position:center;isolation:isolate}#links-site:not([data-theme="kawaii"]) .hero{background-image:linear-gradient(90deg,rgba(24,23,38,.92) 0%,rgba(24,23,38,.72) 47%,rgba(24,23,38,.12) 100%),var(--theme-image);background-position:center}#links-site:not([data-theme="kawaii"]) .hero h1{color:#fff9fb}#links-site:not([data-theme="kawaii"]) .hero h1 em{color:#f7c2d8}#links-site:not([data-theme="kawaii"]) .hero .intro,#links-site:not([data-theme="kawaii"]) .hero .eyebrow,#links-site:not([data-theme="kawaii"]) .hero-bottom{color:#f3dee9}#links-site:not([data-theme="kawaii"]) .hero-button{background:var(--theme-accent)}#links-site:not([data-theme="kawaii"]) .hero-art{visibility:hidden}#links-site:not([data-theme="kawaii"]) .card-icon,#links-site:not([data-theme="kawaii"]) .filters button[aria-pressed=true],#links-site:not([data-theme="kawaii"]) .count,#links-site:not([data-theme="kawaii"]) .notice{background:var(--theme-panel);color:var(--theme-ink)}#links-site:not([data-theme="kawaii"]) .card summary,#links-site:not([data-theme="kawaii"]) .section-heading h2 span{color:var(--theme-accent)}
+@media(max-width:760px){.companions{grid-template-columns:repeat(2,minmax(0,1fr))}.theme-options{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.companions{grid-template-columns:1fr}.study-selects{width:100%}.study-selects label{flex:1}.theme-settings{padding:18px}.study-nav button{padding:12px 10px}}
+/* Uma imagem própria para cada variação. */
+#links-site[data-art="01"] .hero{--theme-image:url("tomboy-01-new.jpg")}
+#links-site[data-art="02"] .hero{--theme-image:url("tomboy-02-new.jpg")}
+#links-site[data-art="03"] .hero{--theme-image:url("tomboy-03.jpg")}
+#links-site[data-art="04"] .hero{--theme-image:url("tomboy-04-new.jpg")}
+#links-site[data-art="05"] .hero{--theme-image:url("tomboy-05-new.jpg")}
+#links-site[data-art="06"] .hero{--theme-image:url("tomboy-06-new.jpg")}
+#links-site[data-art="07"] .hero{--theme-image:url("tomboy-07-new.jpg")}
+#links-site[data-art="08"] .hero{--theme-image:url("tomboy-08-new.jpg")}
+#links-site[data-art="09"] .hero{--theme-image:url("tomboy-09-new.jpg")}
+#links-site[data-art="10"] .hero{--theme-image:url("tomboy-10-new.jpg")}
+.card-note{margin:8px 0 0;color:#806d75;font-size:11px;line-height:1.6;overflow-wrap:anywhere}
+.roulette{margin:48px 8% 0;padding:24px;border:1px solid #eadde0;border-radius:14px;background:#fff;display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center}.roulette h2{margin:0;font:800 23px Nunito,sans-serif}.roulette p{font-size:12px;line-height:1.6;color:#806d75}.roulette .eyebrow{margin-bottom:8px}.roulette-actions{display:flex;flex-wrap:wrap;gap:8px}.roulette-actions button,.roulette-open{border:1px solid #dba2b1;border-radius:8px;padding:10px 14px;background:#f8e9ed;color:#704b59;font-weight:700;font-size:12px;text-decoration:none}.roulette-actions button:disabled{opacity:.55}.roulette-result{grid-column:1/-1;display:flex;align-items:center;gap:14px;border-top:1px solid #eee;padding-top:14px;min-width:0}.roulette-result p{overflow-wrap:anywhere}.roulette-wheel{width:50px;height:50px;border:2px solid #b38897;border-radius:50%;display:grid;place-items:center;color:#9a6377;font-size:24px;flex:none}.roulette-wheel.spinning{animation:roulette-spin 1.4s cubic-bezier(.18,.7,.17,1) forwards}.roulette-disclaimer{grid-column:1/-1;margin:0;font-size:10px!important}.roulette-open[hidden]{display:none}@keyframes roulette-spin{to{transform:rotate(1800deg)}}@media(max-width:620px){.roulette{margin:35px 6% 0;grid-template-columns:1fr}.roulette-result,.roulette-disclaimer{grid-column:auto}}@media(prefers-reduced-motion:reduce){.roulette-wheel.spinning{animation:none}}
+.copy-link,.copy-all{flex:none;border:1px solid #d8a5b2;background:#fff8fa;color:#744958;border-radius:7px;font-size:11px;font-weight:700;padding:7px 9px;cursor:pointer}.copy-link:hover,.copy-all:hover{background:#f8e3e9}.copy-all{margin-top:12px}.copy-status{font-size:12px;color:#744958}.copy-status:empty{display:none}
+.brand-logo{width:39px;height:39px;flex:none}.blank-toggle{border:1px solid #d8a5b2;border-radius:20px;padding:9px 13px;background:#fff8fa;color:#744958;font-size:11px;font-weight:700;cursor:pointer}.blank-status{margin:0 8%;font-size:12px;color:#a44c64}.blank-status:empty{display:none}@media(max-width:600px){.top{height:auto;min-height:72px;gap:10px;padding-top:12px;padding-bottom:12px}.top-actions{flex-wrap:wrap;justify-content:flex-end}.brand{flex:none}}
+
+.study-brand-logo{display:block;width:39px;height:39px;flex:none;margin-right:7px}
+
+.download-links{margin:12px 0 0 6px;border:1px solid #d8a5b2;background:#fff8fa;color:#744958;border-radius:7px;font-size:11px;font-weight:700;padding:7px 9px;cursor:pointer}.download-links:hover{background:#f8e3e9}
+
+/* Filtros alinhados e legíveis em telas grandes e pequenas. */
+.toolbar{align-items:flex-start}.filters{flex:1 1 auto;align-items:center;gap:8px;min-width:0}.filters button{flex:0 0 auto;white-space:nowrap;border:1px solid #e5d9dc;line-height:1.25}.search{flex:0 0 auto;min-height:42px}
+@media(max-width:760px){.toolbar{align-items:stretch}.filters{width:100%;gap:6px}.filters button{padding:9px 11px}.search{width:100%}}
+
+/* Mantém os cartões no DOM, mas permite ao navegador adiar layout e pintura fora da tela. */
+@supports (content-visibility: auto) {
+  .grid > .card { content-visibility: auto; contain-intrinsic-size: auto 180px; }
+}
+.download-html{flex:none;border:1px solid #d8a5b2;background:#fff8fa;color:#744958;border-radius:7px;font-size:11px;font-weight:700;padding:7px 9px;cursor:pointer}.download-html:disabled{opacity:.5}.card li{flex-wrap:wrap}.source-section{margin:0 8% 50px;padding:22px;border:1px solid #dedede;border-radius:14px;background:#fafafa;color:#333}.source-section h2{margin:0 0 10px}.source-section p,.source-section label{font-size:13px;line-height:1.5}.source-section summary{cursor:pointer;font-weight:700}.source-actions{display:flex;gap:8px;flex-wrap:wrap}.source-actions button{padding:9px 12px;border:1px solid #aaa;border-radius:7px;background:white;color:#333;cursor:pointer}.source-section label{display:block}.source-section textarea{width:100%;height:300px;box-sizing:border-box;resize:vertical;margin-top:8px;padding:12px;white-space:pre;font:12px/1.5 monospace}
+
+/* Study Hobby: interface independente do diretório de links. */
+.study-page{background:#fffefa;color:#293e4c;min-height:100vh;font-family:'DM Sans',sans-serif}
+.study-header{max-width:1440px;margin:auto;padding:20px 6%;min-height:80px;border:0;gap:25px}
+.study-logo{border:0;background:none;display:flex;align-items:center;text-align:left;padding:0;gap:10px;color:#314c50;font:900 20px Nunito,sans-serif;white-space:nowrap}
+.study-logo span{display:grid;place-items:center;width:38px;height:38px;border-radius:13px;background:#dcefe7;color:#5f9681;font-size:24px;margin:0}
+.study-logo strong{line-height:1}.study-logo small{display:block;font:500 9px 'DM Sans',sans-serif;color:#8fa19a;letter-spacing:.04em;margin-top:5px}
+.study-nav{margin:0;padding:0;border:0;gap:20px;overflow-x:auto}.study-nav button{font-size:12px;padding:10px 5px;color:#81918d;border-bottom:2px solid transparent}.study-nav button[aria-pressed=true]{color:#4d806c;border-bottom-color:#7baa92}
+.study-header-cta,.study-primary{border:0;background:#5f8f7a;color:white;border-radius:9px;padding:13px 16px;font-weight:700;font-size:12px;white-space:nowrap}.study-header-cta span,.study-primary span{margin-left:20px}.study-main{max-width:1440px;padding:0 6% 0;margin:auto}
+.study-welcome{display:grid;grid-template-columns:1fr 48%;min-height:360px;background:#edf5ec;border:1px solid #e5efe7;border-radius:20px;overflow:hidden}.study-welcome-copy{padding:51px 0 45px 8%;position:relative;z-index:1}.study-pill{display:inline-block;font-size:9px;letter-spacing:.13em;font-weight:700;color:#5b907b;background:#fff;border:1px solid #e0ece3;border-radius:30px;padding:8px 11px}.study-pill span{color:#e6b86d;margin-right:4px}.study-welcome h1{font:900 clamp(35px,4vw,55px)/1.12 Nunito,sans-serif;letter-spacing:-.04em;color:#2d4948;max-width:510px;margin:20px 0 14px}.study-welcome h1 em{font-style:normal;color:#6c9d83}.study-welcome-copy>p:not(.study-pill){max-width:400px;color:#718b7f;font-size:13px;line-height:1.8}.study-welcome-actions{display:flex;align-items:center;flex-wrap:wrap;gap:9px;margin-top:24px}.study-secondary{border:1px solid #d9e8de;background:#fff;color:#698778;border-radius:9px;padding:12px 14px;font-size:12px;font-weight:700}.study-welcome-note{color:#98a99b;font-size:10px;margin-top:29px}.study-welcome-note span{color:#d9aa6b;font-size:17px;vertical-align:middle;margin-right:4px}.study-welcome-art{position:relative;min-width:0}.study-welcome-art:before{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,#edf5ec 0%,transparent 28%)}.study-welcome-art img{width:100%;height:100%;object-fit:cover;object-position:70% center;display:block}
+.study-benefits{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid #f0eee7;border-radius:14px;margin-top:18px;padding:19px 15px;background:#fff}.study-benefits>div{display:flex;align-items:center;gap:11px;padding:0 20px;border-right:1px solid #f0eee7}.study-benefits>div:last-child{border:0}.study-benefits>div>span{display:grid;place-items:center;width:36px;height:36px;border-radius:12px;background:#eff6ef;color:#83a991;font-size:18px}.study-benefits>div:nth-child(2)>span{background:#f1f0fb;color:#a4a0ca}.study-benefits>div:nth-child(3)>span{background:#fff4e8;color:#d3af7c}.study-benefits>div:nth-child(4)>span{background:#fceef0;color:#d6a2a8}.study-benefits p{margin:0}.study-benefits strong,.study-benefits small{display:block}.study-benefits strong{font:800 12px Nunito,sans-serif;color:#4c5f59}.study-benefits small{color:#a5b0a9;font-size:10px;margin-top:3px}
+.study-section-title{display:flex;justify-content:space-between;align-items:end;gap:16px;margin:65px 0 22px}.study-section-title .study-kicker{margin:0 0 8px}.study-kicker{color:#81a992!important;font-size:9px!important;letter-spacing:.14em}.study-section-title h2,.study-community h2{font:900 27px Nunito,sans-serif;letter-spacing:-.03em;color:#304b49;margin:0}.study-section-title p:not(.study-kicker){font-size:12px;color:#9aa9a2;margin:7px 0 0}.study-section-title>button,.study-community button{border:0;background:none;color:#6e9b82;font-size:11px;font-weight:700;white-space:nowrap;padding:9px 0}
+.subject-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.subject-card{display:flex;flex-direction:column;align-items:flex-start;text-align:left;border:1px solid #eeeee8;background:#fff;border-radius:14px;padding:22px;min-height:215px;transition:transform .2s,box-shadow .2s}.subject-card:hover{transform:translateY(-3px);box-shadow:0 10px 26px #67897612}.subject-icon{display:grid;place-items:center;width:45px;height:45px;border-radius:13px;font:800 21px Nunito,sans-serif}.math-icon{background:#e8f3ec;color:#79aa8b}.language-icon{background:#f1edfb;color:#ad99c9}.science-icon{background:#fff1df;color:#d7a86a}.subject-tag{font-size:9px;letter-spacing:.11em;color:#a2b4a9;font-weight:700;margin:19px 0 5px}.subject-card strong{font:900 17px Nunito,sans-serif;color:#405a53}.subject-card small{font-size:11px;line-height:1.6;color:#9aa9a1;margin-top:7px}.subject-link{font-size:11px;color:#6f9d82;font-weight:700;margin-top:auto;padding-top:18px}
+.study-tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.tool-card{background:#fff;border:1px solid #eeeae2;border-radius:14px;padding:21px;min-height:225px}.focus-card{background:#f7f9f2}.notes-card{background:#fffbf1}.progress-card{background:#f7f5fb}.tool-heading{display:flex;gap:11px;align-items:center}.tool-heading>span{display:grid;place-items:center;width:38px;height:38px;border-radius:11px;background:#fff;color:#8aa992;font-size:19px}.notes-card .tool-heading>span{color:#d1a96d}.progress-card .tool-heading>span{color:#ab9bc2}.tool-heading h3{font:800 14px Nunito,sans-serif;color:#4a5e56;margin:0}.tool-heading p{font-size:10px;color:#9aaba0;margin:4px 0 0}.timer-display{font:900 36px Nunito,sans-serif;color:#587d6d;letter-spacing:.03em;margin:18px 0 8px}.timer-row{display:flex;align-items:center;gap:8px;font-size:10px;color:#95a79c}.timer-row select{border:1px solid #e2ebe0;border-radius:6px;background:white;padding:5px;font-size:10px;color:#637a6b}.tool-actions{display:flex;gap:8px;margin-top:12px}.tool-actions button{border:0;background:#6d9a7e;color:white;border-radius:7px;padding:8px 12px;font-size:10px;font-weight:700}.tool-actions button+button{background:#e8f0e7;color:#6e8b78}.notes-card textarea{display:block;width:100%;height:112px;border:1px solid #f2ead6;background:#fffef9;border-radius:9px;resize:vertical;padding:12px;margin-top:18px;color:#59685e;font:12px/1.6 'DM Sans',sans-serif}.notes-card textarea::placeholder{color:#b8b9a6}.tool-status{font-size:10px;color:#9da99c;margin:9px 0 0;min-height:12px}.progress-card>strong{display:block;font:900 40px Nunito,sans-serif;color:#a08bb2;margin-top:20px}.progress-label{font-size:11px;color:#9d9aaa;margin:0}.progress-bar{height:6px;border-radius:10px;background:#e9e3ef;margin:19px 0 9px}.progress-bar span{display:block;width:100%;height:100%;border-radius:10px;background:linear-gradient(90deg,#c2b2d2,#e2d9e9)}.progress-reset{border:0;background:none;padding:0;color:#9e8fac;font-size:10px;text-decoration:underline}
+.study-community{margin:58px 0 65px;padding:30px 35px;border-radius:16px;background:#f5f2fa;display:flex;align-items:center;justify-content:space-between;gap:20px}.study-community h2{font-size:23px}.study-community p:not(.study-kicker){color:#9e99ab;font-size:11px;line-height:1.6}.study-community button{color:#9f85b3}.community-avatars{display:flex;padding-right:12px}.community-avatars span{width:48px;height:48px;display:grid;place-items:center;border:3px solid #f5f2fa;border-radius:50%;font:800 12px Nunito,sans-serif;color:#8e78a3;background:#e5d9ed;margin-right:-10px}.community-avatars span:nth-child(2){background:#f5e0d8;color:#bd8c83}.community-avatars span:nth-child(3){background:#dceae1;color:#7e9d88}.community-avatars span:nth-child(4){background:#e1e5f2;color:#8c95b3}.study-site-footer{padding:26px 0;border-top:1px solid #f0eee8;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;font-size:10px;color:#a8b2aa}.study-site-footer strong{font:900 13px Nunito,sans-serif;color:#79998a}
+.study-panel{margin:30px auto 80px;max-width:1100px;border-color:#e9eee9;box-shadow:0 12px 35px #627b680a}.study-panel h2{color:#405d52}.study-panel-head select{color:#4f705c;background:#f9fcf9;border-color:#e2eee5}.quiz-instruction{font-size:11px;color:#9aa89e;margin:14px 0 0}.quiz-controls>div{display:flex;flex-wrap:wrap;gap:10px}.quiz-controls button{color:#6e987b}.question{background:#fbfdfb;border-color:#e8f0e9}.question-number{color:#8bab95}.question h3{color:#40584c}.answer-options button{border-color:#e1ede4;color:#607c69}.answer-options button:hover{border-color:#9dbfa7;background:#f5faf6}.explanation-toggle{border:0;background:none;padding:0;margin-top:13px;font-size:11px;font-weight:700;color:#719d7e;text-decoration:underline}.explanation-text{font-size:12px;line-height:1.6;color:#738c7a;background:#eef7ef;padding:12px;border-radius:8px}
+@media(max-width:900px){.study-header{flex-wrap:wrap}.study-nav{order:3;width:100%;justify-content:center;gap:16px}.study-header-cta{margin-left:auto}.study-welcome{grid-template-columns:1fr 40%}.study-benefits>div{padding:0 10px}.study-tools{grid-template-columns:repeat(2,minmax(0,1fr))}.progress-card{grid-column:span 2}}
+@media(max-width:620px){.study-header{padding:16px 5%;gap:12px}.study-header-cta{font-size:10px;padding:10px}.study-header-cta span{margin-left:5px}.study-nav{justify-content:flex-start;gap:18px}.study-main{padding:0 5%}.study-welcome{display:flex;flex-direction:column}.study-welcome-copy{padding:30px 7% 25px}.study-welcome h1{font-size:38px}.study-welcome-art{height:170px;order:2}.study-welcome-art:before{background:linear-gradient(180deg,#edf5ec,transparent 25%)}.study-benefits{grid-template-columns:repeat(2,1fr);gap:18px}.study-benefits>div:nth-child(2){border:0}.study-section-title{margin-top:48px;align-items:start}.study-section-title h2{font-size:23px}.study-section-title>button{white-space:normal;text-align:right}.subject-cards{grid-template-columns:1fr}.subject-card{min-height:180px}.study-tools{grid-template-columns:1fr}.progress-card{grid-column:auto}.study-community{padding:25px;flex-direction:column;align-items:flex-start}.study-site-footer{flex-direction:column}.study-panel{margin-top:25px}}
+@media(prefers-reduced-motion:reduce){.subject-card{transition:none}.subject-card:hover{transform:none}}
+.study-calculator{margin:45px 0 20px;padding:26px;border:1px solid #e9eee9;background:#fff;border-radius:14px}.calculator-heading{display:flex;justify-content:space-between;gap:20px;align-items:center;flex-wrap:wrap}.calculator-heading h2{margin:5px 0;font-size:23px;color:#405d52}.calculator-heading p:not(.study-kicker){font-size:12px;color:#718b7f}.calculator-mode{font-size:12px;font-weight:700;display:flex;align-items:center;gap:6px}.calculator-mode input{accent-color:#608b70;width:18px;height:18px}.calculator-body{max-width:400px;margin-top:18px}.calculator-body input[readonly]{width:100%;height:54px;border:1px solid #dfe9e2;border-radius:8px;background:#f7faf7;color:#273d31;text-align:right;font:600 22px ui-monospace,monospace;padding:10px 12px}.calculator-status{min-height:16px;margin:5px 0;font-size:11px;color:#a13a42}.calculator-buttons{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-top:8px}.calculator-buttons[hidden]{display:none}.calculator-buttons button{min-height:42px;border:1px solid #dce7de;border-radius:7px;background:#f8faf8;color:#354a3c;font-size:15px;cursor:pointer}.calculator-buttons button:hover{background:#ebf3ec}.calculator-buttons .calculator-zero{grid-column:span 2}.calculator-buttons .calculator-equals{background:#4c775b;color:white}.calculator-hint{font-size:10px;color:#718b7f;align-self:center}.calculator-buttons button:focus-visible{outline:3px solid #47745c;outline-offset:2px}
+
+/* Visual monocromático permanente em ambos os modos. */
+html[data-theme="minimal"] { background:#202020; color-scheme:dark; }
+html[data-theme="minimal"] body { background:#202020; }
+html[data-theme="minimal"] #study,
+html[data-theme="minimal"] #links-site { filter:grayscale(1) invert(.88); color-scheme:light; }
+html[data-theme="minimal"] #study .study-welcome-art,
+html[data-theme="minimal"] #links-site .hero-art,
+html[data-theme="minimal"] #links-site .hero:before,
+html[data-theme="minimal"] #links-site .hero:after,
+html[data-theme="minimal"] .study-welcome { grid-template-columns:1fr; }
+html[data-theme="minimal"] .study-welcome-copy { padding-right:8%; }
+html[data-theme="minimal"] #links-site .hero { background:#f1f1f1; }
+html[data-theme="minimal"] #links-site .hero h1,
+html[data-theme="minimal"] #links-site .hero h1 em,
+html[data-theme="minimal"] #links-site .hero .intro,
+html[data-theme="minimal"] #links-site .hero .eyebrow,
+html[data-theme="minimal"] #links-site .hero-bottom { color:#191919; }
+html[data-theme="minimal"] :is(.hero,.study-welcome,.card,.study-panel,.subject-card,.tool-card,.study-benefits,.study-community) { border-radius:4px; box-shadow:none; }
+html[data-theme="minimal"] :is(.card,.subject-card):hover { transform:none; animation:none; box-shadow:none; }
+html[data-theme="minimal"] :is(button,a,input,select,textarea,summary):focus-visible { outline:3px solid #777; outline-offset:3px; }
+/* Movimentos discretos, sem alterar o layout, com respeito a movimento reduzido. */
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  html[data-theme="minimal"] :is(button, .hero-button, .roulette-open) { transition:transform .18s ease, box-shadow .18s ease, background-color .18s ease; }
+  html[data-theme="minimal"] :is(button, .hero-button, .roulette-open):not(:disabled):hover { transform:translateY(-2px); box-shadow:0 4px 12px #0002; }
+  html[data-theme="minimal"] :is(button, .hero-button, .roulette-open):not(:disabled):active { transform:translateY(0) scale(.98); }
+}
+
+/* O seletor de idioma permanece fora do filtro para preservar as bandeiras. */
+.language-control { position:fixed; z-index:1000; right:16px; bottom:16px; font: 14px system-ui,sans-serif; }
+.language-control > button { border:1px solid #aaa; border-radius:30px; background:#303030; color:#f0f0f0; padding:10px 15px; box-shadow:0 5px 20px #0002; cursor:pointer; }
+.language-menu { position:absolute; bottom:52px; right:0; width:min(340px,calc(100vw - 32px)); padding:18px; background:#292929; color:#f0f0f0; border:1px solid #555; border-radius:18px; box-shadow:0 15px 45px #0003; }
+.language-menu[hidden] { display:none; }
+.language-menu p { margin:0 0 14px; font-weight:600; }
+.language-flags { display:flex; gap:8px; perspective:500px; }
+.language-flags button { flex:1; background:#383838; color:#f0f0f0; border:1px solid #666; border-radius:12px; padding:12px 4px; font-size:32px; cursor:pointer; animation:flag-arrive .65s cubic-bezier(.2,.7,.2,1) both; }
+.language-flags button:nth-child(2) { animation-delay:.08s; }.language-flags button:nth-child(3) { animation-delay:.16s; }
+.language-flags button:hover,.language-flags button:focus-visible { transform:translateY(-4px); border-color:#555; }
+.language-flags button[aria-pressed=true] { outline:2px solid #ededed; }
+.language-flags small { display:block; font-size:11px; margin-top:5px; }
+@keyframes flag-arrive { from { opacity:0; transform:translateZ(-240px) scale(.35); } to { opacity:1; transform:translateZ(0) scale(1); } }
+@media (prefers-reduced-motion:reduce) { .language-flags button { animation:none; } }
+
+.language-menu .language-note { font-size:11px; line-height:1.4; font-weight:400; color:#ccc; }
+/* Antes da inversão, o texto secundário mantém contraste com as superfícies. */
+html[data-theme="minimal"] :is(.study-welcome-copy>p:not(.study-pill),.study-welcome-note,.study-benefits small,.study-section-title p,.tool-heading p,.tool-status,.study-muted,.progress-label,.study-site-footer,.intro,.results,.roulette p,.notice p,.card li a) { color:#515151; }
+html[data-theme="minimal"] :is(.filters button,.card summary,.tag,.eyebrow,.study-kicker,.subject-tag,.subject-link) { color:#494949; }
+html[data-theme="minimal"] :is(.study-page,.shell) { color:#222; }
+
+</style></head><body><div class="language-control"><button type="button" id="language-toggle" aria-expanded="true" aria-controls="language-menu">🌐 <span>Idioma / Language</span></button><div id="language-menu" class="language-menu" role="group" aria-label="Idioma / Language"><p>Escolha seu idioma / Choose your language</p><p class="language-note">Tradução parcial da interface; quizzes em português.</p><div class="language-flags"><button type="button" data-lang="pt-BR" aria-label="Brasil — Português">🇧🇷 <small>Português</small></button><button type="button" data-lang="en-US" aria-label="United States — English">🇺🇸 <small>English</small></button><button type="button" data-lang="es-ES" aria-label="España — Español">🇪🇸 <small>Español</small></button></div></div></div><div class="shell" id="links-site" data-theme="minimal"><header class="top"><a class="brand" href="./"><img class="brand-logo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJMaW5rcyBmb3IgbWUiPjxyZWN0IHg9IjIiIHk9IjIiIHdpZHRoPSI2MCIgaGVpZ2h0PSI2MCIgcng9IjE2IiBmaWxsPSIjMTExIi8+PHBhdGggZD0iTTI2IDM5bDEyLTE0TTIzIDQ1aC0yYTEwIDEwIDAgMDEwLTIwaDZNNDEgMTloMmExMCAxMCAwIDAxMCAyMGgtNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxjaXJjbGUgY3g9IjQ4IiBjeT0iMTYiIHI9IjMiIGZpbGw9IiNmZmYiLz48L3N2Zz4K" alt=""><span>links for me<small>um cantinho da internet</small></span></a><div class="top-actions"><button class="blank-toggle" id="open-blank" type="button">Abrir em about:blank</button><button class="sound-toggle" id="sound" type="button" aria-pressed="false">♪ Som: desligado</button></div></header>
+<main><p id="blank-status" class="blank-status" role="status"></p><section class="hero"><div class="hero-copy"><p class="eyebrow"><span>✦</span> SUA COLEÇÃO ONLINE</p><h1>Um mundo de links,<br><em>um só lugar.</em> <span class="sparkle">✳</span></h1><p class="intro">Para jogar, estudar e descobrir coisas novas.<br>Escolha seu próximo destino e divirta-se!</p><a class="hero-button" href="./" data-scroll="colecao">Explorar a coleção <span>↗</span></a></div><div class="hero-art" aria-hidden="true"><span class="art-star star-one">✳</span><span class="art-star star-two">✧</span><div class="art-window"><div class="window-bar"><span>● ● ●</span><span>♡</span></div><div class="art-content"><div class="cloud">☁</div><div class="face"><span>•</span><span>ᴗ</span><span>•</span></div><div class="art-caption">happy browsing!</div></div></div><span class="art-heart">♥</span><span class="art-spark">✦</span></div><div class="hero-bottom">UM CLIQUE DE CADA VEZ <span>♡</span></div></section>
+<section class="roulette" aria-labelledby="roulette-title"><div><p class="eyebrow">DEIXE A SORTE ESCOLHER</p><h2 id="roulette-title">Roleta de links</h2><p>Escolha uma categoria e descubra um link de uma coleção aleatória.</p></div><div class="roulette-actions"><button type="button" id="random-game">Sortear Jogo</button><button type="button" id="random-unblocker">Sortear Unblocker</button></div><div class="roulette-result"><div class="roulette-wheel" id="roulette-wheel" aria-hidden="true">✦</div><div><p id="roulette-status" role="status" aria-live="polite">Escolha uma roleta para começar.</p><a id="roulette-open" class="roulette-open" target="_blank" rel="noopener noreferrer" hidden>Abrir link ↗</a></div></div><p class="roulette-disclaimer">Links de terceiros podem estar indisponíveis. A classificação de unblockers é uma seleção não verificada.</p></section>
+<section class="collection" id="colecao"><div class="section-heading"><div><p class="eyebrow"><span>✦</span> ENCONTRE SEU FAVORITO</p><h2>Explore a coleção <span>✿</span></h2><p>Tem um pouquinho de tudo por aqui.</p></div><div class="count" id="total">♡ preparando a coleção</div></div><div class="toolbar"><div class="filters" role="group" aria-label="Filtrar por categoria" id="filters"></div><div class="search" id="search-box"><button class="search-toggle" id="search-toggle" type="button" aria-label="Abrir busca" aria-expanded="false" aria-controls="search">⌕</button><input id="search" type="search" placeholder="Buscar um link..." aria-label="Buscar um link" hidden></div></div><p id="favorite-status" class="favorite-status" role="status"></p><p class="results" id="results" aria-live="polite"></p><div class="grid" id="grid"></div><p class="empty" id="empty" hidden>Nenhum link encontrado. Tente outra busca ♡</p></section>
+<aside class="notice"><span class="notice-icon">♡</span><div><strong>Um lembrete carinhoso</strong><p>Os links levam a sites de terceiros e podem mudar ou deixar de funcionar. Tenha cuidado ao acessar e não compartilhe informações pessoais.</p></div></aside><section class="source-section" aria-labelledby="source-title"><h2 id="source-title">Código HTML completo</h2><p>Copie o catálogo original em um único HTML, sem a página de disfarce.</p><details id="source-details"><summary>Mostrar código HTML completo</summary><p>Se não conseguir copiar pelo botão, selecione a caixa e pressione Ctrl+C.</p><div class="source-actions"><button type="button" id="source-copy" disabled>Copiar HTML completo</button><button type="button" id="source-select" disabled>Selecionar código</button></div><p id="source-status" role="status">Abra esta seção para carregar o código.</p><label for="source-code">Código HTML completo</label><textarea id="source-code" readonly spellcheck="false" placeholder="O código aparecerá aqui."></textarea></details></section></main><footer><span>✿ &nbsp; links for me</span><span class="retro-badge">✦ feito com carinho ✦</span><p>Uma coleção feita com carinho. Alguns links têm créditos ao ByePassHub no GitHub. ♡</p><a href="./" data-scroll="top">Voltar ao topo ↑</a></footer></div><script>
 // Adicione endereços (um por linha) aos grupos abaixo. Links sem protocolo usam HTTPS.
 const LINK_GROUPS = [
 { category:'Jogos', name:'Eaglercraft', links:`eaglercraft.com
@@ -5768,3 +5901,597 @@ https://study.plumaroja.com.ar/`]
     }
   }
 }
+
+</script>
+<script>
+// Identificação por nome da coleção, não por verificação dos serviços externos.
+// Coleções mistas (packs e "Other Links") ficam de fora para não incluir jogos por engano.
+const UNBLOCKER_COLLECTIONS = new Set([
+  'Estudos|Petezah', 'Estudos|Aurora', 'Estudos|Galaxy V7', 'Estudos|Revault',
+  'Estudos|Solara', 'Estudos|Astra', 'Estudos|Opium', 'Estudos|Tung Tung',
+  'Estudos|StudyHub', 'Estudos|Refract', 'Estudos|Astral',
+  'Mais links|Space', 'Mais links|Lunar', 'Mais links|Rook', 'Mais links|N7x',
+  'Mais links|Kite', 'Mais links|DogeUB', 'Mais links|C00lKid', 'Mais links|Glim',
+  'Mais links|Interstellar', 'Mais links|Velara', 'Mais links|Utopia',
+  'Mais links|Xylora', 'Mais links|Cherri', 'Mais links|Stroberri',
+  'Mais links|Galaxy', 'Mais links|Flver', 'Mais links|Selenite',
+  'Mais links|Aether', 'Mais links|Voya', 'Mais links|Nebulo', 'Mais links|Fern',
+  'Mais links|Onyx', 'Mais links|Sumi', 'Mais links|Boba', 'Mais links|BrowOS',
+  'Mais links|Zodiac', 'Mais links|Zaka', 'Mais links|SolaraOS',
+  'Mais links|Strawberri', 'Mais links|Steobrrii', 'Mais links|TungTung',
+  'Mais links|Rammerhead', 'Mais links|Desync', 'Mais links|TGLSC V5',
+  'Mais links|Nexora', 'Mais links|Tung Tung Club', 'Mais links|Achroma',
+  'Mais links|Achroma (Oracle Cloud)', 'Melhores|Cherri', 'Melhores|Fern',
+  'Melhores|Xylora', 'Melhores|Refract', 'Melhores|Gust'
+]);
+
+</script>
+<script>
+// O visual minimalista é fixo, independentemente de preferências antigas.
+document.documentElement.dataset.theme = 'minimal';
+document.querySelector('#links-site').dataset.theme = 'minimal';
+
+</script>
+<script>
+const grid = document.querySelector('#grid');
+const filters = document.querySelector('#filters');
+const search = document.querySelector('#search');
+// Endereços relatados como indisponíveis e que não carregaram nesta checagem.
+// Ocultação reversível: falhas de rede ou HTTP podem ser temporárias.
+const temporarilyUnavailable = new Set([
+  'achcroma.bagatz.com/', 'edu-rocks.bagatz.com/', 'luna.bagatz.com/',
+  'lunaris.bagatz.com/',
+  'glxy.b-cdn.net/', 'mantle-menu.pages.dev/', 'mineral.surge.sh/',
+  'olaraos.s3.amazonaws.com/index.html', 'solaraos.s3.amazonaws.com/index.html',
+  's3.amazonaws.com/solaraos/index.html', 's3.amazonaws.com/history-classroom/index.html',
+  ...['bravemarble93', 'roughpebble80', 'cozypillow45', 'luckypebble87',
+    'fancymaple62', 'boldmuffin94', 'cozymaple26', 'dustylemon10',
+    'calmmarble80', 'gentlefalcon86', 'swiftmarble64', 'boldotter99',
+    'mellowpillow20', 'cleverribbon38'].map(bucket => `s3.us-east-2.amazonaws.com/${bucket}/index.html`)
+]);
+function linkIsAvailableForDisplay(value) {
+  try {
+    const url = new URL(/^https?:\/\//i.test(value) ? value : `https://${value}`);
+    const host = url.hostname.toLowerCase();
+    if (host === 'elysiumeco.net' || host.endsWith('.elysiumeco.net') ||
+        host === 'pulsaudio.ro' || host.endsWith('.pulsaudio.ro')) return false;
+    return !temporarilyUnavailable.has(`${host}${url.pathname}`);
+  } catch (_) { return false; }
+}
+const groups = LINK_GROUPS.map(group => ({ ...group, urls: [...new Set(group.links.split('\n').map(x => x.trim()).filter(Boolean).map(x => /^https?:\/\//i.test(x) ? x : `https://${x}`).filter(linkIsAvailableForDisplay))] })).filter(group => group.urls.length);
+let category = 'Todos';
+const favoritesKey = 'links-for-me-favorites-v1';
+let favorites = new Set();
+try { const saved = JSON.parse(localStorage.getItem(favoritesKey) || '[]'); if (Array.isArray(saved)) favorites = new Set(saved.filter(item => typeof item === 'string')); } catch (_) { /* navegação privada ou armazenamento indisponível */ }
+const priorityCategories = ['Novos', 'Jogos', 'Unblocker', 'Estudos'];
+// Primeiro as categorias principais, depois filtros gerais e demais categorias, sem repetição.
+const fixedCategories = [...priorityCategories, 'Todos', 'Favoritos', 'IA', 'OS', 'Mais de 1.000 links', 'amazonaws.com'];
+const otherCategories = [...new Set(groups.map(g => g.category))]
+  .filter(name => !fixedCategories.includes(name) && name !== 'Antigos')
+  .sort((a, b) => a.localeCompare(b, 'pt-BR'));
+const categories = [...fixedCategories, ...otherCategories, 'Antigos'];
+const OS_COLLECTIONS = new Set(['Mais links|SolaraOS', 'Estudos|Solara', 'Estudos|Aurora', 'Estudos|Revault', 'Estudos|Galaxy V7', 'Mais links|FigureOS']);
+const icons = { 'Jogos': '✳', 'Estudos': '✿', 'Filmes e séries': '♡', 'Filmes': '♡' };
+for (const name of categories) {
+  const button = document.createElement('button');
+  button.textContent = name;
+  button.dataset.category = name;
+  button.type = 'button';
+  button.setAttribute('aria-pressed', String(name === category));
+  button.addEventListener('click', () => { category = name; for (const b of filters.children) b.setAttribute('aria-pressed', String(b === button)); render(); });
+  filters.append(button);
+}
+document.querySelector('#total').textContent = `♡ ${groups.reduce((n,g) => n + g.urls.length, 0)} links na coleção`;
+function httpsLinks(text) {
+  return text.split('\n').map(value => {
+    const url = value.trim();
+    return url ? `https://${url.replace(/^https?:\/\//i, '')}` : '';
+  }).join('\n');
+}
+async function copyLinks(text, successMessage, status) {
+  try {
+    if (!navigator.clipboard || !navigator.clipboard.writeText) throw new Error('Área de transferência indisponível');
+    await navigator.clipboard.writeText(httpsLinks(text));
+    status.textContent = successMessage;
+  } catch (_) {
+    status.textContent = 'Não foi possível copiar. Verifique a permissão de acesso à área de transferência do navegador.';
+  }
+}
+// O observer mede proximidade da viewport; o navegador decide o culling CSS.
+const overscanPixels = Number.isFinite(window.CULLING_OVERSCAN_PX) ? Math.max(0, window.CULLING_OVERSCAN_PX) : 200;
+const cullingCounter = document.createElement('p');
+cullingCounter.className = 'results culling-counter';
+cullingCounter.setAttribute('aria-live', 'off');
+document.querySelector('#results').after(cullingCounter);
+let cullingObserver = null;
+function observeCards() {
+  if (cullingObserver) cullingObserver.disconnect();
+  const cards = [...grid.querySelectorAll('.card')];
+  if (!('IntersectionObserver' in window)) {
+    cullingCounter.textContent = `Coleções no DOM: ${cards.length} (observação da viewport indisponível)`;
+    return;
+  }
+  const nearby = new Set();
+  const update = () => { cullingCounter.textContent = `Coleções na viewport + margem de ${overscanPixels}px: ${nearby.size} / ${cards.length} no DOM`; };
+  const observer = new window.IntersectionObserver(entries => {
+    if (observer !== cullingObserver) return;
+    for (const entry of entries) {
+      if (entry.isIntersecting) nearby.add(entry.target); else nearby.delete(entry.target);
+    }
+    update();
+  }, { rootMargin: `${overscanPixels}px 0px` });
+  cullingObserver = observer;
+  update();
+  cards.forEach(card => observer.observe(card));
+}
+function render() {
+  const query = search.value.trim().toLocaleLowerCase('pt-BR');
+  const openGroups = new Set([...grid.querySelectorAll('.card')].filter(card => card.querySelector('details').open).map(card => card.dataset.group));
+  grid.replaceChildren();
+  let count = 0;
+  for (const group of groups) {
+    if (category === 'Novos' && group.recent !== true) continue;
+    if (category === 'Mais de 1.000 links' && group.urls.length <= 1000) continue;
+    if (category === 'OS' && !OS_COLLECTIONS.has(`${group.category}|${group.name}`)) continue;
+    if (category === 'IA' && group.aiVerified !== true && group.aiConfirmed !== true) continue;
+    if (category === 'Unblocker' && !UNBLOCKER_COLLECTIONS.has(`${group.category}|${group.name}`)) continue;
+    if (category !== 'Todos' && category !== 'Favoritos' && category !== 'Novos' && category !== 'IA' && category !== 'OS' && category !== 'Unblocker' && category !== 'Antigos' && category !== 'Mais de 1.000 links' && category !== 'amazonaws.com' && group.category !== category) continue;
+    const eligible = category === 'Antigos' ? group.urls.filter(url => isOldLink(url)) : category === 'amazonaws.com' ? group.urls.filter(url => url.toLowerCase().includes('amazonaws.com')) : group.urls;
+    const matching = eligible.filter(url => (category !== 'Favoritos' || favorites.has(url)) && (!query || `${group.name} ${group.category} ${url}`.toLocaleLowerCase('pt-BR').includes(query)));
+    if (!matching.length) continue;
+    count++;
+    const card = document.createElement('article'); card.className = 'card'; card.dataset.group = JSON.stringify([group.category, group.name]);
+    const head = document.createElement('div'); head.className = 'card-head';
+    const icon = document.createElement('span'); icon.className = 'card-icon'; icon.textContent = icons[group.category] || '✦';
+    const info = document.createElement('div');
+    const tag = document.createElement('span'); tag.className = 'tag'; tag.textContent = group.category;
+    const title = document.createElement('h3'); title.textContent = group.name;
+    info.append(tag, title); head.append(icon, info);
+    const details = document.createElement('details'); details.open = openGroups.has(card.dataset.group);
+    const summary = document.createElement('summary'); summary.textContent = `Ver ${matching.length} ${matching.length === 1 ? 'link' : 'links'}`;
+    const copyStatus = document.createElement('p'); copyStatus.className = 'copy-status'; copyStatus.setAttribute('role', 'status');
+    const copyAll = document.createElement('button'); copyAll.type = 'button'; copyAll.className = 'copy-all';
+    copyAll.textContent = category === 'Antigos' ? 'Copiar todos os links antigos' : 'Copiar todos os links';
+    copyAll.setAttribute('aria-label', `${category === 'Antigos' ? 'Copiar todos os links antigos' : 'Copiar todos os links'} da coleção ${group.name}`);
+    copyAll.addEventListener('click', () => copyLinks(eligible.join('\n'), category === 'Antigos' ? `Links antigos de ${group.name} foram copiados.` : `Todos os links de ${group.name} foram copiados.`, copyStatus));
+    const download = document.createElement('button'); download.type = 'button'; download.className = 'download-links';
+    download.textContent = 'Baixar links (.txt)';
+    download.addEventListener('click', () => {
+      const content = httpsLinks(eligible.join('\n'));
+      const blob = new Blob([content], {type: 'text/plain;charset=utf-8'});
+      const objectUrl = URL.createObjectURL(blob);
+      const anchor = document.createElement('a');
+      anchor.href = objectUrl;
+      anchor.download = `${group.name.replace(/[\\/:*?"<>|\x00-\x1f]/g, '-').trim() || 'links'}.txt`;
+      document.body.append(anchor); anchor.click(); anchor.remove();
+      setTimeout(() => URL.revokeObjectURL(objectUrl), 1000);
+    });
+    const list = document.createElement('ul');
+    // Só cria os elementos visíveis quando a coleção é aberta, em páginas pequenas.
+    let renderedLinks = 0;
+    const pageSize = 50;
+    const loadMore = document.createElement('button');
+    loadMore.type = 'button'; loadMore.className = 'load-more-links';
+    function renderNextPage() {
+      const fragment = document.createDocumentFragment();
+      const end = Math.min(renderedLinks + pageSize, matching.length);
+      for (; renderedLinks < end; renderedLinks++) {
+      const url = matching[renderedLinks];
+      const li = document.createElement('li'); const link = document.createElement('a');
+      link.href = url; link.target = '_blank'; link.rel = 'noopener noreferrer';
+      link.textContent = url.replace(/^https?:\/\//, '');
+      const favorite = document.createElement('button'); favorite.type = 'button'; favorite.className = 'favorite';
+      function updateFavorite() {
+        const active = favorites.has(url); favorite.textContent = active ? '♥' : '♡';
+        favorite.setAttribute('aria-pressed', String(active));
+        favorite.setAttribute('aria-label', `${active ? 'Remover dos favoritos' : 'Adicionar aos favoritos'}: ${link.textContent}`);
+      }
+      updateFavorite();
+      favorite.addEventListener('click', () => {
+        if (favorites.has(url)) favorites.delete(url); else favorites.add(url);
+        try { localStorage.setItem(favoritesKey, JSON.stringify([...favorites])); }
+        catch (_) { document.querySelector('#favorite-status').textContent = 'Não foi possível salvar favoritos neste navegador.'; }
+        if (category === 'Favoritos') {
+          const hadFocus = document.activeElement === favorite;
+          const groupKey = card.dataset.group;
+          render();
+          if (hadFocus) {
+            // Mantém o teclado dentro da lista, ou no filtro se não houver outro favorito.
+            const sameGroup = [...grid.querySelectorAll('.card')].find(item => item.dataset.group === groupKey);
+            if (sameGroup) { const restored = sameGroup.querySelector('details'); restored.open = true; restored.dispatchEvent(new Event('toggle')); }
+            const next = sameGroup?.querySelector('.favorite') || grid.querySelector('.favorite');
+            if (next) { next.closest('details').open = true; next.focus(); }
+            else [...filters.children].find(button => button.dataset.category === 'Favoritos')?.focus();
+          }
+        }
+        else document.querySelectorAll('.favorite').forEach(button => { if (button.dataset.url === url) { const active = favorites.has(url); button.textContent = active ? '♥' : '♡'; button.setAttribute('aria-pressed', String(active)); button.setAttribute('aria-label', `${active ? 'Remover dos favoritos' : 'Adicionar aos favoritos'}: ${link.textContent}`); } });
+      });
+      favorite.dataset.url = url;
+      const copy = document.createElement('button'); copy.type = 'button'; copy.className = 'copy-link';
+      copy.textContent = 'Copiar'; copy.setAttribute('aria-label', `Copiar link: ${url}`);
+      copy.addEventListener('click', () => copyLinks(url, 'Link copiado.', copyStatus));
+      const htmlDownload = document.createElement('button'); htmlDownload.type = 'button'; htmlDownload.className = 'download-html';
+      htmlDownload.textContent = 'HTML'; htmlDownload.setAttribute('aria-label', `Baixar HTML de ${url}`);
+      htmlDownload.addEventListener('click', async () => {
+        htmlDownload.disabled = true; copyStatus.textContent = 'Tentando baixar o HTML…';
+        try {
+          const response = await fetch(url, { mode: 'cors', credentials: 'omit' });
+          if (!response.ok) throw new Error('HTTP');
+          const type = response.headers.get('content-type') || '';
+          if (!/^(text\/html|application\/xhtml\+xml)(?:\s*;|\s*$)/i.test(type)) throw new Error('Não é HTML');
+          const source = await response.text();
+          const objectUrl = URL.createObjectURL(new Blob([source], { type: 'text/html;charset=utf-8' }));
+          const anchor = document.createElement('a'); anchor.href = objectUrl;
+          anchor.download = `${new URL(url).hostname.replace(/[^a-zA-Z0-9.-]/g, '-') || 'pagina'}.html`;
+          document.body.append(anchor); anchor.click(); anchor.remove(); setTimeout(() => URL.revokeObjectURL(objectUrl), 1000);
+          copyStatus.textContent = 'HTML baixado. Arquivos externos podem não estar incluídos.';
+        } catch (_) { copyStatus.textContent = 'Não foi possível baixar: o site pode bloquear CORS, não oferecer HTML ou estar indisponível.'; }
+        finally { htmlDownload.disabled = false; }
+      });
+      li.append(link, copy, htmlDownload, favorite); fragment.append(li);
+      }
+      list.append(fragment);
+      loadMore.hidden = renderedLinks >= matching.length;
+      loadMore.textContent = `Mostrar mais links (${renderedLinks}/${matching.length})`;
+    }
+    loadMore.addEventListener('click', renderNextPage);
+    details.addEventListener('toggle', () => { if (details.open && renderedLinks === 0) renderNextPage(); });
+    loadMore.hidden = true;
+    if (details.open) renderNextPage();
+    details.append(summary, copyAll, download, copyStatus, list, loadMore);
+    if (group.note) {
+      const note = document.createElement('p'); note.className = 'card-note'; note.textContent = group.note;
+      details.append(note);
+    }
+    card.append(head, details); grid.append(card);
+  }
+  document.querySelector('#results').textContent = `${count} ${count === 1 ? 'coleção encontrada' : 'coleções encontradas'}`;
+  document.querySelector('#empty').textContent = category === 'Favoritos' && !query ? 'Você ainda não favoritou nenhum link. ♡' : category === 'IA' && !query ? 'Nenhuma coleção com IA confirmada por enquanto. ♡' : category === 'Antigos' && !query ? 'Ainda não há links antigos com data confirmada.' : 'Nenhum link encontrado. Tente outra busca ♡';
+  document.querySelector('#empty').hidden = count !== 0;
+  observeCards();
+}
+search.addEventListener('input', render); render();
+
+// O som é opt-in e só é criado depois da interação do visitante.
+const soundButton = document.querySelector('#sound');
+let soundEnabled = false;
+let audioContext;
+function chime() {
+  if (!soundEnabled) return;
+  try {
+    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+    if (!AudioContextClass) return;
+    audioContext ||= new AudioContextClass();
+    if (audioContext.state === 'suspended') audioContext.resume().catch(() => {});
+    const now = audioContext.currentTime;
+    for (const [index, frequency] of [659.25, 880].entries()) {
+      const oscillator = audioContext.createOscillator();
+      const gain = audioContext.createGain();
+      oscillator.type = 'sine'; oscillator.frequency.value = frequency;
+      gain.gain.setValueAtTime(0.0001, now + index * 0.08);
+      gain.gain.exponentialRampToValueAtTime(0.035, now + index * 0.08 + 0.01);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + index * 0.08 + 0.17);
+      oscillator.connect(gain); gain.connect(audioContext.destination);
+      oscillator.start(now + index * 0.08); oscillator.stop(now + index * 0.08 + 0.18);
+    }
+  } catch (_) { /* O site continua funcionando se o navegador não oferecer áudio. */ }
+}
+soundButton.addEventListener('click', () => {
+  soundEnabled = !soundEnabled;
+  soundButton.setAttribute('aria-pressed', String(soundEnabled));
+  soundButton.textContent = soundEnabled ? '♪ Som: ligado' : '♪ Som: desligado';
+  chime();
+});
+document.addEventListener('click', event => {
+  if (event.target.closest('#filters button, summary, .hero-button')) chime();
+});
+
+// A busca pode ser aberta também pelo teclado; permanece aberta enquanto houver texto.
+const searchBox = document.querySelector('#search-box');
+const searchToggle = document.querySelector('#search-toggle');
+let searchCloseTimer;
+searchToggle.addEventListener('click', () => {
+  const open = searchToggle.getAttribute('aria-expanded') !== 'true';
+  clearTimeout(searchCloseTimer);
+  searchToggle.setAttribute('aria-expanded', String(open));
+  searchToggle.setAttribute('aria-label', open ? 'Fechar busca' : 'Abrir busca');
+  if (open) {
+    search.hidden = false;
+    requestAnimationFrame(() => { if (searchToggle.getAttribute('aria-expanded') === 'true') { searchBox.classList.add('is-open'); search.focus(); } });
+  } else {
+    search.value = ''; render();
+    searchBox.classList.remove('is-open');
+    searchCloseTimer = setTimeout(() => { search.hidden = true; }, 250);
+  }
+});
+search.addEventListener('keydown', event => { if (event.key === 'Escape') { searchToggle.click(); searchToggle.focus(); } });
+
+// Cada abertura ou retorno do cache começa em estudos; o modo nunca é salvo.
+const studyPage = document.querySelector('#study');
+const linksSite = document.querySelector('#links-site');
+function showMode(showLinks) {
+  studyPage.hidden = showLinks; linksSite.hidden = !showLinks;
+  document.title = showLinks ? 'Links for me ✿' : 'Study Hobby | Seu site de estudos para o Brasil';
+  window.scrollTo(0, 0);
+}
+window.addEventListener('pageshow', event => { if (studyPage && event.persisted) showMode(false); });
+document.addEventListener('open-links', () => { if (studyPage) showMode(true); });
+// Abre uma nova aba apenas após o clique; não redireciona se o navegador bloquear o pop-up.
+document.querySelector('#open-blank').addEventListener('click', () => {
+  const status = document.querySelector('#blank-status');
+  const blank = window.open('about:blank', '_blank');
+  if (!blank) { status.textContent = 'Permita pop-ups para abrir o site em about:blank.'; return; }
+  try {
+    const doc = blank.document;
+    doc.title = 'Links for me';
+    const favicon = doc.createElement('link'); favicon.rel = 'icon'; favicon.type = 'image/svg+xml';
+    favicon.href = new URL('assets/logo.svg', window.location.href).href; doc.head.append(favicon);
+    doc.documentElement.style.height = '100%';
+    doc.body.style.cssText = 'margin:0;height:100%;overflow:hidden';
+    const frame = doc.createElement('iframe');
+    frame.title = 'Links for me';
+    frame.style.cssText = 'border:0;width:100%;height:100%';
+    frame.addEventListener('load', () => {
+      try { frame.contentWindow.document.dispatchEvent(new frame.contentWindow.Event('open-links')); }
+      catch (_) { /* A página pode impedir acesso ou incorporação. */ }
+    });
+    frame.src = window.location.href;
+    doc.body.append(frame);
+  } catch (_) {
+    blank.close();
+    status.textContent = 'Não foi possível abrir a nova aba. Tente novamente.';
+    return;
+  }
+  window.location.href = 'https://www.google.com/';
+});
+const heldKeys = new Set();
+document.addEventListener('keydown', event => {
+  if (!studyPage) return;
+  if (['KeyA', 'KeyY', 'KeyP', 'KeyK'].includes(event.code)) heldKeys.add(event.code);
+  if (event.shiftKey && heldKeys.has('KeyA') && heldKeys.has('KeyP') && !event.repeat) {
+    event.preventDefault(); heldKeys.clear(); showMode(true);
+  } else if (event.shiftKey && heldKeys.has('KeyA') && heldKeys.has('KeyY') && !event.repeat) {
+    event.preventDefault(); heldKeys.clear(); showMode(linksSite.hidden);
+  }
+});
+document.addEventListener('keyup', event => heldKeys.delete(event.code));
+window.addEventListener('blur', () => heldKeys.clear());
+// Evita fragmentos na URL sem quebrar a navegação por teclado.
+document.querySelectorAll('[data-scroll]').forEach(link => link.addEventListener('click', event => {
+  event.preventDefault();
+  if (link.dataset.scroll === 'top') window.scrollTo({ top: 0, behavior: 'smooth' });
+  else document.getElementById(link.dataset.scroll).scrollIntoView({ behavior: 'smooth' });
+}));
+// Só normaliza o endereço no domínio oficial; previews locais continuam utilizáveis.
+if (location.hostname.toLowerCase() === 'sitesforschoolfr.github.io' && location.pathname.toLowerCase().startsWith('/links/')) {
+  history.replaceState(null, '', '/Links/');
+}
+
+// Sorteio uniforme entre coleções, seguido de sorteio uniforme entre seus links.
+const rouletteButtons = [document.querySelector('#random-game'), document.querySelector('#random-unblocker')];
+const rouletteStatus = document.querySelector('#roulette-status');
+const rouletteOpen = document.querySelector('#roulette-open');
+const rouletteWheel = document.querySelector('#roulette-wheel');
+function drawLink(kind) {
+  const candidates = groups.filter(group => group.urls.length && (kind === 'game'
+    ? group.category === 'Jogos'
+    : UNBLOCKER_COLLECTIONS.has(`${group.category}|${group.name}`)));
+  rouletteOpen.hidden = true;
+  rouletteOpen.removeAttribute('href');
+  if (!candidates.length) { rouletteStatus.textContent = 'Nenhuma coleção disponível para o sorteio.'; return; }
+  const group = candidates[Math.floor(Math.random() * candidates.length)];
+  const url = group.urls[Math.floor(Math.random() * group.urls.length)];
+  rouletteButtons.forEach(button => { button.disabled = true; });
+  rouletteStatus.textContent = 'Girando a roleta…';
+  rouletteWheel.classList.remove('spinning');
+  void rouletteWheel.offsetWidth;
+  rouletteWheel.classList.add('spinning');
+  const duration = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 1400;
+  window.setTimeout(() => {
+    rouletteWheel.classList.remove('spinning');
+    rouletteStatus.textContent = `${group.name} — ${url}`;
+    rouletteOpen.href = url;
+    rouletteOpen.hidden = false;
+    rouletteButtons.forEach(button => { button.disabled = false; });
+  }, duration);
+}
+rouletteButtons[0].addEventListener('click', () => drawLink('game'));
+rouletteButtons[1].addEventListener('click', () => drawLink('unblocker'));
+
+</script>
+<script>
+// Traduções da interface; conteúdo pedagógico e nomes próprios permanecem no idioma original.
+(() => {
+  const dictionary = {
+    'Novos': ['New', 'Nuevos'], 'Jogos': ['Games', 'Juegos'], 'Estudos': ['Study', 'Estudios'],
+    'Todos': ['All', 'Todos'], 'Favoritos': ['Favorites', 'Favoritos'], 'Antigos': ['Old', 'Antiguos'],
+    'Mais links': ['More links', 'Más enlaces'], 'Melhores': ['Best', 'Mejores'], 'Filmes e séries': ['Movies and series', 'Películas y series'],
+    'Baixar links (.txt)': ['Download links (.txt)', 'Descargar enlaces (.txt)'],
+    'Copiar': ['Copy', 'Copiar'], 'Copiar todos os links': ['Copy all links', 'Copiar todos los enlaces'],
+    'Copiar todos os links antigos': ['Copy all old links', 'Copiar todos los enlaces antiguos'],
+    'Link copiado.': ['Link copied.', 'Enlace copiado.'], 'Abrir em about:blank': ['Open in about:blank', 'Abrir en about:blank'],
+    '♪ Som: desligado': ['♪ Sound: off', '♪ Sonido: apagado'], '♪ Som: ligado': ['♪ Sound: on', '♪ Sonido: encendido'],
+    'SUA COLEÇÃO ONLINE': ['YOUR ONLINE COLLECTION', 'TU COLECCIÓN EN LÍNEA'], 'Um mundo de links,': ['A world of links,', 'Un mundo de enlaces,'],
+    'um só lugar.': ['one place.', 'un solo lugar.'], 'Explorar a coleção': ['Explore the collection', 'Explorar la colección'],
+    'UM CLIQUE DE CADA VEZ': ['ONE CLICK AT A TIME', 'UN CLIC A LA VEZ'], 'DEIXE A SORTE ESCOLHER': ['LET LUCK CHOOSE', 'DEJA QUE LA SUERTE ELIJA'],
+    'Roleta de links': ['Link roulette', 'Ruleta de enlaces'], 'Escolha uma categoria e descubra um link de uma coleção aleatória.': ['Choose a category and discover a link from a random collection.', 'Elige una categoría y descubre un enlace de una colección aleatoria.'],
+    'Sortear Jogo': ['Random game', 'Juego aleatorio'], 'Sortear Unblocker': ['Random unblocker', 'Desbloqueador aleatorio'],
+    'Escolha uma roleta para começar.': ['Choose a roulette to start.', 'Elige una ruleta para empezar.'], 'Abrir link ↗': ['Open link ↗', 'Abrir enlace ↗'],
+    'ENCONTRE SEU FAVORITO': ['FIND YOUR FAVORITE', 'ENCUENTRA TU FAVORITO'], 'Explore a coleção': ['Explore the collection', 'Explora la colección'],
+    'Tem um pouquinho de tudo por aqui.': ['There is a little bit of everything here.', 'Aquí hay un poco de todo.'],
+    'Um lembrete carinhoso': ['A friendly reminder', 'Un recordatorio amable'],
+    'Os links levam a sites de terceiros e podem mudar ou deixar de funcionar. Tenha cuidado ao acessar e não compartilhe informações pessoais.': ['Links lead to third-party sites and may change or stop working. Be careful and do not share personal information.', 'Los enlaces llevan a sitios de terceros y pueden cambiar o dejar de funcionar. Ten cuidado y no compartas datos personales.'],
+    'Voltar ao topo ↑': ['Back to top ↑', 'Volver arriba ↑'], 'Início': ['Home', 'Inicio'], 'Pesquisar': ['Search', 'Buscar'], 'A turma': ['The team', 'El equipo'],
+    'Matemática': ['Math', 'Matemáticas'], 'Português': ['Portuguese', 'Portugués'], 'Ciências': ['Science', 'Ciencias'], 'Matéria': ['Subject', 'Materia'], 'Ano escolar': ['School year', 'Curso escolar'],
+    'Começar': ['Start', 'Comenzar'], 'Reiniciar': ['Reset', 'Reiniciar'], 'Duração': ['Duration', 'Duración'], 'Meu bloquinho': ['My notes', 'Mis notas'], 'Seu progresso': ['Your progress', 'Tu progreso'],
+    'Escolha seu caminho': ['Choose your path', 'Elige tu camino'], 'Misturar questões ⤨': ['Shuffle questions ⤨', 'Mezclar preguntas ⤨'], 'Recomeçar quiz ↻': ['Restart quiz ↻', 'Reiniciar cuestionario ↻']
+  };
+  Object.assign(dictionary, {
+    'Idioma / Language': ['Language', 'Idioma'],
+    'Escolha seu idioma / Choose your language': ['Choose your language', 'Elige tu idioma'],
+    'Tradução parcial da interface; quizzes em português.': ['Quiz content is in Portuguese.', 'El contenido de los cuestionarios está en portugués.'],
+    'seu cantinho de estudos': ['your little study space', 'tu rincón de estudio'],
+    'Começar a estudar': ['Start studying', 'Empezar a estudiar'],
+    'FEITO PARA QUEM QUER APRENDER': ['MADE FOR THOSE WHO WANT TO LEARN', 'HECHO PARA QUIENES QUIEREN APRENDER'],
+    'Seu próximo passo': ['Your next step', 'Tu próximo paso'], 'começa aqui.': ['starts here.', 'empieza aquí.'],
+    'O seu cantinho de estudos para aprender, praticar e descobrir coisas novas, no seu ritmo.': ['Your study space to learn, practice, and discover new things at your own pace.', 'Tu espacio de estudio para aprender, practicar y descubrir cosas nuevas a tu ritmo.'],
+    'Explorar os quizzes': ['Explore the quizzes', 'Explorar los cuestionarios'],
+    '⌕   O que quer aprender?': ['⌕   What do you want to learn?', '⌕   ¿Qué quieres aprender?'],
+    'Um pouquinho por dia faz toda a diferença.': ['A little every day makes all the difference.', 'Un poco cada día marca la diferencia.'],
+    '3 matérias': ['3 subjects', '3 materias'], 'para explorar': ['to explore', 'para explorar'],
+    '12 anos e séries': ['12 school years', '12 cursos escolares'], 'do fundamental ao médio': ['from elementary to high school', 'de primaria a secundaria'],
+    'Seu ritmo': ['Your pace', 'Tu ritmo'], 'sem pressa, sem pressão': ['no rush, no pressure', 'sin prisa, sin presión'],
+    'Feito para você': ['Made for you', 'Hecho para ti'], 'estude quando quiser': ['study whenever you like', 'estudia cuando quieras'],
+    'SEU PRÓXIMO DESAFIO': ['YOUR NEXT CHALLENGE', 'TU PRÓXIMO DESAFÍO'],
+    'O que vamos aprender hoje?': ['What shall we learn today?', '¿Qué vamos a aprender hoy?'],
+    'Escolha uma matéria e comece por onde quiser.': ['Choose a subject and start wherever you like.', 'Elige una materia y comienza donde quieras.'],
+    'Ver todos os quizzes ↗': ['View all quizzes ↗', 'Ver todos los cuestionarios ↗'],
+    'LÓGICA & NÚMEROS': ['LOGIC & NUMBERS', 'LÓGICA Y NÚMEROS'], 'LINGUAGEM & IDEIAS': ['LANGUAGE & IDEAS', 'LENGUAJE E IDEAS'], 'MUNDO & DESCOBERTAS': ['WORLD & DISCOVERIES', 'MUNDO Y DESCUBRIMIENTOS'],
+    'De operações a equações: cada passo conta.': ['From operations to equations: every step counts.', 'De operaciones a ecuaciones: cada paso cuenta.'],
+    'Explore palavras, textos e seus significados.': ['Explore words, texts, and their meanings.', 'Explora palabras, textos y sus significados.'],
+    'Curiosidade é o começo de toda descoberta.': ['Curiosity is the beginning of every discovery.', 'La curiosidad es el comienzo de cada descubrimiento.'],
+    'Começar quiz →': ['Start quiz →', 'Empezar cuestionario →'],
+    'UM PASSO DE CADA VEZ': ['ONE STEP AT A TIME', 'UN PASO A LA VEZ'], 'Seu espaço, seu jeito.': ['Your space, your way.', 'Tu espacio, a tu manera.'],
+    'Pequenas ferramentas para deixar o estudo mais leve.': ['Little tools to make studying easier.', 'Pequeñas herramientas para estudiar con más facilidad.'],
+    'Hora de focar': ['Time to focus', 'Hora de concentrarse'], 'Reserve um tempinho só para você.': ['Set aside a little time for yourself.', 'Reserva un momento para ti.'],
+    '25 minutos': ['25 minutes', '25 minutos'], '15 minutos': ['15 minutes', '15 minutos'], '5 minutos': ['5 minutes', '5 minutos'],
+    'Ideias e lembretes para depois.': ['Ideas and reminders for later.', 'Ideas y recordatorios para después.'], 'Suas anotações': ['Your notes', 'Tus notas'],
+    'Salvo neste navegador ♡': ['Saved in this browser ♡', 'Guardado en este navegador ♡'],
+    'Cada resposta certa é uma conquista.': ['Every correct answer is an achievement.', 'Cada respuesta correcta es un logro.'],
+    'Limpar progresso': ['Clear progress', 'Borrar progreso'], 'Progresso limpo.': ['Progress cleared.', 'Progreso borrado.'],
+    'MELHOR JUNTOS': ['BETTER TOGETHER', 'MEJOR JUNTOS'], 'Conheça a turma do Study Hobby': ['Meet the Study Hobby team', 'Conoce al equipo de Study Hobby'],
+    'Personagens fictícios criados com ajuda de IA para deixar a jornada mais divertida.': ['Fictional characters created with AI to make the journey more fun.', 'Personajes ficticios creados con ayuda de IA para hacer el viaje más divertido.'],
+    'Conhecer a turma ↗': ['Meet the team ↗', 'Conocer al equipo ↗'],
+    'Aprender pode ser uma das suas coisas favoritas. ♡': ['Learning can be one of your favorite things. ♡', 'Aprender puede ser una de tus cosas favoritas. ♡'],
+    'Feito com curiosidade no Brasil': ['Made with curiosity in Brazil', 'Hecho con curiosidad en Brasil'],
+    'HORA DO DESAFIO': ['TIME FOR A CHALLENGE', 'HORA DEL DESAFÍO'], 'Selecione uma matéria e um ano para começar o quiz.': ['Select a subject and a school year to start the quiz.', 'Selecciona una materia y un curso para empezar el cuestionario.'],
+    'Escolha uma alternativa em cada questão. Você pode tentar novamente!': ['Choose an answer for each question. You can try again!', 'Elige una respuesta para cada pregunta. ¡Puedes intentarlo de nuevo!'],
+    'ENCONTRE UM ASSUNTO': ['FIND A TOPIC', 'ENCUENTRA UN TEMA'], 'O que você quer aprender?': ['What do you want to learn?', '¿Qué quieres aprender?'],
+    'Pesquise questões e conteúdos disponíveis nesta área.': ['Search the questions and content available here.', 'Busca preguntas y contenido disponibles aquí.'],
+    'Pesquisar nos estudos': ['Search study materials', 'Buscar materiales de estudio'], 'Experimente pesquisar uma matéria, palavra ou ano.': ['Try searching for a subject, word, or school year.', 'Prueba a buscar una materia, palabra o curso.'],
+    'CONHEÇA A TURMA': ['MEET THE TEAM', 'CONOCE AL EQUIPO'], 'Uma turma para aprender junto': ['A team to learn with', 'Un equipo para aprender juntos'],
+    'Estes são personagens fictícios criados com ajuda de IA. Eles não são pessoas reais nem contribuidores do projeto.': ['These are fictional characters created with AI. They are not real people or project contributors.', 'Estos son personajes ficticios creados con IA. No son personas reales ni colaboradores del proyecto.'],
+    'Personagem indiano apaixonado por desafios de lógica e uma boa xícara de chai.': ['An Indian character who loves logic challenges and a good cup of chai.', 'Un personaje indio apasionado por los desafíos de lógica y una buena taza de chai.'],
+    'Adora fazer perguntas, explorar a natureza e colecionar curiosidades.': ['Loves asking questions, exploring nature, and collecting fun facts.', 'Le encanta hacer preguntas, explorar la naturaleza y coleccionar curiosidades.'],
+    'Fã de palavras, histórias e pausas estratégicas para desenhar.': ['A fan of words, stories, and strategic drawing breaks.', 'Fan de las palabras, las historias y las pausas estratégicas para dibujar.'],
+    'Acredita que toda tentativa é uma nova maneira de aprender.': ['Believes every attempt is a new way to learn.', 'Cree que cada intento es una nueva forma de aprender.'],
+    'Pausar': ['Pause', 'Pausar'], 'Pausado.': ['Paused.', 'En pausa.'], 'Foco iniciado.': ['Focus started.', 'Concentración iniciada.'], 'Tempo concluído! Que tal uma pausa?': ['Time is up! How about a break?', '¡Se acabó el tiempo! ¿Qué tal una pausa?'],
+    'Ver explicação': ['Show explanation', 'Ver explicación'], 'Ocultar explicação': ['Hide explanation', 'Ocultar explicación'], 'Ainda não! Tente outra alternativa.': ['Not yet! Try another answer.', '¡Todavía no! Prueba otra respuesta.'],
+    'O que você quer lembrar hoje?': ['What would you like to remember today?', '¿Qué quieres recordar hoy?'],
+    'Ex.: frações, ângulos, plantas...': ['E.g. fractions, angles, plants...', 'Ej.: fracciones, ángulos, plantas...'],
+    'Buscar um link...': ['Search for a link...', 'Buscar un enlace...'], 'Buscar um link': ['Search for a link', 'Buscar un enlace'],
+    'Filtrar por categoria': ['Filter by category', 'Filtrar por categoría'], 'Abrir busca': ['Open search', 'Abrir búsqueda'], 'Fechar busca': ['Close search', 'Cerrar búsqueda'],
+    'Navegação de estudos': ['Study navigation', 'Navegación de estudios'], 'Pesquisa de estudos': ['Search studies', 'Búsqueda de estudios'],
+    'Study Hobby, ir para início': ['Study Hobby, go home', 'Study Hobby, ir al inicio']
+  });
+  Object.assign(dictionary, {
+    'FERRAMENTA DE ESTUDO': ['STUDY TOOL', 'HERRAMIENTA DE ESTUDIO'], 'Calculadora': ['Calculator', 'Calculadora'],
+    'Faça suas contas sem sair da página.': ['Do your calculations without leaving the page.', 'Haz tus cálculos sin salir de la página.'],
+    'Modo Difficult': ['Difficult mode', 'Modo Difficult'], 'Visor da calculadora': ['Calculator display', 'Pantalla de la calculadora'],
+    'Trigonometria em graus': ['Trigonometry in degrees', 'Trigonometría en grados'], 'Raiz quadrada': ['Square root', 'Raíz cuadrada'],
+    'Ao quadrado': ['Square', 'Al cuadrado'], 'Potência': ['Power', 'Potencia'], 'Inverso': ['Reciprocal', 'Inverso'],
+    'Porcentagem': ['Percentage', 'Porcentaje'], 'Fatorial': ['Factorial', 'Factorial'], 'Apagar último caractere': ['Delete last character', 'Borrar último carácter'],
+    'Trocar sinal': ['Change sign', 'Cambiar signo'], 'Dividir': ['Divide', 'Dividir'], 'Multiplicar': ['Multiply', 'Multiplicar'], 'Subtrair': ['Subtract', 'Restar'], 'Somar': ['Add', 'Sumar'],
+    'Conta inválida ou resultado indefinido.': ['Invalid calculation or undefined result.', 'Cálculo inválido o resultado indefinido.'],
+    'Fatorial exige um inteiro entre 0 e 170.': ['Factorial requires an integer between 0 and 170.', 'El factorial requiere un entero entre 0 y 170.'],
+    'Expressão longa demais.': ['Expression is too long.', 'La expresión es demasiado larga.']
+  });
+  const toggle = document.querySelector('#language-toggle'), menu = document.querySelector('#language-menu');
+  const originals = new WeakMap();
+  let language = 'pt-BR';
+  try { const saved = localStorage.getItem('links-language'); if (['pt-BR','en-US','es-ES'].includes(saved)) language = saved; } catch (_) {}
+  // Quem já escolheu um idioma não precisa rever o painel em cada visita.
+  try { if (localStorage.getItem('links-language')) { menu.hidden = true; toggle.setAttribute('aria-expanded', 'false'); } } catch (_) {}
+  function translation(text) {
+    const trimmed = text.trim(); const index = language === 'en-US' ? 0 : 1;
+    if (language === 'pt-BR') return text;
+    let result = dictionary[trimmed]?.[index];
+    if (!result) {
+      let m = trimmed.match(/^de (\d+) questões diferentes acertadas$/);
+      if (m) result = language === 'en-US' ? `of ${m[1]} different questions answered correctly` : `de ${m[1]} preguntas diferentes respondidas correctamente`;
+      m = trimmed.match(/^(\d+)º ano$/);
+      if (m) result = language === 'en-US' ? `Year ${m[1]}` : `Curso ${m[1]}`;
+      m = trimmed.match(/^(\d+)ª série do ensino médio$/);
+      if (m) result = language === 'en-US' ? `High school year ${m[1]}` : `Secundaria curso ${m[1]}`;
+      m = trimmed.match(/^(\d+) de (\d+) corretas · (.+)$/);
+      if (m) result = language === 'en-US' ? `${m[1]} of ${m[2]} correct · ${m[3]}` : `${m[1]} de ${m[2]} correctas · ${m[3]}`;
+      m = trimmed.match(/^QUESTÃO (\d+)$/);
+      if (m) result = language === 'en-US' ? `QUESTION ${m[1]}` : `PREGUNTA ${m[1]}`;
+      m = trimmed.match(/^Ver (\d+) (links?)$/);
+      if (m) result = language === 'en-US' ? `View ${m[1]} ${m[2]}` : `Ver ${m[1]} ${m[1] === '1' ? 'enlace' : 'enlaces'}`;
+      m = trimmed.match(/^(\d+) coleç(?:ão encontrada|ões encontradas)$/);
+      if (m) result = language === 'en-US' ? `${m[1]} collections found` : `${m[1]} colecciones encontradas`;
+      m = trimmed.match(/^♡ (\d+) links na coleção$/);
+      if (m) result = language === 'en-US' ? `♡ ${m[1]} links in the collection` : `♡ ${m[1]} enlaces en la colección`;
+    }
+    return result ? text.replace(trimmed, result) : text;
+  }
+  const attributeOriginals = new WeakMap();
+  function updateAttributes(node) {
+    let originals = attributeOriginals.get(node) || {};
+    for (const name of ['placeholder', 'aria-label']) {
+      if (!node.hasAttribute(name)) continue;
+      const current = node.getAttribute(name);
+      let saved = originals[name];
+      if (!saved || current !== saved.last) saved = { source: current, last: current };
+      const value = translation(saved.source); saved.last = value; originals[name] = saved;
+      if (value !== current) node.setAttribute(name, value);
+    }
+    attributeOriginals.set(node, originals);
+  }
+  function update(node) {
+    if (node.nodeType === 3) {
+      if (!node.parentElement || node.parentElement.closest('[data-lang], script, style, #questions h3, #questions .answer-options, #questions .explanation-text')) return;
+      let saved = originals.get(node);
+      if (!saved || node.nodeValue !== saved.last) saved = { source: node.nodeValue, last: node.nodeValue };
+      const value = translation(saved.source); saved.last = value; originals.set(node, saved);
+      if (node.nodeValue !== value) node.nodeValue = value;
+    } else if (node.nodeType === 1 && !node.closest('[data-lang], script, style, #questions h3, #questions .answer-options, #questions .explanation-text')) {
+      updateAttributes(node);
+      for (const child of node.childNodes) update(child);
+    }
+  }
+  function apply() {
+    document.documentElement.lang = language;
+    document.querySelectorAll('[data-lang]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.lang === language)));
+    update(document.body);
+  }
+  toggle.addEventListener('click', () => { menu.hidden = !menu.hidden; toggle.setAttribute('aria-expanded', String(!menu.hidden)); if (!menu.hidden) menu.querySelector('[data-lang]').focus(); });
+  menu.addEventListener('click', event => { const button = event.target.closest('[data-lang]'); if (!button) return; language = button.dataset.lang; try { localStorage.setItem('links-language', language); } catch (_) {} apply(); menu.hidden = true; toggle.setAttribute('aria-expanded', 'false'); toggle.focus(); });
+  menu.addEventListener('keydown', event => { if (event.key === 'Escape') { menu.hidden = true; toggle.setAttribute('aria-expanded', 'false'); toggle.focus(); } });
+  apply();
+  new MutationObserver(records => { for (const record of records) { if (record.type === 'characterData') update(record.target); else if (record.type === 'attributes') updateAttributes(record.target); else for (const node of record.addedNodes) update(node); } }).observe(document.body, { childList: true, characterData: true, attributes: true, attributeFilter: ['placeholder', 'aria-label'], subtree: true });
+})();
+
+</script>
+<script>
+(() => {
+  const details = document.querySelector('#source-details');
+  const box = document.querySelector('#source-code');
+  const status = document.querySelector('#source-status');
+  const copy = document.querySelector('#source-copy');
+  const select = document.querySelector('#source-select');
+  if (!details || !box || !status || !copy || !select) return;
+  let request;
+  details.addEventListener('toggle', () => {
+    if (!details.open || request) return;
+    status.textContent = 'Carregando o HTML completo…';
+    request = fetch('assets/codigo-catalogo.txt').then(response => {
+      if (!response.ok) throw new Error('HTTP');
+      return response.text();
+    }).then(text => {
+      if (!/^\s*<!doctype html/i.test(text)) throw new Error('Não é HTML');
+      box.value = text; copy.disabled = false; select.disabled = false;
+      status.textContent = 'Código pronto para copiar.';
+    }).catch(() => { request = null; status.textContent = 'Não foi possível carregar o código. Feche e abra esta seção para tentar novamente.'; });
+  });
+  select.addEventListener('click', () => { box.focus(); box.select(); status.textContent = 'Código selecionado. Pressione Ctrl+C.'; });
+  copy.addEventListener('click', async () => {
+    try {
+      if (!navigator.clipboard || !navigator.clipboard.writeText) throw new Error('Clipboard');
+      await navigator.clipboard.writeText(box.value); status.textContent = 'HTML completo copiado!';
+    } catch (_) { box.focus(); box.select(); status.textContent = 'Código selecionado. Pressione Ctrl+C.'; }
+  });
+})();
+
+</script></body></html>
