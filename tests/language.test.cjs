@@ -77,3 +77,16 @@ test('traduções da página inicial, atributos e textos dinâmicos são revers�
     assert.equal(d.querySelector('#progress-label').textContent, 'de 150 questões diferentes acertadas');
   } finally { w.close(); }
 });
+
+test('inicia sempre em inglês, mesmo com idioma salvo, e permite mudar nesta visita', () => {
+  const source=fs.readFileSync('assets/language.js','utf8');
+  for (const saved of ['pt-BR','es-ES','en-US']) {
+    const dom=new JSDOM('<button id="language-toggle"></button><div id="language-menu"><button data-lang="pt-BR">PT</button><button data-lang="en-US">EN</button><button data-lang="es-ES">ES</button></div><span id="text">Novos</span>',{url:'https://example.org/',runScripts:'outside-only'});
+    const w=dom.window;w.localStorage.setItem('links-language',saved);w.eval(source);
+    assert.equal(w.document.documentElement.lang,'en-US');
+    assert.equal(w.document.querySelector('#text').textContent,'New');
+    w.document.querySelector('[data-lang="pt-BR"]').click();
+    assert.equal(w.document.querySelector('#text').textContent,'Novos');
+    w.close();
+  }
+});

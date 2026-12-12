@@ -46,3 +46,12 @@ test('área do site original mostra e copia o HTML integral', async()=>{
   assert.equal(d.querySelector('#source-code').value,html);d.querySelector('#source-copy').click();await new Promise(r=>setImmediate(r));
   assert.equal(copied,html);assert.match(d.querySelector('#source-status').textContent,/copiado/i);dom.window.close();
 });
+
+test('HTML copiável também inicia em inglês e com All e New primeiro',()=>{
+  const html=fs.readFileSync('assets/codigo-catalogo.txt','utf8');
+  const errors=[];const vc=new VirtualConsole();vc.on('jsdomError',e=>errors.push(e));
+  const dom=new JSDOM(html,{url:'https://example.org/',runScripts:'dangerously',virtualConsole:vc,beforeParse(w){w.matchMedia=()=>({matches:true});w.localStorage.setItem('links-language','pt-BR');}});
+  const d=dom.window.document;assert.equal(d.documentElement.lang,'en-US');
+  assert.deepEqual([...d.querySelectorAll('#filters button')].slice(0,2).map(b=>b.textContent),['All','New']);
+  assert.equal(errors.length,0,errors.map(e=>e.message).join('\n'));dom.window.close();
+});
