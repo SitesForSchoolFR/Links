@@ -137,6 +137,33 @@
     'HTML baixado. Arquivos externos podem não estar incluídos.': ['HTML downloaded. External files may not be included.', 'HTML descargado. Es posible que los archivos externos no estén incluidos.'],
     'Não foi possível baixar: o site pode bloquear CORS, não oferecer HTML ou estar indisponível.': ['Could not download: the site may block CORS, not provide HTML, or be unavailable.', 'No se pudo descargar: el sitio puede bloquear CORS, no ofrecer HTML o no estar disponible.']
   });
+  // A first reviewed set of quiz translations; untranslated material remains in Portuguese.
+  const reviewedQuizEnglish = {
+    'Quanto é 3/4 + 1/8?': 'What is 3/4 + 1/8?',
+    '3/4 equivale a 6/8; então 6/8 + 1/8 = 7/8.': '3/4 equals 6/8, so 6/8 + 1/8 = 7/8.',
+    'Um produto custa R$ 80 e tem 25% de desconto. Qual é o preço final?': 'A product costs R$ 80 and has a 25% discount. What is the final price?',
+    '25% de 80 é 20; portanto 80 − 20 = 60.': '25% of 80 is 20, so 80 − 20 = 60.',
+    'Qual é a área de um retângulo de 9 cm por 5 cm?': 'What is the area of a 9 cm by 5 cm rectangle?',
+    'Área = base × altura = 9 × 5 = 45 cm².': 'Area = base × height = 9 × 5 = 45 cm².',
+    'Quanto é 1,5 + 2,75?': 'What is 1,5 + 2,75?',
+    'Qual é 10% de 240?': 'What is 10% of 240?',
+    '10% corresponde a um décimo: 240 ÷ 10 = 24.': '10% is one tenth: 240 ÷ 10 = 24.',
+    'Quanto é 2/3 − 1/3?': 'What is 2/3 − 1/3?',
+    'Os denominadores são iguais, então 2/3 − 1/3 = 1/3.': 'The denominators are equal, so 2/3 − 1/3 = 1/3.',
+    'Qual é o volume de um cubo de aresta 3 cm?': 'What is the volume of a cube with edges of 3 cm?',
+    'Uma receita usa 250 ml de leite. Para 3 receitas, quanto é necessário?': 'A recipe uses 250 ml of milk. How much is needed for 3 recipes?',
+    'Qual é o maior número?': 'Which number is greatest?',
+    '21 é maior que 20, 19 e 12.': '21 is greater than 20, 19, and 12.',
+    'Quantos lados tem um quadrado?': 'How many sides does a square have?',
+    'Um quadrado tem quatro lados.': 'A square has four sides.',
+    'Ana tem 5 balas e ganha mais 8. Quantas tem agora?': 'Ana has 5 candies and gets 8 more. How many does she have now?',
+    'Quanto é 8 + 7?': 'What is 8 + 7?',
+    'Somando 8 e 7, encontramos 15.': 'Adding 8 and 7 gives 15.',
+    'Qual número vem imediatamente antes de 30?': 'Which number comes immediately before 30?',
+    'O antecessor de 30 é 29.': 'The number immediately before 30 is 29.',
+    'Uma caixa tem 12 lápis. Se tirarmos 4, quantos restam?': 'A box has 12 pencils. If 4 are taken away, how many remain?'
+  };
+  for (const [original, english] of Object.entries(reviewedQuizEnglish)) dictionary[original] = [english, original];
   const toggle = document.querySelector('#language-toggle'), menu = document.querySelector('#language-menu');
   const originals = new WeakMap();
   // Cada abertura começa em inglês; a escolha manual permanece disponível durante a visita.
@@ -147,11 +174,17 @@
     const trimmed = text.trim(); const index = language === 'en-US' ? 0 : 1;
     if (language === 'pt-BR') return text;
     let result = dictionary[trimmed]?.[index];
+    if (!result && trimmed.startsWith('Muito bem! ')) {
+      const explanation = trimmed.slice('Muito bem! '.length);
+      result = language === 'en-US' ? `Well done! ${translation(explanation)}` : `¡Muy bien! ${translation(explanation)}`;
+    }
     if (!result) {
       let m = trimmed.match(/^(\d+) resultados? na área de estudos$/);
       if (m) result = language === 'en-US' ? `${m[1]} study results` : `${m[1]} resultados en el área de estudio`;
       m = trimmed.match(/^de (\d+) questões diferentes acertadas$/);
       if (m) result = language === 'en-US' ? `of ${m[1]} different questions answered correctly` : `de ${m[1]} preguntas diferentes respondidas correctamente`;
+      m = trimmed.match(/^Quanto é (.+)\?$/);
+      if (m && language === 'en-US') result = `What is ${m[1]}?`;
       m = trimmed.match(/^(\d+)º ano$/);
       if (m) result = language === 'en-US' ? `Year ${m[1]}` : `Curso ${m[1]}`;
       m = trimmed.match(/^(\d+)ª série do ensino médio$/);
@@ -184,12 +217,12 @@
   }
   function update(node) {
     if (node.nodeType === 3) {
-      if (!node.parentElement || node.parentElement.closest('[data-lang], script, style, #questions h3, #questions .answer-options, #questions .explanation-text')) return;
+      if (!node.parentElement || node.parentElement.closest('[data-lang], script, style, [data-never-translate]')) return;
       let saved = originals.get(node);
       if (!saved || node.nodeValue !== saved.last) saved = { source: node.nodeValue, last: node.nodeValue };
       const value = translation(saved.source); saved.last = value; originals.set(node, saved);
       if (node.nodeValue !== value) node.nodeValue = value;
-    } else if (node.nodeType === 1 && !node.closest('[data-lang], script, style, #questions h3, #questions .answer-options, #questions .explanation-text')) {
+    } else if (node.nodeType === 1 && !node.closest('[data-lang], script, style, [data-never-translate]')) {
       updateAttributes(node);
       for (const child of node.childNodes) update(child);
     }
