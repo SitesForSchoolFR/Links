@@ -5747,3 +5747,24 @@ https://study.plumaroja.com.ar/`]
     if (!LINK_DATES.has(existing.url) || date < LINK_DATES.get(existing.url)) LINK_DATES.set(existing.url, date);
   }
 }
+
+// Dois endereços FigureOS recebidos separadamente do texto combinado.
+{
+  const urls = ['https://figure-os-v3.b-cdn.net/', 'https://base-figure.figure-softwares.workers.dev/'];
+  const key = url => url.replace(/^https?:\/\//i, '').replace(/\/$/, '');
+  const known = new Map();
+  for (const item of LINK_GROUPS) for (const url of item.links.split('\n').filter(Boolean)) {
+    if (!known.has(key(url))) known.set(key(url), item);
+  }
+  let target = LINK_GROUPS.find(item => item.category === 'Mais links' && item.name === 'FigureOS');
+  for (const url of urls) {
+    const existing = known.get(key(url));
+    if (existing) existing.recent = true;
+    else {
+      if (!target) { target = { category: 'Mais links', name: 'FigureOS', links: '', recent: true }; LINK_GROUPS.push(target); }
+      target.links += (target.links ? '\n' : '') + url;
+      target.recent = true;
+      known.set(key(url), target);
+    }
+  }
+}
