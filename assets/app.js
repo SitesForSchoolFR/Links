@@ -30,7 +30,7 @@ let favorites = new Set();
 try { const saved = JSON.parse(localStorage.getItem(favoritesKey) || '[]'); if (Array.isArray(saved)) favorites = new Set(saved.filter(item => typeof item === 'string')); } catch (_) { /* navegação privada ou armazenamento indisponível */ }
 const priorityCategories = ['Novos', 'Jogos', 'Unblocker', 'Estudos'];
 // Primeiro as categorias principais, depois filtros gerais e demais categorias, sem repetição.
-const fixedCategories = [...priorityCategories, 'Todos', 'Favoritos', 'IA'];
+const fixedCategories = [...priorityCategories, 'Todos', 'Favoritos', 'IA', 'Mais de 1.000 links', 'amazonaws.com'];
 const otherCategories = [...new Set(groups.map(g => g.category))]
   .filter(name => !fixedCategories.includes(name) && name !== 'Antigos')
   .sort((a, b) => a.localeCompare(b, 'pt-BR'));
@@ -61,6 +61,33 @@ async function copyLinks(text, successMessage, status) {
     status.textContent = 'Não foi possível copiar. Verifique a permissão de acesso à área de transferência do navegador.';
   }
 }
+// O observer mede proximidade da viewport; o navegador decide o culling CSS.
+const overscanPixels = Number.isFinite(window.CULLING_OVERSCAN_PX) ? Math.max(0, window.CULLING_OVERSCAN_PX) : 200;
+const cullingCounter = document.createElement('p');
+cullingCounter.className = 'results culling-counter';
+cullingCounter.setAttribute('aria-live', 'off');
+document.querySelector('#results').after(cullingCounter);
+let cullingObserver = null;
+function observeCards() {
+  if (cullingObserver) cullingObserver.disconnect();
+  const cards = [...grid.querySelectorAll('.card')];
+  if (!('IntersectionObserver' in window)) {
+    cullingCounter.textContent = `Coleções no DOM: ${cards.length} (observação da viewport indisponível)`;
+    return;
+  }
+  const nearby = new Set();
+  const update = () => { cullingCounter.textContent = `Coleções na viewport + margem de ${overscanPixels}px: ${nearby.size} / ${cards.length} no DOM`; };
+  const observer = new window.IntersectionObserver(entries => {
+    if (observer !== cullingObserver) return;
+    for (const entry of entries) {
+      if (entry.isIntersecting) nearby.add(entry.target); else nearby.delete(entry.target);
+    }
+    update();
+  }, { rootMargin: `${overscanPixels}px 0px` });
+  cullingObserver = observer;
+  update();
+  cards.forEach(card => observer.observe(card));
+}
 function render() {
   const query = search.value.trim().toLocaleLowerCase('pt-BR');
   const openGroups = new Set([...grid.querySelectorAll('.card')].filter(card => card.querySelector('details').open).map(card => card.dataset.group));
@@ -68,10 +95,11 @@ function render() {
   let count = 0;
   for (const group of groups) {
     if (category === 'Novos' && group.recent !== true) continue;
+    if (category === 'Mais de 1.000 links' && group.urls.length <= 1000) continue;
     if (category === 'IA' && group.aiVerified !== true && group.aiConfirmed !== true) continue;
     if (category === 'Unblocker' && !UNBLOCKER_COLLECTIONS.has(`${group.category}|${group.name}`)) continue;
-    if (category !== 'Todos' && category !== 'Favoritos' && category !== 'Novos' && category !== 'IA' && category !== 'Unblocker' && category !== 'Antigos' && group.category !== category) continue;
-    const eligible = category === 'Antigos' ? group.urls.filter(url => isOldLink(url)) : group.urls;
+    if (category !== 'Todos' && category !== 'Favoritos' && category !== 'Novos' && category !== 'IA' && category !== 'Unblocker' && category !== 'Antigos' && category !== 'Mais de 1.000 links' && category !== 'amazonaws.com' && group.category !== category) continue;
+    const eligible = category === 'Antigos' ? group.urls.filter(url => isOldLink(url)) : category === 'amazonaws.com' ? group.urls.filter(url => url.toLowerCase().includes('amazonaws.com')) : group.urls;
     const matching = eligible.filter(url => (category !== 'Favoritos' || favorites.has(url)) && (!query || `${group.name} ${group.category} ${url}`.toLocaleLowerCase('pt-BR').includes(query)));
     if (!matching.length) continue;
     count++;
@@ -165,6 +193,7 @@ function render() {
   document.querySelector('#results').textContent = `${count} ${count === 1 ? 'coleção encontrada' : 'coleções encontradas'}`;
   document.querySelector('#empty').textContent = category === 'Favoritos' && !query ? 'Você ainda não favoritou nenhum link. ♡' : category === 'IA' && !query ? 'Nenhuma coleção com IA confirmada por enquanto. ♡' : category === 'Antigos' && !query ? 'Ainda não há links antigos com data confirmada.' : 'Nenhum link encontrado. Tente outra busca ♡';
   document.querySelector('#empty').hidden = count !== 0;
+  observeCards();
 }
 search.addEventListener('input', render); render();
 
