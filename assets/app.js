@@ -35,7 +35,7 @@ const otherCategories = [...new Set(groups.map(g => g.category))]
   .filter(name => !fixedCategories.includes(name) && name !== 'Antigos')
   .sort((a, b) => a.localeCompare(b, 'pt-BR'));
 const categories = [...fixedCategories, ...otherCategories, 'Antigos'];
-const OS_COLLECTIONS = new Set(['Mais links|SolaraOS', 'Estudos|Solara', 'Estudos|Aurora', 'Estudos|Revault', 'Estudos|Galaxy V7', 'Mais links|FigureOS']);
+const OS_COLLECTIONS = new Set(['Mais links|SolaraOS', 'Estudos|Solara', 'Estudos|Aurora', 'Estudos|Revault', 'Estudos|Galaxy V7', 'Mais links|FigureOS', 'Mais links|BrowOS', 'Mais links|Serum OS', 'Mais links|LuminalOS', 'Mais links|Godly OS']);
 const icons = { 'Jogos': '✳', 'Estudos': '✿', 'Filmes e séries': '♡', 'Filmes': '♡' };
 for (const name of categories) {
   const button = document.createElement('button');
