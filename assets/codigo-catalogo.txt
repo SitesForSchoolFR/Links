@@ -130,7 +130,7 @@ html[data-theme="minimal"] :is(.study-page,.shell) { color:#222; }
 <main><p id="blank-status" class="blank-status" role="status"></p><section class="hero"><div class="hero-copy"><p class="eyebrow"><span>✦</span> SUA COLEÇÃO ONLINE</p><h1>Um mundo de links,<br><em>um só lugar.</em> <span class="sparkle">✳</span></h1><p class="intro">Para jogar, estudar e descobrir coisas novas.<br>Escolha seu próximo destino e divirta-se!</p><a class="hero-button" href="./" data-scroll="colecao">Explorar a coleção <span>↗</span></a></div><div class="hero-art" aria-hidden="true"><span class="art-star star-one">✳</span><span class="art-star star-two">✧</span><div class="art-window"><div class="window-bar"><span>● ● ●</span><span>♡</span></div><div class="art-content"><div class="cloud">☁</div><div class="face"><span>•</span><span>ᴗ</span><span>•</span></div><div class="art-caption">happy browsing!</div></div></div><span class="art-heart">♥</span><span class="art-spark">✦</span></div><div class="hero-bottom">UM CLIQUE DE CADA VEZ <span>♡</span></div></section>
 <section class="roulette" aria-labelledby="roulette-title"><div><p class="eyebrow">DEIXE A SORTE ESCOLHER</p><h2 id="roulette-title">Roleta de links</h2><p>Escolha uma categoria e descubra um link de uma coleção aleatória.</p></div><div class="roulette-actions"><button type="button" id="random-game">Sortear Jogo</button><button type="button" id="random-unblocker">Sortear Unblocker</button></div><div class="roulette-result"><div class="roulette-wheel" id="roulette-wheel" aria-hidden="true">✦</div><div><p id="roulette-status" role="status" aria-live="polite">Escolha uma roleta para começar.</p><a id="roulette-open" class="roulette-open" target="_blank" rel="noopener noreferrer" hidden>Abrir link ↗</a></div></div><p class="roulette-disclaimer">Links de terceiros podem estar indisponíveis. A classificação de unblockers é uma seleção não verificada.</p></section>
 <section class="collection" id="colecao"><div class="section-heading"><div><p class="eyebrow"><span>✦</span> ENCONTRE SEU FAVORITO</p><h2>Explore a coleção <span>✿</span></h2><p>Tem um pouquinho de tudo por aqui.</p></div><div class="count" id="total">♡ preparando a coleção</div></div><div class="toolbar"><div class="filters" role="group" aria-label="Filtrar por categoria" id="filters"></div><div class="search" id="search-box"><button class="search-toggle" id="search-toggle" type="button" aria-label="Abrir busca" aria-expanded="false" aria-controls="search">⌕</button><input id="search" type="search" placeholder="Buscar um link..." aria-label="Buscar um link" hidden></div></div><p id="favorite-status" class="favorite-status" role="status"></p><p class="results" id="results" aria-live="polite"></p><div class="grid" id="grid"></div><p class="empty" id="empty" hidden>Nenhum link encontrado. Tente outra busca ♡</p></section>
-<aside class="notice"><span class="notice-icon">♡</span><div><strong>Um lembrete carinhoso</strong><p>Os links levam a sites de terceiros e podem mudar ou deixar de funcionar. Tenha cuidado ao acessar e não compartilhe informações pessoais.</p></div></aside><section class="source-section" aria-labelledby="source-title"><h2 id="source-title">Código HTML completo</h2><p>Copie o catálogo original em um único HTML, sem a página de disfarce.</p><details id="source-details"><summary>Mostrar código HTML completo</summary><p>Se não conseguir copiar pelo botão, selecione a caixa e pressione Ctrl+C.</p><div class="source-actions"><button type="button" id="source-copy" disabled>Copiar HTML completo</button><button type="button" id="source-select" disabled>Selecionar código</button></div><p id="source-status" role="status">Abra esta seção para carregar o código.</p><label for="source-code">Código HTML completo</label><textarea id="source-code" readonly spellcheck="false" placeholder="O código aparecerá aqui."></textarea></details></section></main><footer><span>✿ &nbsp; links for me</span><span class="retro-badge">✦ feito com carinho ✦</span><p>Uma coleção feita com carinho. Alguns links têm créditos ao ByePassHub no GitHub. ♡</p><a href="./" data-scroll="top">Voltar ao topo ↑</a></footer></div><script>
+<aside class="notice"><span class="notice-icon">♡</span><div><strong>Um lembrete carinhoso</strong><p>Os links levam a sites de terceiros e podem mudar ou deixar de funcionar. Tenha cuidado ao acessar e não compartilhe informações pessoais.</p></div></aside><section class="source-section export-all-section" aria-labelledby="export-all-title"><h2 id="export-all-title">Todos os links por coleção</h2><p>Copie ou baixe os links disponíveis de todas as coleções, organizados por nome. Filtros e busca não alteram esta lista.</p><div class="source-actions"><button type="button" id="export-all-copy">Copiar todos os links</button><button type="button" id="export-all-download">Baixar todos os links (.txt)</button></div><p id="export-all-status" role="status" aria-live="polite"></p></section><section class="source-section" aria-labelledby="source-title"><h2 id="source-title">Código HTML completo</h2><p>Copie o catálogo original em um único HTML, sem a página de disfarce.</p><details id="source-details"><summary>Mostrar código HTML completo</summary><p>Se não conseguir copiar pelo botão, selecione a caixa e pressione Ctrl+C.</p><div class="source-actions"><button type="button" id="source-copy" disabled>Copiar HTML completo</button><button type="button" id="source-select" disabled>Selecionar código</button></div><p id="source-status" role="status">Abra esta seção para carregar o código.</p><label for="source-code">Código HTML completo</label><textarea id="source-code" readonly spellcheck="false" placeholder="O código aparecerá aqui."></textarea></details></section></main><footer><span>✿ &nbsp; links for me</span><span class="retro-badge">✦ feito com carinho ✦</span><p>Uma coleção feita com carinho. Alguns links têm créditos ao ByePassHub no GitHub. ♡</p><a href="./" data-scroll="top">Voltar ao topo ↑</a></footer></div><script>
 // Adicione endereços (um por linha) aos grupos abaixo. Links sem protocolo usam HTTPS.
 const LINK_GROUPS = [
 { category:'Jogos', name:'Eaglercraft', links:`eaglercraft.com
@@ -6300,6 +6300,44 @@ rouletteButtons[1].addEventListener('click', () => drawLink('unblocker'));
 
 </script>
 <script>
+// Exporta o catálogo inteiro atualmente disponível, independentemente de filtros e páginas abertas.
+(() => {
+  const copy = document.querySelector('#export-all-copy');
+  const download = document.querySelector('#export-all-download');
+  const status = document.querySelector('#export-all-status');
+  if (!copy || !download || !status) return;
+  // Cria o texto em cada clique, sem arquivo pré-gerado que possa ficar desatualizado.
+  function serializeCollections() {
+    return groups.map(group => `${group.name}\n\n${group.urls.join('\n')}`).join('\n\n') + '\n';
+  }
+  copy.addEventListener('click', async () => {
+    try {
+      if (!navigator.clipboard || !navigator.clipboard.writeText) throw new Error('Clipboard');
+      await navigator.clipboard.writeText(serializeCollections());
+      status.textContent = 'Todos os links foram copiados.';
+    } catch (_) {
+      status.textContent = 'Não foi possível copiar. Verifique a permissão de acesso à área de transferência do navegador.';
+    }
+  });
+  download.addEventListener('click', () => {
+    let objectUrl;
+    try {
+      const file = new Blob([serializeCollections()], {type: 'text/plain;charset=utf-8'});
+      objectUrl = URL.createObjectURL(file);
+      const anchor = document.createElement('a');
+      anchor.href = objectUrl; anchor.download = 'all-links-by-collection.txt';
+      document.body.append(anchor); anchor.click(); anchor.remove();
+      setTimeout(() => URL.revokeObjectURL(objectUrl), 1000);
+      status.textContent = 'O arquivo com todos os links foi preparado.';
+    } catch (_) {
+      if (objectUrl) URL.revokeObjectURL(objectUrl);
+      status.textContent = 'Não foi possível criar o arquivo neste navegador.';
+    }
+  });
+})();
+
+</script>
+<script>
 // Traduções da interface; conteúdo pedagógico e nomes próprios permanecem no idioma original.
 (() => {
   const dictionary = {
@@ -6427,6 +6465,13 @@ rouletteButtons[1].addEventListener('click', () => drawLink('unblocker'));
     'um cantinho da internet': ['a little corner of the internet', 'un rincón de internet'],
     'Questões diferentes acertadas': ['Different questions answered correctly', 'Preguntas diferentes respondidas correctamente'],
     'O código aparecerá aqui.': ['The code will appear here.', 'El código aparecerá aquí.'],
+    'Todos os links por coleção': ['All links by collection', 'Todos los enlaces por colección'],
+    'Copie ou baixe os links disponíveis de todas as coleções, organizados por nome. Filtros e busca não alteram esta lista.': ['Copy or download the available links from every collection, organized by name. Filters and search do not change this list.', 'Copia o descarga los enlaces disponibles de todas las colecciones, organizados por nombre. Los filtros y la búsqueda no cambian esta lista.'],
+    'Baixar todos os links (.txt)': ['Download all links (.txt)', 'Descargar todos los enlaces (.txt)'],
+    'Todos os links foram copiados.': ['All links copied.', 'Todos los enlaces se copiaron.'],
+    'Não foi possível copiar. Verifique a permissão de acesso à área de transferência do navegador.': ['Could not copy. Check your browser clipboard permissions.', 'No se pudo copiar. Comprueba los permisos del portapapeles del navegador.'],
+    'O arquivo com todos os links foi preparado.': ['The file with all links is ready.', 'El archivo con todos los enlaces está listo.'],
+    'Não foi possível criar o arquivo neste navegador.': ['Could not create the file in this browser.', 'No se pudo crear el archivo en este navegador.'],
     'Código HTML completo': ['Complete HTML code', 'Código HTML completo'],
     'Copie o catálogo original em um único HTML, sem a página de disfarce.': ['Copy the original catalog as a single HTML file, without the cover page.', 'Copia el catálogo original en un solo archivo HTML, sin la página de portada.'],
     'Mostrar código HTML completo': ['Show complete HTML code', 'Mostrar código HTML completo'],
