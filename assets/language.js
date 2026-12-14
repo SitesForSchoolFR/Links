@@ -5,7 +5,10 @@
     'Todos': ['All', 'Todos'], 'Favoritos': ['Favorites', 'Favoritos'], 'Antigos': ['Old', 'Antiguos'],
     'Mais links': ['More links', 'Más enlaces'], 'Melhores': ['Best', 'Mejores'], 'Filmes e séries': ['Movies and series', 'Películas y series'],
     'Baixar links (.txt)': ['Download links (.txt)', 'Descargar enlaces (.txt)'],
-    'Copiar': ['Copy', 'Copiar'], 'Copiar todos os links': ['Copy all links', 'Copiar todos los enlaces'],
+    'Copiar': ['Copy', 'Copiar'], 'Baixar': ['Download', 'Descargar'],
+    'Copiar resultados da busca': ['Copy search results', 'Copiar resultados de búsqueda'],
+    'Baixar resultados da busca': ['Download search results', 'Descargar resultados de búsqueda'],
+    'Copiar todos os links': ['Copy all links', 'Copiar todos los enlaces'],
     'Copiar todos os links antigos': ['Copy all old links', 'Copiar todos los enlaces antiguos'],
     'Link copiado.': ['Link copied.', 'Enlace copiado.'], 'Abrir em about:blank': ['Open in about:blank', 'Abrir en about:blank'],
     '♪ Som: desligado': ['♪ Sound: off', '♪ Sonido: apagado'], '♪ Som: ligado': ['♪ Sound: on', '♪ Sonido: encendido'],
@@ -129,6 +132,8 @@
     'Copie ou baixe os links disponíveis de todas as coleções, organizados por nome. Filtros e busca não alteram esta lista.': ['Copy or download the available links from every collection, organized by name. Filters and search do not change this list.', 'Copia o descarga los enlaces disponibles de todas las colecciones, organizados por nombre. Los filtros y la búsqueda no cambian esta lista.'],
     'Baixar todos os links (.txt)': ['Download all links (.txt)', 'Descargar todos los enlaces (.txt)'],
     'Todos os links foram copiados.': ['All links copied.', 'Todos los enlaces se copiaron.'],
+    'Resultados da busca copiados.': ['Search results copied.', 'Resultados de búsqueda copiados.'],
+    'Arquivo de resultados preparado para download.': ['Search results file is ready to download.', 'El archivo de resultados está listo para descargar.'],
     'Não foi possível copiar. Verifique a permissão de acesso à área de transferência do navegador.': ['Could not copy. Check your browser clipboard permissions.', 'No se pudo copiar. Comprueba los permisos del portapapeles del navegador.'],
     'O arquivo com todos os links foi preparado.': ['The file with all links is ready.', 'El archivo con todos los enlaces está listo.'],
     'Não foi possível criar o arquivo neste navegador.': ['Could not create the file in this browser.', 'No se pudo crear el archivo en este navegador.'],
@@ -205,7 +210,7 @@
   const attributeOriginals = new WeakMap();
   function updateAttributes(node) {
     let originals = attributeOriginals.get(node) || {};
-    for (const name of ['placeholder', 'aria-label']) {
+    for (const name of ['placeholder', 'aria-label', 'title']) {
       if (!node.hasAttribute(name)) continue;
       const current = node.getAttribute(name);
       let saved = originals[name];

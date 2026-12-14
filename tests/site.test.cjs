@@ -91,7 +91,9 @@ test('ao remover favoritos, mantém cartões abertos e foco de teclado', () => {
   const { dom, window: w, document: d } = site();
   try {
     submit(w, 'Obrigado, Ryan');
-    d.querySelector('.card summary').click();
+    const initialDetails = d.querySelector('.card details');
+    initialDetails.open = true;
+    initialDetails.dispatchEvent(new w.Event('toggle'));
     const buttons = d.querySelectorAll('.card:first-child .favorite');
     buttons[0].click(); buttons[1].click();
     const filter = [...d.querySelectorAll('#filters button')].find(button => button.textContent === 'Favoritos');
@@ -181,7 +183,9 @@ test('navega e apresenta avisos quando o armazenamento local está bloqueado', (
     d.querySelector('#study-notes').dispatchEvent(new w.Event('input'));
     assert.match(d.querySelector('#notes-status').textContent, /Não foi possível/);
     submit(w, 'Obrigado, Ryan');
-    d.querySelector('.card summary').click();
+    const details = d.querySelector('.card details');
+    details.open = true;
+    details.dispatchEvent(new w.Event('toggle'));
     d.querySelector('.favorite').click();
     assert.match(d.querySelector('#favorite-status').textContent, /Não foi possível/);
     assert.deepEqual(errors, []);
@@ -192,7 +196,6 @@ test('os novos links completos estão nas coleções confirmadas', () => {
   const groups = vm.runInNewContext(load('assets/links.js') + '\nLINK_GROUPS');
   const expected = {
     StudyHub: ['dzbjxct0c9fxq.cloudfront.net/', 'brightdesk.s3.us-east-1.amazonaws.com/index.html', 's3.amazonaws.com/brightdesk/index.html', 'brightdesk.s3.amazonaws.com/index.html'],
-    Glim: ['deskloft.s3.us-east-1.amazonaws.com/index.html', 'deskloft.s3.amazonaws.com/index.html', 's3.amazonaws.com/deskloft/index.html'],
     'Tung Tung': ['tungtung.beauty', 'tungtung.top', 's3.amazonaws.com/pinepractice/index.html', 's3.us-east-1.amazonaws.com/pinepractice/index.html', 's3-external-1.amazonaws.com/pinepractice/index.html', 'pinepractice.s3.amazonaws.com/index.html'],
     Solara: ['quizharbor.s3.amazonaws.com/index.svg', 'quizharbor.s3.us-east-1.amazonaws.com/index.svg', 's3.amazonaws.com/quizharbor/index.svg', 's3.us-east-1.amazonaws.com/quizharbor/index.svg', 'd352b4vzc2msxr.cloudfront.net/index.svg'],
     Stroberri: ['d3ff66h1gfilcx.cloudfront.net', 's3.amazonaws.com/strawberrii/index.svg', 'strawberrii.s3.amazonaws.com/index.svg', 's3.amazonaws.com/strawberrii/index.html', 'strawberrii.s3.amazonaws.com/index.html'],
@@ -320,8 +323,8 @@ test('IMPV2 em Jogos contém os 2500 links fornecidos', () => {
   }
 });
 
-test('aba Melhores mostra as coleções e os endereços informados', () => {
-  const { dom, document: d } = site();
+test('aba Melhores mostra as coleções e inclui todos os links originais de Xylora', async () => {
+  const { dom, window: w, document: d } = site();
   try {
     const button = [...d.querySelectorAll('#filters button')].find(b => b.textContent === 'Melhores');
     assert.ok(button);
@@ -329,10 +332,18 @@ test('aba Melhores mostra as coleções e os endereços informados', () => {
     assert.equal(button.getAttribute('aria-pressed'), 'true');
     const cards = [...d.querySelectorAll('#grid .card')];
     assert.deepEqual(cards.map(card => card.querySelector('h3').textContent), ['Bull33', 'Cherri', 'Fern', 'Xylora', 'Frogiees arcade', 'Duckmath', 'Red Exploit', 'Refract', 'Gust']);
-    assert.deepEqual(cards.map(card => card.querySelectorAll('li').length), [21, 6, 6, 5, 8, 9, 5, 3, 4999]);
+    const xylora = cards[3];
+    assert.match(xylora.querySelector('summary').textContent, /^Ver \d+ links$/);
+    assert.ok(Number(xylora.querySelector('summary').textContent.match(/\d+/)[0]) > 5);
+    for (const card of [cards[0], xylora, cards[7]]) {
+      const details = card.querySelector('details');
+      details.open = true;
+      details.dispatchEvent(new w.Event('toggle'));
+    }
+    await new Promise(resolve => setImmediate(resolve));
     assert.equal(cards[0].querySelector('a').getAttribute('href'), 'http://superbull.s3.amazonaws.com/index.svg');
+    assert.ok([...xylora.querySelectorAll('a')].some(link => link.getAttribute('href') === 'https://xylora.nwmteducationalcoop.org/'));
     assert.equal(cards[7].querySelector('a').getAttribute('href'), 'https://cdn.jsdmirror.com/gh/qsnt/tinythunder46@c15440c436ad8ee3c34576f27dcb1666606da545/refract.svg');
-    assert.equal(cards[8].querySelector('li:last-child a').getAttribute('href'), 'https://gcore.jsdelivr.net/gh/mayhem221-tech/gust@main/svg/site.svg?submission_id=89989977&module_item_id=8429&user_id=44192510&download=5000');
   } finally { dom.window.close(); }
 });
 
@@ -384,7 +395,7 @@ test('Achroma Oracle Cloud preserva os 5000 links e aparece em IA', () => {
 });
 
 test('filtro IA mostra apenas coleções com IA confirmada', () => {
-  const { dom, document: d } = site();
+  const { dom, window: w, document: d } = site();
   try {
     const button = [...d.querySelectorAll('#filters button')].find(item => item.textContent === 'IA');
     assert.ok(button);
@@ -392,13 +403,17 @@ test('filtro IA mostra apenas coleções com IA confirmada', () => {
     assert.equal(button.getAttribute('aria-pressed'), 'true');
     const cards = [...d.querySelectorAll('#grid .card')];
     assert.deepEqual(cards.map(card => card.querySelector('h3').textContent), ['Achroma (Oracle Cloud)']);
-    assert.equal(cards[0].querySelectorAll('li').length, 5000);
-    assert.equal(cards[0].querySelector('li:last-child a').getAttribute('href'), 'https://objectstorage.uk-london-1.oraclecloud.com/n/lrqakfyhovf5/b/learn-maths-7k2/o/app.html?h=ExasTMlinks5000');
+    assert.match(cards[0].querySelector('summary').textContent, /^Ver 5000 links$/);
+    const details = cards[0].querySelector('details');
+    details.open = true;
+    details.dispatchEvent(new w.Event('toggle'));
+    assert.equal(cards[0].querySelectorAll('li').length, 50);
+    assert.equal(cards[0].querySelector('li:first-child a').getAttribute('href'), 'https://objectstorage.uk-london-1.oraclecloud.com/n/lrqakfyhovf5/b/learn-maths-7k2/o/app.html?h=ExasTMlinks1');
   } finally { dom.window.close(); }
 });
 
 test('seção Filmes apresenta YouShows e a frase como texto', () => {
-  const { dom, document: d } = site();
+  const { dom, window: w, document: d } = site();
   try {
     const button = [...d.querySelectorAll('#filters button')].find(item => item.textContent === 'Filmes');
     assert.ok(button);
@@ -408,11 +423,13 @@ test('seção Filmes apresenta YouShows e a frase como texto', () => {
     assert.equal(cards[0].querySelector('h3').textContent, 'YouShows');
     const details = cards[0].querySelector('details');
     details.open = true;
+    details.dispatchEvent(new w.Event('toggle'));
     assert.equal(details.querySelectorAll('a').length, 1);
     assert.equal(details.querySelector('a').getAttribute('href'), 'https://youshows.org');
     const note = details.querySelector('.card-note');
     assert.equal(note.textContent, 'airport absent anger asset alter athlete brave assault amateur bullet camp awesome');
-    assert.equal(note.previousElementSibling.tagName, 'UL');
+    assert.ok(details.querySelector('ul'));
+    assert.equal(note.previousElementSibling.className, 'load-more-links');
     assert.equal(note.querySelector('a'), null);
   } finally { dom.window.close(); }
 });
@@ -461,10 +478,10 @@ test('roletas sorteiam coleção e link e oferecem abertura segura', () => {
 test('links do Discord são preservados e distribuídos nas coleções', () => {
   const { groups, batch } = vm.runInNewContext(load('assets/links.js') + '\n({ groups: LINK_GROUPS, batch: DISCORD_LINKS })');
   const all = batch.flatMap(([, , links]) => links.split('\n'));
-  assert.equal(all.length, 680);
-  assert.equal(new Set(all).size, 680);
+  assert.equal(all.length, 679);
+  assert.equal(new Set(all).size, 679);
   const crypto = require('node:crypto');
-  assert.equal(crypto.createHash('sha256').update([...all].sort().join('\n')).digest('hex'), '742d2487749711a8513b1359a29c253e93693473704d0f0ea0f03fb88b9edee4');
+  assert.equal(crypto.createHash('sha256').update([...all].sort().join('\n')).digest('hex'), '797387ee7fb52bb7fa28ff4b4e4cbfd8bb061308271dbdbc8e10110c85b556e7');
   for (const [category, name, links] of batch) {
     for (const link of links.split('\n')) assert.ok(groups.some(group => group.links.split('\n').includes(link)), link);
   }
@@ -518,7 +535,7 @@ test('aba Novos mostra as coleções recentes sem duplicá-las no catálogo', ()
     button.click();
     assert.equal(button.getAttribute('aria-pressed'), 'true');
     const names = [...d.querySelectorAll('#grid .card h3')].map(item => item.textContent);
-    assert.ok(['Astra', 'Tung Tung', 'StudyHub', 'Triple T HD', 'Cherri', 'Fern', 'Strawberri', 'Rammerhead', 'Other Links', 'Bull33', 'LuminalOS', 'Edu Rocks', 'WeSlack', 'Luna', 'Void', 'CatClass', 'Cat4z', 'YukiEDU', 'GGR', 'CalcSolver', 'Vale', 'ProxyFox'].every(name => names.includes(name)));
+    assert.ok(['GN-Math', 'Aurora', 'Astra', 'Tung Tung', 'StudyHub', 'Cinera', 'Triple T HD', 'Space', 'Rook', 'Kite', 'Utopia', 'Cherri', 'Flver', 'Fern', 'Onyx', 'Sumi', 'Boba', 'SolaraOS', 'Strawberri', 'Rammerhead', 'TGLSC V5', 'Other Links', 'Bull33', 'LuminalOS', 'Edu Rocks', 'WeSlack', 'Luna', 'Void', 'CatClass', 'Cat4z', 'YukiEDU', 'GGR', 'CalcSolver', 'Vale', 'ProxyFox'].every(name => names.includes(name)));
     assert.equal(new Set(names).size, names.length);
     const oldTab = [...d.querySelectorAll('#filters button')].find(item => item.textContent === 'Mais links');
     oldTab.click();
@@ -552,6 +569,9 @@ test('copia links individuais e toda a coleção mesmo com filtro, e informa fal
     search.dispatchEvent(new w.Event('input'));
     const card = [...d.querySelectorAll('.card')].find(c => c.querySelector('h3').textContent === 'Bull33');
     assert.ok(card);
+    const details = card.querySelector('details');
+    details.open = true;
+    details.dispatchEvent(new w.Event('toggle'));
     assert.equal(card.querySelectorAll('li').length, 1);
     card.querySelector('.copy-link').click();
     await new Promise(resolve => setImmediate(resolve));
@@ -559,7 +579,7 @@ test('copia links individuais e toda a coleção mesmo com filtro, e informa fal
     assert.equal(card.querySelector('.copy-status').textContent, 'Link copiado.');
     card.querySelector('.copy-all').click();
     await new Promise(resolve => setImmediate(resolve));
-    assert.equal(copied[1].split('\n').length, 21);
+    assert.equal(copied[1].split('\n').length, 33);
     assert.ok(!copied[1].includes('aafxr.sesaech.gob.mx'));
     assert.ok(copied[1].includes('https://startreading.ixl.alternative.ignorelist.com/'));
     assert.match(card.querySelector('.copy-status').textContent, /Todos os links de Bull33/);
@@ -602,9 +622,9 @@ test('abas prioritárias e Antigos por endereço confirmado', async () => {
   const { dom, window: w, document: d } = site({}, "OLD_LINKS.add('https://readinghelpsyouthink.ignorelist.com/');");
   try {
     const buttons = [...d.querySelectorAll('#filters button')];
-    assert.deepEqual(buttons.slice(0, 4).map(b => b.textContent), ['Novos', 'Jogos', 'Unblocker', 'Estudos']);
-    assert.equal(buttons.at(-1).textContent, 'Antigos');
-    buttons.find(b => b.textContent === 'Unblocker').click();
+    assert.deepEqual(buttons.slice(0, 6).map(b => b.dataset.category), ['Todos', 'Novos', 'Jogos', 'Unblocker', 'Estudos', 'OS']);
+    assert.equal(buttons.at(-1).dataset.category, 'Antigos');
+    buttons.find(b => b.dataset.category === 'Unblocker').click();
     assert.ok([...d.querySelectorAll('#grid h3')].some(h => h.textContent === 'Petezah'));
     assert.ok(![...d.querySelectorAll('#grid h3')].some(h => h.textContent === 'Eaglercraft'));
     buttons.at(-1).click();
@@ -612,6 +632,9 @@ test('abas prioritárias e Antigos por endereço confirmado', async () => {
     search.value = 'readinghelpsyouthink.ignorelist.com';
     search.dispatchEvent(new w.Event('input'));
     assert.deepEqual([...d.querySelectorAll('#grid h3')].map(h => h.textContent), ['Bull33']);
+    const oldDetails = d.querySelector('#grid .card details');
+    oldDetails.open = true;
+    oldDetails.dispatchEvent(new w.Event('toggle'));
     assert.equal(d.querySelectorAll('#grid li').length, 1);
     assert.equal(d.querySelector('#grid li a').href, 'https://readinghelpsyouthink.ignorelist.com/');
     let copied;
@@ -625,6 +648,9 @@ test('abas prioritárias e Antigos por endereço confirmado', async () => {
     assert.ok([...d.querySelectorAll('#grid h3')].some(h => h.textContent === 'Other Links'));
     search.value = 'readinghelpsyouthink.ignorelist.com';
     search.dispatchEvent(new w.Event('input'));
+    const matchingDetails = d.querySelector('#grid .card details');
+    matchingDetails.open = true;
+    matchingDetails.dispatchEvent(new w.Event('toggle'));
     assert.ok([...d.querySelectorAll('#grid li a')].some(a => a.href === 'https://readinghelpsyouthink.ignorelist.com/'));
   } finally { dom.window.close(); }
 });
@@ -686,4 +712,73 @@ test('lotes enviados permanecem em Novos mesmo quando datados antigos', () => {
     assert.ok(group.links.includes(url), url);
   }
   assert.equal(data.isOldLink('https://kaydes.cfd/',new Date(2026,10,14)),true);
+});
+
+test('lote SK Tech mantém links verificados em Novos e sem duplicação', () => {
+  const data = vm.runInNewContext(load('assets/links.js') + '\n({ groups: LINK_GROUPS, dates: LINK_DATES, isOldLink })');
+  for (const [name, url] of [
+    ['Tung Tung', 'https://raphaell.b-cdn.net/'], ['Cinera', 'https://cinera.portcityit.org/'],
+    ['Rook', 'https://rook.portcityit.org/']
+  ]) {
+    const group = data.groups.find(g => g.name === name && g.links.includes(url));
+    assert.ok(group?.recent, name);
+    assert.equal(group.links.split('\n').filter(value => value === url).length, 1);
+    assert.equal(data.dates.get(url), '2026-11-23');
+    assert.equal(data.isOldLink(url, new Date(2027,0,23)), true);
+  }
+  const fern = data.groups.find(g => g.category === 'Mais links' && g.name === 'Fern');
+  assert.equal(fern.links.split('\n').filter(url => url.replace(/^https?:\/\//,'').replace(/\/$/,'') === 'ferndc.s3.amazonaws.com/index.html').length, 1);
+});
+
+test('exporta todos os links correspondentes à busca, incluindo páginas lazy e parâmetros', async () => {
+  const p2pUrls = [
+    'http://p2p.example/game.svg?campaign=5&mode=classic',
+    'https://cdn.jsdelivr.net/gh/example/p2p.svg?raw=1',
+    'https://mirror.example/p2p',
+    ...Array.from({length: 72}, (_, index) => `https://p2p.example/entry-${index + 1}?page=${index + 1}&mode=study`)
+  ];
+  const setup = `LINK_GROUPS.splice(0, LINK_GROUPS.length,
+    ${JSON.stringify({category:'Jogos', name:'P2P', links:p2pUrls.join('\n')})},
+    ${JSON.stringify({category:'Estudos', name:'Study CDN', links:'https://cdn.jsdelivr.net/gh/example/study.svg?version=2&x=y\nhttps://example.org/plain'})}
+  );`;
+  const {dom, window: w, document: d} = site({}, setup);
+  try {
+    const copied = [];
+    Object.defineProperty(w.navigator, 'clipboard', {configurable:true, value:{writeText:async text=>copied.push(text)}});
+    let blob, filename;
+    w.URL.createObjectURL = value => {blob=value; return 'blob:search-results'};
+    w.URL.revokeObjectURL = () => {};
+    w.HTMLAnchorElement.prototype.click = function() { filename=this.download; };
+
+    const actions = d.querySelector('#search-actions');
+    const search = d.querySelector('#search');
+    const toggle = d.querySelector('#search-toggle');
+    assert.equal(actions.hidden, true);
+    toggle.click();
+    assert.equal(actions.hidden, false);
+    assert.equal(d.querySelector('#search-copy').disabled, true);
+
+    search.value = 'P2P';
+    search.dispatchEvent(new w.Event('input', {bubbles:true}));
+    assert.equal(d.querySelector('#search-copy').disabled, false);
+    assert.equal(d.querySelector('#grid .card summary').textContent, 'Ver 75 links');
+    assert.equal(d.querySelectorAll('#grid .card li').length, 0, 'o teste deve cobrir links ainda não renderizados por lazy loading');
+    d.querySelector('#search-copy').click();
+    await new Promise(resolve=>setImmediate(resolve));
+    const normalizedP2p = p2pUrls.map(url=>`https://${url.replace(/^https?:\/\//i,'')}`).join('\n');
+    assert.equal(copied[0], `P2P\n\n${normalizedP2p}\n`);
+    assert.equal(d.querySelector('#search-export-status').textContent, 'Resultados da busca copiados.');
+
+    search.value = 'cdn.jsdelivr.net';
+    search.dispatchEvent(new w.Event('input', {bubbles:true}));
+    d.querySelector('#search-download').click();
+    assert.equal(filename, 'links-cdn-jsdelivr-net.txt');
+    const downloaded = await new Promise((resolve,reject)=>{const reader=new w.FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsText(blob);});
+    assert.equal(downloaded, 'P2P\n\nhttps://cdn.jsdelivr.net/gh/example/p2p.svg?raw=1\n\nStudy CDN\n\nhttps://cdn.jsdelivr.net/gh/example/study.svg?version=2&x=y\n');
+
+    search.value = 'no-such-link';
+    search.dispatchEvent(new w.Event('input', {bubbles:true}));
+    assert.equal(d.querySelector('#search-copy').disabled, true);
+    assert.equal(d.querySelector('#search-download').disabled, true);
+  } finally { dom.window.close(); }
 });

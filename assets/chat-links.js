@@ -10,18 +10,6 @@ const NOV_DEC_CHAT_LINKS = [
   },
   {
     "category": "Mais links",
-    "name": "DogeUB",
-    "urls": [
-      "https://studygate.us-lax-4.linodeobjects.com/index.html",
-      "https://us-lax-4.linodeobjects.com/studygate/index.html",
-      "https://learnhive.us-lax-4.linodeobjects.com/index.html",
-      "https://us-lax-4.linodeobjects.com/learnhive/index.html",
-      "https://doge.ssurpropiedades.cl",
-      "https://doge.w9rix.com"
-    ]
-  },
-  {
-    "category": "Mais links",
     "name": "Rook",
     "urls": [
       "https://rook.us-lax-4.linodeobjects.com/index.svg",

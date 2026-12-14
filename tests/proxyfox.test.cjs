@@ -43,7 +43,10 @@ test('ProxyFox aparece em Novos e permite copiar links', async () => {
     dom.window.document.querySelector('[data-category="Novos"]').click();
     const card = [...dom.window.document.querySelectorAll('.card')].find(el => el.querySelector('h3').textContent === 'ProxyFox');
     assert.ok(card);
-    assert.equal(card.querySelectorAll('li').length, 2000);
+    const details = card.querySelector('details');
+    details.open = true;
+    details.dispatchEvent(new dom.window.Event('toggle'));
+    assert.equal(card.querySelectorAll('li').length, 50);
     card.querySelector('.copy-link').click();
     await Promise.resolve();
     assert.equal(copied, 'https://cdn.jsdelivr.net/gh/CaptainCSS/proxyfox-mxyxt@main/v0001/proxyfox.svg');
