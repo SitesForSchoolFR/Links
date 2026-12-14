@@ -9,7 +9,7 @@ test('lote de três domínios e URLs concatenadas são integrados', () => {
   const key = x => x.replace(/^https?:\/\//i, '').replace(/\/$/, '').toLowerCase();
   const all = groups.flatMap(g => g.links.split('\n').filter(Boolean));
   const input = triples.flatMap(([,,prefix]) => ['mydreamworld.co.za','hciledcloud.com','donadescuentos.cl'].map(d => `http://${prefix}.${d}`)).concat(extra.flatMap(([,,lines]) => lines.split('\n')));
-  assert.equal(input.length, 85);
+  assert.equal(input.length, 79);
   for (const url of input) {
     assert.ok(all.some(x => key(x) === key(url)), url);
     assert.equal(all.filter(x => key(x) === key(url)).length, 1, url);

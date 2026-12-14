@@ -283,48 +283,8 @@ s3.amazonaws.com/kitestudy/index.html
 kitestudy.s3.amazonaws.com/index.html
 kite.trustpty.com
 kite.rublconxray.com`},
-{category:'Mais links',name:'DogeUB',links:`doge.zubex.net
-doge.zdertis.net
-doge.zarins.eu
-doge.yowie.me
-doge.xzolx.org
-dogeub.trustpty.com
-dogeub.rublconxray.com`},
-{category:'Mais links',name:'Flight Academy Pack',links:`galaxy.apexflightacademy.com
-imp-v2.apexflightacademy.com
-triple-t-hd.apexflightacademy.com
-tungtung.apexflightacademy.com
-zaka.apexflightacademy.com
-solara.apexflightacademy.com
-space.apexflightacademy.com
-study-hub.apexflightacademy.com
-truffled.apexflightacademy.com
-xylora.apexflightacademy.com
-astra.apexflightacademy.com
-aurora.apexflightacademy.com
-cheesy.apexflightacademy.com
-ink.apexflightacademy.com
-krypton.apexflightacademy.com
-ather.apexflightacademy.com
-j-m-w.apexflightacademy.com
-luna.apexflightacademy.com
-other.apexflightacademy.com
-re-vault.apexflightacademy.com
-celo-ai.apexflightacademy.com
-classroom-spot.apexflightacademy.com
-duck.apexflightacademy.com
-equinox.apexflightacademy.com
-seletine.apexflightacademy.com
-bull-33.apexflightacademy.com
-c00lkid.apexflightacademy.com
-mono-math.apexflightacademy.com
-nexus.apexflightacademy.com
-void.apexflightacademy.com
-desync.apexflightacademy.com
-edu-rocks.apexflightacademy.com
-flare.apexflightacademy.com
-interstellar.apexflightacademy.com
-reds.apexflightacademy.com`},
+
+
 {category:'Mais links',name:'C00lKid',links:`https://c00lkid.ansoft.cl/
 https://c00lkid.armeniaincentives.com/
 https://c00lkid.majoitus.ee/
@@ -339,25 +299,9 @@ https://c00lkidtechh.eglobaltravelmedia.asia/
 https://c00lkid.belyfit.cl/
 https://c00lkid.sunil7.com.np/
 https://c00lkid.eglobaltravelmedia.asia/`},
-{category:'Mais links',name:'Glim',links:`sz1n.s3.amazonaws.com/index.html
-s3.amazonaws.com/axk4/index.html
-http://deskloft.s3.us-east-1.amazonaws.com/index.html
-http://deskloft.s3.amazonaws.com/index.html
-http://s3.amazonaws.com/deskloft/index.html`},
-{category:'Mais links',name:'Interstellar',links:`interstellar.zubex.net
-interstellar.zarins.eu
-interstellar.xzolx.org
-zzqf.z19.web.core.windows.net
-gnd9.z13.web.core.windows.net
-interstellar.trustpty.com
-interstellar.rublconxray.com`},
-{category:'Mais links',name:'Velara',links:`uva.jashish.com.np
-yigim.jashish.com.np
-uavar.jashish.com.np
-agj.jashish.com.np
-xwxh.jashish.com.np
-sci.beamschoolsofeducation.cfd/
-aag.beamschoolsofeducation.cfd/`},
+
+
+
 {category:'Mais links',name:'Utopia',links:`utopia.zubex.net
 space.xzolx.org
 utopia.trustpty.com
@@ -766,12 +710,7 @@ s3.amazonaws.com/brightdesk/index.html
 brightdesk.s3.us-east-1.amazonaws.com/index.html
 s3.amazonaws.com/vellas/index.html
 s3.us-east-1.amazonaws.com/vellas/index.html`,
-  Glim: `s3.amazonaws.com/deskloft/index.html
-s3.us-east-1.amazonaws.com/deskloft/index.html
-s3-external-1.amazonaws.com/deskloft/index.html
-sz1n.s3.amazonaws.com/index.html
-s3.amazonaws.com/axk4/index.html
-deskloft.s3.amazonaws.com/index.html`,
+
   Onyx: `s3.amazonaws.com/onyxstudy/index.html
 onyxstudy.s3.amazonaws.com/index.html
 s3.us-east-1.amazonaws.com/onyxstudy/index.html
@@ -797,8 +736,7 @@ vbzatuq.s3.amazonaws.com/index.html
 d12whv3rc86mrm.cloudfront.net
 tungtung.beauty
 tungtung.top`,
-  Interstellar: `zzqf.z19.web.core.windows.net/
-gnd9.z13.web.core.windows.net/`,
+
   Solara: `quizharbor.s3.amazonaws.com/index.svg
 s3.amazonaws.com/quizharbor/index.svg`,
   Rammerhead: `rammer.nana.englishrealm.ca/
@@ -1113,14 +1051,8 @@ kite.magmaproject.net
 us-lax-4.linodeobjects.com/quizdesk/index.html
 us-lax-4.linodeobjects.com/lessonhub/index.html
 us-lax-4.linodeobjects.com/studyloft/index.html`],
-  ['Mais links', 'Interstellar', `cedarloft.us-lax-4.linodeobjects.com/index.html
-oakprep.us-lax-4.linodeobjects.com/index.html
-interstellar.magmaproject.net`],
-  ['Mais links', 'DogeUB', `learnhive.us-lax-4.linodeobjects.com/index.html
-us-lax-4.linodeobjects.com/studygate/index.html
-us-lax-4.linodeobjects.com/learnhive/index.html
-dogeub.magmaproject.net
-studygate.us-lax-4.linodeobjects.com/index.html`],
+
+
   ['Mais links', 'Achroma', `aokjezxu6bq.map.azionedge.net
 2rimjouwuyw.map.azionedge.net
 d1yd3j8ypn4f12.cloudfront.net
@@ -1143,9 +1075,7 @@ dpmfro18vgvab.cloudfront.net`],
   ['Estudos', 'StudyHub', `dzbjxct0c9fxq.cloudfront.net/
 brightdesk.s3.amazonaws.com/index.html
 studyhub.magmaproject.net`],
-  ['Mais links', 'Glim', `s3.amazonaws.com/deskloft/index.html
-s3.us-east-1.amazonaws.com/deskloft/index.html
-s3-external-1.amazonaws.com/deskloft/index.html`],
+
   ['Mais links', 'Onyx', `s3.amazonaws.com/onyxstudy/index.html
 onyxstudy.s3.amazonaws.com/index.html
 s3.us-east-1.amazonaws.com/onyxstudy/index.html
@@ -1879,7 +1809,7 @@ https://apresources.storage.googleapis.com/study.html
 https://apushistory.storage.googleapis.com/study.html
 https://atlantak12.storage.googleapis.com/study.html`],
   ["Mais links", "Desync", `https://desync.apexflightacademy.com/`],
-  ["Mais links", "Interstellar", `https://interstellar.apexflightacademy.com/`],
+
   ["Mais links", "Zodiac", `https://zodiac.nothingbox.net/`],
   ["Mais links", "Cherri", `https://objectstorage.us-sanjose-1.oraclecloud.com/n/axjcou67ax5a/b/ilovecherri/o/index.svg
 https://cdn.jsdelivr.net/gh/username9927282/cherrisvg@main/index.svg?1
@@ -2244,6 +2174,60 @@ for (const [cat, name, date, url] of FERN_CHERRI_POSTS) {
   if (!previous || date < previous) LINK_DATES.set(address, date);
 }
 
+// Artigo SK Tech de 23/11/2026: somente páginas cuja interface carregou na verificação.
+// A data é de publicação da lista, não de criação dos endereços.
+const SKTECH_BATCHES = [
+ ['Estudos','Tung Tung',`https://raphaell.b-cdn.net/
+https://studypractice.b-cdn.net/
+https://goattungers.b-cdn.net/
+https://maxii.b-cdn.net/
+https://thinkbaby.b-cdn.net/
+https://study016a069a.s3.amazonaws.com/index.html
+https://study016a069a.s3.us-east-1.amazonaws.com/index.html
+https://study016a069a.s3-external-1.amazonaws.com/index.html
+https://study016a069a.s3.dualstack.us-east-1.amazonaws.com/index.html
+https://s3.amazonaws.com/study016a069a/index.html
+https://s3.us-east-1.amazonaws.com/study016a069a/index.html
+https://s3-external-1.amazonaws.com/study016a069a/index.html
+https://s3.dualstack.us-east-1.amazonaws.com/study016a069a/index.html
+https://tungtung.portcityit.org/`],
+ ['Mais links','Strawberri',`https://quizpractice.b-cdn.net/
+https://learnspace9.b-cdn.net/
+https://homeworkpad.b-cdn.net/
+https://stroberi.portcityit.org/`],
+ ['Mais links','Fern',`https://ferndc.s3.amazonaws.com/index.html`],
+ ['Mais links','TGLSC V5',`https://wowowowowwo.fifetli.blog/`],
+ ['Jogos','GN-Math',`https://science-study.s3.us-east-2.amazonaws.com/index.html`],
+
+ ['Filmes e séries','Cinera',`https://cinera.portcityit.org/`],
+ ['Mais links','Rook',`https://rook.portcityit.org/`],
+
+ ['Mais links','Flver',`https://flver.portcityit.org/`],
+ ['Estudos','Aurora',`https://auro.portcityit.org/`],
+ ['Mais links','SolaraOS',`https://solara.portcityit.org/`],
+ ['Filmes e séries','Triple T HD',`https://triplethd.portcityit.org/`],
+ ['Mais links','Space',`https://space.portcityit.org/`],
+ ['Mais links','Utopia',`https://utopia.portcityit.org/`],
+ ['Mais links','Boba',`https://boba.portcityit.org/`],
+ ['Mais links','Onyx',`https://onyx.portcityit.org/`],
+ ['Mais links','Kite',`https://kite.portcityit.org/`],
+ ['Mais links','Sumi',`https://sumi.portcityit.org/`]
+];
+for (const [category, name, lines] of SKTECH_BATCHES) {
+  let group = LINK_GROUPS.find(item => item.category === category && item.name === name);
+  if (!group) { group = { category, name, links: '' }; LINK_GROUPS.push(group); }
+  group.recent = true;
+  const normalize = value => value.replace(/^https?:\/\//i, '').replace(/\/$/, '');
+  const known = new Map(group.links.split('\n').filter(Boolean).map(value => [normalize(value), /^https?:\/\//i.test(value) ? value : `https://${value}`]));
+  for (const url of lines.split('\n')) {
+    const key = normalize(url), existing = known.get(key);
+    const address = existing || url;
+    if (!existing) { group.links += `${group.links ? '\n' : ''}${url}`; known.set(key, url); }
+    const previous = LINK_DATES.get(address);
+    if (!previous || '2026-11-23' < previous) LINK_DATES.set(address, '2026-11-23');
+  }
+}
+
 // ProxyFox: um CDN por versão, na ordem fornecida, sem parâmetros de consulta.
 const PROXYFOX_CDNS = [
   'https://cdn.jsdelivr.net/gh/CaptainCSS/proxyfox-mxyxt@main/v{N}/proxyfox.svg',
@@ -2456,9 +2440,7 @@ https://fklarpers.s3.dualstack.us-east-1.amazonaws.com/index.html
 https://s3.dualstack.us-east-1.amazonaws.com/fklarpers/index.html`],
   ['Mais links', 'Sumi', '2026-12-01', `https://quillstudy.s3.amazonaws.com/index.html
 https://s3.amazonaws.com/quillstudy/index.html`],
-  ['Mais links', 'Interstellar', '2026-12-01', `https://oakprep.us-lax-4.linodeobjects.com/index.html
-https://cedarloft.us-lax-4.linodeobjects.com/index.html`]
-];
+  ];
 {
   const key = url => url.replace(/^https?:\/\//i, '').replace(/\/$/, '');
   for (const [category, name, date, lines] of SK_TECH_NOV_DEC) {
@@ -2527,11 +2509,11 @@ const RECEIVED_LINODE_BATCH = [
 ['Mais links','Flver',`http://flver.customiseta.com.br http://flver.nutra-it.co.kr http://flver.spboootransauto.ru http://flver.montanalibre.cl http://flver.vdthe.com`],
 ['Mais links','Rook',`http://rookquiz.us-lax-4.linodeobjects.com/index.svg http://rookpage.us-lax-4.linodeobjects.com/index.svg http://rook.customiseta.com.br`],
 ['Mais links','Kite',`http://learnpad.us-lax-4.linodeobjects.com/index.html http://notegrid.us-lax-4.linodeobjects.com/index.html http://kite.customiseta.com.br`],
-['Mais links','Interstellar',`http://elmloft.us-lax-4.linodeobjects.com/index.html http://cedardesk.us-lax-4.linodeobjects.com/index.html http://interstellar.customiseta.com.br`],
-['Mais links','DogeUB',`http://notehub.us-lax-4.linodeobjects.com/index.html http://classgrid.us-lax-4.linodeobjects.com/index.html http://dogeub.customiseta.com.br`],
+
+
 ['Estudos','Tung Tung',`http://thinkbaby6.us-lax-4.linodeobjects.com/index.html http://thinkbaby7.us-lax-4.linodeobjects.com/index.html http://tung.customiseta.com.br`],
 ['Mais links','Sumi',`http://quillstudy.s3.amazonaws.com/index.html http://s3.amazonaws.com/quillstudy/index.html http://sumimath.s3.us-east-1.amazonaws.com/index.html http://sumimath.s3.amazonaws.com/index.html`],
-['Mais links','Glim',`http://s3.amazonaws.com/deskloft/index.html http://s3.us-east-1.amazonaws.com/deskloft/index.html`],
+
 ['Mais links','Onyx',`http://s3.amazonaws.com/onyxstudy/index.html http://onyxstudy.s3.amazonaws.com/index.html http://onyx.customiseta.com.br`],
 ['Mais links','Lunar',`http://s3.us-east-1.amazonaws.com/fernprep/index.html http://fernprep.s3.amazonaws.com/index.html http://lunar.customiseta.com.br`],
 ['Mais links','SolaraOS',`http://s3.amazonaws.com/quizharbor/index.svg http://s3.us-east-1.amazonaws.com/quizharbor/index.svg http://solara.customiseta.com.br`],
@@ -2565,16 +2547,8 @@ https://learnpad.us-lax-4.linodeobjects.com/index.html
 https://studynook.us-lax-4.linodeobjects.com/index.html
 https://notegrid.us-lax-4.linodeobjects.com/index.html
 https://lessondesk.us-lax-4.linodeobjects.com/index.html`],
-  ['Mais links', 'Interstellar', `https://pineloft.us-lax-4.linodeobjects.com/index.html
-https://ashprep.us-lax-4.linodeobjects.com/index.html
-https://willowstudy.us-lax-4.linodeobjects.com/index.html
-https://elmloft.us-lax-4.linodeobjects.com/index.html
-https://cedardesk.us-lax-4.linodeobjects.com/index.html`],
-  ['Mais links', 'DogeUB', `https://studybase.us-lax-4.linodeobjects.com/index.html
-https://learngate.us-lax-4.linodeobjects.com/index.html
-https://notehub.us-lax-4.linodeobjects.com/index.html
-https://classgrid.us-lax-4.linodeobjects.com/index.html
-https://studywell.us-lax-4.linodeobjects.com/index.html`],
+
+
   ['Estudos', 'Tung Tung', `https://thinkbaby4.us-lax-4.linodeobjects.com/index.html
 https://thinkbaby5.us-lax-4.linodeobjects.com/index.html
 https://thinkbaby6.us-lax-4.linodeobjects.com/index.html
@@ -2691,11 +2665,7 @@ https://fernclass.s3.amazonaws.com/index.html
 https://starkclass.s3.amazonaws.com/index.html
 https://himmelclass.s3.amazonaws.com/index.html
 https://eisenclass.s3.amazonaws.com/index.html`],
-['Mais links', 'DogeUB', `https://sambestdogeublinkdropper.corasgroup.com/
-https://dogeubv6soon.cravat-club.com/
-https://whosexcitedforv6.geo-sistemas.com.ar/
-https://securlydogeub1234.hospitalmay.com/
-https://securlydogeub.philflex.com/`],
+
 ['Jogos', 'Duck Math', `https://duckmath.org/
 https://breezy-canyon-9e8r.view.miinideck.com/duckmath-F3v1QuQ4VqaxL8HCtygVZ7dzKBVQ3134`],
 ['Estudos', 'Maths Genie', `https://mathsgenie.co.uk/
@@ -2743,12 +2713,8 @@ https://radar9.b-cdn.net/`]
   }
 }
 
-// Endereços adicionais recebidos para Interstellar e Flver.
-const INTERSTELLAR_FLVER_RECEIVED = [
-  ['Interstellar', `http://is5y.z13.web.core.windows.net/
-http://isf78r.z13.web.core.windows.net/
-http://iscka2.z13.web.core.windows.net/
-http://is51jb9.z13.web.core.windows.net/`],
+// Endereços adicionais recebidos para Flver.
+const FLVER_RECEIVED = [
   ['Flver', `http://nurse.cliftsol.com
 http://entrance.epind.tk
 http://fare.mentzer.org
@@ -2759,7 +2725,7 @@ http://venta.transvent.cl`]
   const key = value => value.replace(/^https?:\/\//i, '').replace(/\/$/, '').toLowerCase();
   const known = new Map();
   for (const group of LINK_GROUPS) for (const url of group.links.split('\n').filter(Boolean)) if (!known.has(key(url))) known.set(key(url), group);
-  for (const [name, lines] of INTERSTELLAR_FLVER_RECEIVED) {
+  for (const [name, lines] of FLVER_RECEIVED) {
     const group = LINK_GROUPS.find(item => item.category === 'Mais links' && item.name === name);
     for (const url of lines.split('\n')) {
       const existing = known.get(key(url));
@@ -2772,14 +2738,14 @@ http://venta.transvent.cl`]
 // Lote recebido com três domínios para cada coleção; sem data de postagem confirmada.
 const TRIPLE_DOMAIN_RECEIVED = [
   ['Mais links','Voya','voya'], ['Filmes e séries','Cinera','cinera'],
-  ['Mais links','Flver','flvr'], ['Mais links','Interstellar','inter'],
+  ['Mais links','Flver','flvr'],
   ['Mais links','Rook','rook'], ['Estudos','Aurora','auro'],
   ['Mais links','Utopia','utopia'], ['Estudos','Solara','solara'],
   ['Filmes e séries','Triple T HD','ttt'], ['Mais links','Space','space'],
   ['Mais links','Lunar','lunr'], ['Mais links','Onyx','onyx'],
   ['Mais links','Boba','boba'], ['Estudos','StudyHub','shub'],
   ['Estudos','Tung Tung','tt'], ['Mais links','Strawberri','strobeeri'],
-  ['Mais links','DogeUB','doge'], ['Mais links','Sumi','sumi'],
+  ['Mais links','Sumi','sumi'],
   ['Mais links','Qasar','qasar'], ['Mais links','Kite','kite']
 ];
 const CONCATENATED_RECEIVED = [
@@ -5655,7 +5621,6 @@ https://scholars.streetdirectory.sg/
 https://edu.lervs.ro/
 https://religiousscholars.centromariapolis.cl/
 https://cdn.bagatz.com/
-https://education.sesaech.gob.mx/
 https://teacher.offshoreprivacy.org/
 https://exam.gokartprix.se/
 https://sports.footballpoint.ro/
@@ -5765,6 +5730,21 @@ https://study.plumaroja.com.ar/`]
       target.links += (target.links ? '\n' : '') + url;
       target.recent = true;
       known.set(key(url), target);
+    }
+  }
+}
+
+// Destaque Xylora em Melhores, preservando a coleção original e cada URL exata.
+{
+  const source = LINK_GROUPS.find(group => group.category === 'Mais links' && group.name === 'Xylora');
+  const featured = LINK_GROUPS.find(group => group.category === 'Melhores' && group.name === 'Xylora');
+  if (source && featured) {
+    const known = new Set(featured.links.split('\n').filter(Boolean));
+    for (const url of source.links.split('\n').filter(Boolean)) {
+      if (!known.has(url)) {
+        featured.links += `${featured.links ? '\n' : ''}${url}`;
+        known.add(url);
+      }
     }
   }
 }

@@ -58,6 +58,11 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:10;op
 }
 .download-html{flex:none;border:1px solid #d8a5b2;background:#fff8fa;color:#744958;border-radius:7px;font-size:11px;font-weight:700;padding:7px 9px;cursor:pointer}.download-html:disabled{opacity:.5}.card li{flex-wrap:wrap}.source-section{margin:0 8% 50px;padding:22px;border:1px solid #dedede;border-radius:14px;background:#fafafa;color:#333}.source-section h2{margin:0 0 10px}.source-section p,.source-section label{font-size:13px;line-height:1.5}.source-section summary{cursor:pointer;font-weight:700}.source-actions{display:flex;gap:8px;flex-wrap:wrap}.source-actions button{padding:9px 12px;border:1px solid #aaa;border-radius:7px;background:white;color:#333;cursor:pointer}.source-section label{display:block}.source-section textarea{width:100%;height:300px;box-sizing:border-box;resize:vertical;margin-top:8px;padding:12px;white-space:pre;font:12px/1.5 monospace}
 
+.search-actions{display:flex;align-items:center;gap:5px;flex:none;padding-left:7px;border-left:1px solid #ddd}.search-actions button{border:1px solid #d8a5b2;background:#fff8fa;color:#744958;border-radius:7px;font-size:10px;font-weight:700;padding:6px 8px;white-space:nowrap;cursor:pointer}.search-actions button:hover:not(:disabled){background:#f8e3e9}.search-actions button:disabled{opacity:.45;cursor:not-allowed}.search.is-open input{min-width:0}
+@media(max-width:760px){.search.is-open input{width:min(36vw,180px)}.search-actions{gap:4px;padding-left:5px}.search-actions button{font-size:10px;padding:6px}}
+@media(max-width:360px){.search.is-open input{width:min(29vw,120px)}}
+.search-export-status{margin:8px 0 0;font-size:11px;color:#66575c}.search-export-status:empty{display:none}
+
 /* Study Hobby: interface independente do diretório de links. */
 .study-page{background:#fffefa;color:#293e4c;min-height:100vh;font-family:'DM Sans',sans-serif}
 .study-header{max-width:1440px;margin:auto;padding:20px 6%;min-height:80px;border:0;gap:25px}
@@ -129,7 +134,7 @@ html[data-theme="minimal"] :is(.study-page,.shell) { color:#222; }
 </style></head><body><div class="language-control"><button type="button" id="language-toggle" aria-expanded="true" aria-controls="language-menu">🌐 <span>Idioma / Language</span></button><div id="language-menu" class="language-menu" role="group" aria-label="Idioma / Language"><p>Escolha seu idioma / Choose your language</p><p class="language-note">Tradução parcial da interface; quizzes em português.</p><div class="language-flags"><button type="button" data-lang="pt-BR" aria-label="Brasil — Português">🇧🇷 <small>Português</small></button><button type="button" data-lang="en-US" aria-label="United States — English">🇺🇸 <small>English</small></button><button type="button" data-lang="es-ES" aria-label="España — Español">🇪🇸 <small>Español</small></button></div></div></div><div class="shell" id="links-site" data-theme="minimal"><header class="top"><a class="brand" href="./"><img class="brand-logo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJMaW5rcyBmb3IgbWUiPjxyZWN0IHg9IjIiIHk9IjIiIHdpZHRoPSI2MCIgaGVpZ2h0PSI2MCIgcng9IjE2IiBmaWxsPSIjMTExIi8+PHBhdGggZD0iTTI2IDM5bDEyLTE0TTIzIDQ1aC0yYTEwIDEwIDAgMDEwLTIwaDZNNDEgMTloMmExMCAxMCAwIDAxMCAyMGgtNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxjaXJjbGUgY3g9IjQ4IiBjeT0iMTYiIHI9IjMiIGZpbGw9IiNmZmYiLz48L3N2Zz4K" alt=""><span>links for me<small>um cantinho da internet</small></span></a><div class="top-actions"><button class="blank-toggle" id="open-blank" type="button">Abrir em about:blank</button><button class="sound-toggle" id="sound" type="button" aria-pressed="false">♪ Som: desligado</button></div></header>
 <main><p id="blank-status" class="blank-status" role="status"></p><section class="hero"><div class="hero-copy"><p class="eyebrow"><span>✦</span> SUA COLEÇÃO ONLINE</p><h1>Um mundo de links,<br><em>um só lugar.</em> <span class="sparkle">✳</span></h1><p class="intro">Para jogar, estudar e descobrir coisas novas.<br>Escolha seu próximo destino e divirta-se!</p><a class="hero-button" href="./" data-scroll="colecao">Explorar a coleção <span>↗</span></a></div><div class="hero-art" aria-hidden="true"><span class="art-star star-one">✳</span><span class="art-star star-two">✧</span><div class="art-window"><div class="window-bar"><span>● ● ●</span><span>♡</span></div><div class="art-content"><div class="cloud">☁</div><div class="face"><span>•</span><span>ᴗ</span><span>•</span></div><div class="art-caption">happy browsing!</div></div></div><span class="art-heart">♥</span><span class="art-spark">✦</span></div><div class="hero-bottom">UM CLIQUE DE CADA VEZ <span>♡</span></div></section>
 <section class="roulette" aria-labelledby="roulette-title"><div><p class="eyebrow">DEIXE A SORTE ESCOLHER</p><h2 id="roulette-title">Roleta de links</h2><p>Escolha uma categoria e descubra um link de uma coleção aleatória.</p></div><div class="roulette-actions"><button type="button" id="random-game">Sortear Jogo</button><button type="button" id="random-unblocker">Sortear Unblocker</button></div><div class="roulette-result"><div class="roulette-wheel" id="roulette-wheel" aria-hidden="true">✦</div><div><p id="roulette-status" role="status" aria-live="polite">Escolha uma roleta para começar.</p><a id="roulette-open" class="roulette-open" target="_blank" rel="noopener noreferrer" hidden>Abrir link ↗</a></div></div><p class="roulette-disclaimer">Links de terceiros podem estar indisponíveis. A classificação de unblockers é uma seleção não verificada.</p></section>
-<section class="collection" id="colecao"><div class="section-heading"><div><p class="eyebrow"><span>✦</span> ENCONTRE SEU FAVORITO</p><h2>Explore a coleção <span>✿</span></h2><p>Tem um pouquinho de tudo por aqui.</p></div><div class="count" id="total">♡ preparando a coleção</div></div><div class="toolbar"><div class="filters" role="group" aria-label="Filtrar por categoria" id="filters"></div><div class="search" id="search-box"><button class="search-toggle" id="search-toggle" type="button" aria-label="Abrir busca" aria-expanded="false" aria-controls="search">⌕</button><input id="search" type="search" placeholder="Buscar um link..." aria-label="Buscar um link" hidden></div></div><p id="favorite-status" class="favorite-status" role="status"></p><p class="results" id="results" aria-live="polite"></p><div class="grid" id="grid"></div><p class="empty" id="empty" hidden>Nenhum link encontrado. Tente outra busca ♡</p></section>
+<section class="collection" id="colecao"><div class="section-heading"><div><p class="eyebrow"><span>✦</span> ENCONTRE SEU FAVORITO</p><h2>Explore a coleção <span>✿</span></h2><p>Tem um pouquinho de tudo por aqui.</p></div><div class="count" id="total">♡ preparando a coleção</div></div><div class="toolbar"><div class="filters" role="group" aria-label="Filtrar por categoria" id="filters"></div><div class="search" id="search-box"><button class="search-toggle" id="search-toggle" type="button" aria-label="Abrir busca" aria-expanded="false" aria-controls="search">⌕</button><input id="search" type="search" placeholder="Buscar um link..." aria-label="Buscar um link" hidden><div class="search-actions" id="search-actions" hidden><button id="search-copy" type="button" aria-label="Copiar resultados da busca" title="Copiar resultados da busca" disabled>Copiar</button><button id="search-download" type="button" aria-label="Baixar resultados da busca" title="Baixar resultados da busca" disabled>Baixar</button></div></div></div><p id="search-export-status" class="search-export-status" role="status" aria-live="polite"></p><p id="favorite-status" class="favorite-status" role="status"></p><p class="results" id="results" aria-live="polite"></p><div class="grid" id="grid"></div><p class="empty" id="empty" hidden>Nenhum link encontrado. Tente outra busca ♡</p></section>
 <aside class="notice"><span class="notice-icon">♡</span><div><strong>Um lembrete carinhoso</strong><p>Os links levam a sites de terceiros e podem mudar ou deixar de funcionar. Tenha cuidado ao acessar e não compartilhe informações pessoais.</p></div></aside><section class="source-section export-all-section" aria-labelledby="export-all-title"><h2 id="export-all-title">Todos os links por coleção</h2><p>Copie ou baixe os links disponíveis de todas as coleções, organizados por nome. Filtros e busca não alteram esta lista.</p><div class="source-actions"><button type="button" id="export-all-copy">Copiar todos os links</button><button type="button" id="export-all-download">Baixar todos os links (.txt)</button></div><p id="export-all-status" role="status" aria-live="polite"></p></section><section class="source-section" aria-labelledby="source-title"><h2 id="source-title">Código HTML completo</h2><p>Copie o catálogo original em um único HTML, sem a página de disfarce.</p><details id="source-details"><summary>Mostrar código HTML completo</summary><p>Se não conseguir copiar pelo botão, selecione a caixa e pressione Ctrl+C.</p><div class="source-actions"><button type="button" id="source-copy" disabled>Copiar HTML completo</button><button type="button" id="source-select" disabled>Selecionar código</button></div><p id="source-status" role="status">Abra esta seção para carregar o código.</p><label for="source-code">Código HTML completo</label><textarea id="source-code" readonly spellcheck="false" placeholder="O código aparecerá aqui."></textarea></details></section></main><footer><span>✿ &nbsp; links for me</span><span class="retro-badge">✦ feito com carinho ✦</span><p>Uma coleção feita com carinho. Alguns links têm créditos ao ByePassHub no GitHub. ♡</p><a href="./" data-scroll="top">Voltar ao topo ↑</a></footer></div><script>
 // Adicione endereços (um por linha) aos grupos abaixo. Links sem protocolo usam HTTPS.
 const LINK_GROUPS = [
@@ -416,48 +421,8 @@ s3.amazonaws.com/kitestudy/index.html
 kitestudy.s3.amazonaws.com/index.html
 kite.trustpty.com
 kite.rublconxray.com`},
-{category:'Mais links',name:'DogeUB',links:`doge.zubex.net
-doge.zdertis.net
-doge.zarins.eu
-doge.yowie.me
-doge.xzolx.org
-dogeub.trustpty.com
-dogeub.rublconxray.com`},
-{category:'Mais links',name:'Flight Academy Pack',links:`galaxy.apexflightacademy.com
-imp-v2.apexflightacademy.com
-triple-t-hd.apexflightacademy.com
-tungtung.apexflightacademy.com
-zaka.apexflightacademy.com
-solara.apexflightacademy.com
-space.apexflightacademy.com
-study-hub.apexflightacademy.com
-truffled.apexflightacademy.com
-xylora.apexflightacademy.com
-astra.apexflightacademy.com
-aurora.apexflightacademy.com
-cheesy.apexflightacademy.com
-ink.apexflightacademy.com
-krypton.apexflightacademy.com
-ather.apexflightacademy.com
-j-m-w.apexflightacademy.com
-luna.apexflightacademy.com
-other.apexflightacademy.com
-re-vault.apexflightacademy.com
-celo-ai.apexflightacademy.com
-classroom-spot.apexflightacademy.com
-duck.apexflightacademy.com
-equinox.apexflightacademy.com
-seletine.apexflightacademy.com
-bull-33.apexflightacademy.com
-c00lkid.apexflightacademy.com
-mono-math.apexflightacademy.com
-nexus.apexflightacademy.com
-void.apexflightacademy.com
-desync.apexflightacademy.com
-edu-rocks.apexflightacademy.com
-flare.apexflightacademy.com
-interstellar.apexflightacademy.com
-reds.apexflightacademy.com`},
+
+
 {category:'Mais links',name:'C00lKid',links:`https://c00lkid.ansoft.cl/
 https://c00lkid.armeniaincentives.com/
 https://c00lkid.majoitus.ee/
@@ -472,25 +437,9 @@ https://c00lkidtechh.eglobaltravelmedia.asia/
 https://c00lkid.belyfit.cl/
 https://c00lkid.sunil7.com.np/
 https://c00lkid.eglobaltravelmedia.asia/`},
-{category:'Mais links',name:'Glim',links:`sz1n.s3.amazonaws.com/index.html
-s3.amazonaws.com/axk4/index.html
-http://deskloft.s3.us-east-1.amazonaws.com/index.html
-http://deskloft.s3.amazonaws.com/index.html
-http://s3.amazonaws.com/deskloft/index.html`},
-{category:'Mais links',name:'Interstellar',links:`interstellar.zubex.net
-interstellar.zarins.eu
-interstellar.xzolx.org
-zzqf.z19.web.core.windows.net
-gnd9.z13.web.core.windows.net
-interstellar.trustpty.com
-interstellar.rublconxray.com`},
-{category:'Mais links',name:'Velara',links:`uva.jashish.com.np
-yigim.jashish.com.np
-uavar.jashish.com.np
-agj.jashish.com.np
-xwxh.jashish.com.np
-sci.beamschoolsofeducation.cfd/
-aag.beamschoolsofeducation.cfd/`},
+
+
+
 {category:'Mais links',name:'Utopia',links:`utopia.zubex.net
 space.xzolx.org
 utopia.trustpty.com
@@ -899,12 +848,7 @@ s3.amazonaws.com/brightdesk/index.html
 brightdesk.s3.us-east-1.amazonaws.com/index.html
 s3.amazonaws.com/vellas/index.html
 s3.us-east-1.amazonaws.com/vellas/index.html`,
-  Glim: `s3.amazonaws.com/deskloft/index.html
-s3.us-east-1.amazonaws.com/deskloft/index.html
-s3-external-1.amazonaws.com/deskloft/index.html
-sz1n.s3.amazonaws.com/index.html
-s3.amazonaws.com/axk4/index.html
-deskloft.s3.amazonaws.com/index.html`,
+
   Onyx: `s3.amazonaws.com/onyxstudy/index.html
 onyxstudy.s3.amazonaws.com/index.html
 s3.us-east-1.amazonaws.com/onyxstudy/index.html
@@ -930,8 +874,7 @@ vbzatuq.s3.amazonaws.com/index.html
 d12whv3rc86mrm.cloudfront.net
 tungtung.beauty
 tungtung.top`,
-  Interstellar: `zzqf.z19.web.core.windows.net/
-gnd9.z13.web.core.windows.net/`,
+
   Solara: `quizharbor.s3.amazonaws.com/index.svg
 s3.amazonaws.com/quizharbor/index.svg`,
   Rammerhead: `rammer.nana.englishrealm.ca/
@@ -1246,14 +1189,8 @@ kite.magmaproject.net
 us-lax-4.linodeobjects.com/quizdesk/index.html
 us-lax-4.linodeobjects.com/lessonhub/index.html
 us-lax-4.linodeobjects.com/studyloft/index.html`],
-  ['Mais links', 'Interstellar', `cedarloft.us-lax-4.linodeobjects.com/index.html
-oakprep.us-lax-4.linodeobjects.com/index.html
-interstellar.magmaproject.net`],
-  ['Mais links', 'DogeUB', `learnhive.us-lax-4.linodeobjects.com/index.html
-us-lax-4.linodeobjects.com/studygate/index.html
-us-lax-4.linodeobjects.com/learnhive/index.html
-dogeub.magmaproject.net
-studygate.us-lax-4.linodeobjects.com/index.html`],
+
+
   ['Mais links', 'Achroma', `aokjezxu6bq.map.azionedge.net
 2rimjouwuyw.map.azionedge.net
 d1yd3j8ypn4f12.cloudfront.net
@@ -1276,9 +1213,7 @@ dpmfro18vgvab.cloudfront.net`],
   ['Estudos', 'StudyHub', `dzbjxct0c9fxq.cloudfront.net/
 brightdesk.s3.amazonaws.com/index.html
 studyhub.magmaproject.net`],
-  ['Mais links', 'Glim', `s3.amazonaws.com/deskloft/index.html
-s3.us-east-1.amazonaws.com/deskloft/index.html
-s3-external-1.amazonaws.com/deskloft/index.html`],
+
   ['Mais links', 'Onyx', `s3.amazonaws.com/onyxstudy/index.html
 onyxstudy.s3.amazonaws.com/index.html
 s3.us-east-1.amazonaws.com/onyxstudy/index.html
@@ -2012,7 +1947,7 @@ https://apresources.storage.googleapis.com/study.html
 https://apushistory.storage.googleapis.com/study.html
 https://atlantak12.storage.googleapis.com/study.html`],
   ["Mais links", "Desync", `https://desync.apexflightacademy.com/`],
-  ["Mais links", "Interstellar", `https://interstellar.apexflightacademy.com/`],
+
   ["Mais links", "Zodiac", `https://zodiac.nothingbox.net/`],
   ["Mais links", "Cherri", `https://objectstorage.us-sanjose-1.oraclecloud.com/n/axjcou67ax5a/b/ilovecherri/o/index.svg
 https://cdn.jsdelivr.net/gh/username9927282/cherrisvg@main/index.svg?1
@@ -2377,6 +2312,60 @@ for (const [cat, name, date, url] of FERN_CHERRI_POSTS) {
   if (!previous || date < previous) LINK_DATES.set(address, date);
 }
 
+// Artigo SK Tech de 23/11/2026: somente páginas cuja interface carregou na verificação.
+// A data é de publicação da lista, não de criação dos endereços.
+const SKTECH_BATCHES = [
+ ['Estudos','Tung Tung',`https://raphaell.b-cdn.net/
+https://studypractice.b-cdn.net/
+https://goattungers.b-cdn.net/
+https://maxii.b-cdn.net/
+https://thinkbaby.b-cdn.net/
+https://study016a069a.s3.amazonaws.com/index.html
+https://study016a069a.s3.us-east-1.amazonaws.com/index.html
+https://study016a069a.s3-external-1.amazonaws.com/index.html
+https://study016a069a.s3.dualstack.us-east-1.amazonaws.com/index.html
+https://s3.amazonaws.com/study016a069a/index.html
+https://s3.us-east-1.amazonaws.com/study016a069a/index.html
+https://s3-external-1.amazonaws.com/study016a069a/index.html
+https://s3.dualstack.us-east-1.amazonaws.com/study016a069a/index.html
+https://tungtung.portcityit.org/`],
+ ['Mais links','Strawberri',`https://quizpractice.b-cdn.net/
+https://learnspace9.b-cdn.net/
+https://homeworkpad.b-cdn.net/
+https://stroberi.portcityit.org/`],
+ ['Mais links','Fern',`https://ferndc.s3.amazonaws.com/index.html`],
+ ['Mais links','TGLSC V5',`https://wowowowowwo.fifetli.blog/`],
+ ['Jogos','GN-Math',`https://science-study.s3.us-east-2.amazonaws.com/index.html`],
+
+ ['Filmes e séries','Cinera',`https://cinera.portcityit.org/`],
+ ['Mais links','Rook',`https://rook.portcityit.org/`],
+
+ ['Mais links','Flver',`https://flver.portcityit.org/`],
+ ['Estudos','Aurora',`https://auro.portcityit.org/`],
+ ['Mais links','SolaraOS',`https://solara.portcityit.org/`],
+ ['Filmes e séries','Triple T HD',`https://triplethd.portcityit.org/`],
+ ['Mais links','Space',`https://space.portcityit.org/`],
+ ['Mais links','Utopia',`https://utopia.portcityit.org/`],
+ ['Mais links','Boba',`https://boba.portcityit.org/`],
+ ['Mais links','Onyx',`https://onyx.portcityit.org/`],
+ ['Mais links','Kite',`https://kite.portcityit.org/`],
+ ['Mais links','Sumi',`https://sumi.portcityit.org/`]
+];
+for (const [category, name, lines] of SKTECH_BATCHES) {
+  let group = LINK_GROUPS.find(item => item.category === category && item.name === name);
+  if (!group) { group = { category, name, links: '' }; LINK_GROUPS.push(group); }
+  group.recent = true;
+  const normalize = value => value.replace(/^https?:\/\//i, '').replace(/\/$/, '');
+  const known = new Map(group.links.split('\n').filter(Boolean).map(value => [normalize(value), /^https?:\/\//i.test(value) ? value : `https://${value}`]));
+  for (const url of lines.split('\n')) {
+    const key = normalize(url), existing = known.get(key);
+    const address = existing || url;
+    if (!existing) { group.links += `${group.links ? '\n' : ''}${url}`; known.set(key, url); }
+    const previous = LINK_DATES.get(address);
+    if (!previous || '2026-11-23' < previous) LINK_DATES.set(address, '2026-11-23');
+  }
+}
+
 // ProxyFox: um CDN por versão, na ordem fornecida, sem parâmetros de consulta.
 const PROXYFOX_CDNS = [
   'https://cdn.jsdelivr.net/gh/CaptainCSS/proxyfox-mxyxt@main/v{N}/proxyfox.svg',
@@ -2589,9 +2578,7 @@ https://fklarpers.s3.dualstack.us-east-1.amazonaws.com/index.html
 https://s3.dualstack.us-east-1.amazonaws.com/fklarpers/index.html`],
   ['Mais links', 'Sumi', '2026-12-01', `https://quillstudy.s3.amazonaws.com/index.html
 https://s3.amazonaws.com/quillstudy/index.html`],
-  ['Mais links', 'Interstellar', '2026-12-01', `https://oakprep.us-lax-4.linodeobjects.com/index.html
-https://cedarloft.us-lax-4.linodeobjects.com/index.html`]
-];
+  ];
 {
   const key = url => url.replace(/^https?:\/\//i, '').replace(/\/$/, '');
   for (const [category, name, date, lines] of SK_TECH_NOV_DEC) {
@@ -2660,11 +2647,11 @@ const RECEIVED_LINODE_BATCH = [
 ['Mais links','Flver',`http://flver.customiseta.com.br http://flver.nutra-it.co.kr http://flver.spboootransauto.ru http://flver.montanalibre.cl http://flver.vdthe.com`],
 ['Mais links','Rook',`http://rookquiz.us-lax-4.linodeobjects.com/index.svg http://rookpage.us-lax-4.linodeobjects.com/index.svg http://rook.customiseta.com.br`],
 ['Mais links','Kite',`http://learnpad.us-lax-4.linodeobjects.com/index.html http://notegrid.us-lax-4.linodeobjects.com/index.html http://kite.customiseta.com.br`],
-['Mais links','Interstellar',`http://elmloft.us-lax-4.linodeobjects.com/index.html http://cedardesk.us-lax-4.linodeobjects.com/index.html http://interstellar.customiseta.com.br`],
-['Mais links','DogeUB',`http://notehub.us-lax-4.linodeobjects.com/index.html http://classgrid.us-lax-4.linodeobjects.com/index.html http://dogeub.customiseta.com.br`],
+
+
 ['Estudos','Tung Tung',`http://thinkbaby6.us-lax-4.linodeobjects.com/index.html http://thinkbaby7.us-lax-4.linodeobjects.com/index.html http://tung.customiseta.com.br`],
 ['Mais links','Sumi',`http://quillstudy.s3.amazonaws.com/index.html http://s3.amazonaws.com/quillstudy/index.html http://sumimath.s3.us-east-1.amazonaws.com/index.html http://sumimath.s3.amazonaws.com/index.html`],
-['Mais links','Glim',`http://s3.amazonaws.com/deskloft/index.html http://s3.us-east-1.amazonaws.com/deskloft/index.html`],
+
 ['Mais links','Onyx',`http://s3.amazonaws.com/onyxstudy/index.html http://onyxstudy.s3.amazonaws.com/index.html http://onyx.customiseta.com.br`],
 ['Mais links','Lunar',`http://s3.us-east-1.amazonaws.com/fernprep/index.html http://fernprep.s3.amazonaws.com/index.html http://lunar.customiseta.com.br`],
 ['Mais links','SolaraOS',`http://s3.amazonaws.com/quizharbor/index.svg http://s3.us-east-1.amazonaws.com/quizharbor/index.svg http://solara.customiseta.com.br`],
@@ -2698,16 +2685,8 @@ https://learnpad.us-lax-4.linodeobjects.com/index.html
 https://studynook.us-lax-4.linodeobjects.com/index.html
 https://notegrid.us-lax-4.linodeobjects.com/index.html
 https://lessondesk.us-lax-4.linodeobjects.com/index.html`],
-  ['Mais links', 'Interstellar', `https://pineloft.us-lax-4.linodeobjects.com/index.html
-https://ashprep.us-lax-4.linodeobjects.com/index.html
-https://willowstudy.us-lax-4.linodeobjects.com/index.html
-https://elmloft.us-lax-4.linodeobjects.com/index.html
-https://cedardesk.us-lax-4.linodeobjects.com/index.html`],
-  ['Mais links', 'DogeUB', `https://studybase.us-lax-4.linodeobjects.com/index.html
-https://learngate.us-lax-4.linodeobjects.com/index.html
-https://notehub.us-lax-4.linodeobjects.com/index.html
-https://classgrid.us-lax-4.linodeobjects.com/index.html
-https://studywell.us-lax-4.linodeobjects.com/index.html`],
+
+
   ['Estudos', 'Tung Tung', `https://thinkbaby4.us-lax-4.linodeobjects.com/index.html
 https://thinkbaby5.us-lax-4.linodeobjects.com/index.html
 https://thinkbaby6.us-lax-4.linodeobjects.com/index.html
@@ -2824,11 +2803,7 @@ https://fernclass.s3.amazonaws.com/index.html
 https://starkclass.s3.amazonaws.com/index.html
 https://himmelclass.s3.amazonaws.com/index.html
 https://eisenclass.s3.amazonaws.com/index.html`],
-['Mais links', 'DogeUB', `https://sambestdogeublinkdropper.corasgroup.com/
-https://dogeubv6soon.cravat-club.com/
-https://whosexcitedforv6.geo-sistemas.com.ar/
-https://securlydogeub1234.hospitalmay.com/
-https://securlydogeub.philflex.com/`],
+
 ['Jogos', 'Duck Math', `https://duckmath.org/
 https://breezy-canyon-9e8r.view.miinideck.com/duckmath-F3v1QuQ4VqaxL8HCtygVZ7dzKBVQ3134`],
 ['Estudos', 'Maths Genie', `https://mathsgenie.co.uk/
@@ -2876,12 +2851,8 @@ https://radar9.b-cdn.net/`]
   }
 }
 
-// Endereços adicionais recebidos para Interstellar e Flver.
-const INTERSTELLAR_FLVER_RECEIVED = [
-  ['Interstellar', `http://is5y.z13.web.core.windows.net/
-http://isf78r.z13.web.core.windows.net/
-http://iscka2.z13.web.core.windows.net/
-http://is51jb9.z13.web.core.windows.net/`],
+// Endereços adicionais recebidos para Flver.
+const FLVER_RECEIVED = [
   ['Flver', `http://nurse.cliftsol.com
 http://entrance.epind.tk
 http://fare.mentzer.org
@@ -2892,7 +2863,7 @@ http://venta.transvent.cl`]
   const key = value => value.replace(/^https?:\/\//i, '').replace(/\/$/, '').toLowerCase();
   const known = new Map();
   for (const group of LINK_GROUPS) for (const url of group.links.split('\n').filter(Boolean)) if (!known.has(key(url))) known.set(key(url), group);
-  for (const [name, lines] of INTERSTELLAR_FLVER_RECEIVED) {
+  for (const [name, lines] of FLVER_RECEIVED) {
     const group = LINK_GROUPS.find(item => item.category === 'Mais links' && item.name === name);
     for (const url of lines.split('\n')) {
       const existing = known.get(key(url));
@@ -2905,14 +2876,14 @@ http://venta.transvent.cl`]
 // Lote recebido com três domínios para cada coleção; sem data de postagem confirmada.
 const TRIPLE_DOMAIN_RECEIVED = [
   ['Mais links','Voya','voya'], ['Filmes e séries','Cinera','cinera'],
-  ['Mais links','Flver','flvr'], ['Mais links','Interstellar','inter'],
+  ['Mais links','Flver','flvr'],
   ['Mais links','Rook','rook'], ['Estudos','Aurora','auro'],
   ['Mais links','Utopia','utopia'], ['Estudos','Solara','solara'],
   ['Filmes e séries','Triple T HD','ttt'], ['Mais links','Space','space'],
   ['Mais links','Lunar','lunr'], ['Mais links','Onyx','onyx'],
   ['Mais links','Boba','boba'], ['Estudos','StudyHub','shub'],
   ['Estudos','Tung Tung','tt'], ['Mais links','Strawberri','strobeeri'],
-  ['Mais links','DogeUB','doge'], ['Mais links','Sumi','sumi'],
+  ['Mais links','Sumi','sumi'],
   ['Mais links','Qasar','qasar'], ['Mais links','Kite','kite']
 ];
 const CONCATENATED_RECEIVED = [
@@ -5788,7 +5759,6 @@ https://scholars.streetdirectory.sg/
 https://edu.lervs.ro/
 https://religiousscholars.centromariapolis.cl/
 https://cdn.bagatz.com/
-https://education.sesaech.gob.mx/
 https://teacher.offshoreprivacy.org/
 https://exam.gokartprix.se/
 https://sports.footballpoint.ro/
@@ -5902,6 +5872,21 @@ https://study.plumaroja.com.ar/`]
   }
 }
 
+// Destaque Xylora em Melhores, preservando a coleção original e cada URL exata.
+{
+  const source = LINK_GROUPS.find(group => group.category === 'Mais links' && group.name === 'Xylora');
+  const featured = LINK_GROUPS.find(group => group.category === 'Melhores' && group.name === 'Xylora');
+  if (source && featured) {
+    const known = new Set(featured.links.split('\n').filter(Boolean));
+    for (const url of source.links.split('\n').filter(Boolean)) {
+      if (!known.has(url)) {
+        featured.links += `${featured.links ? '\n' : ''}${url}`;
+        known.add(url);
+      }
+    }
+  }
+}
+
 </script>
 <script>
 // Endereços completos fornecidos no lote de novembro/dezembro. Não infere data de publicação.
@@ -5912,18 +5897,6 @@ const NOV_DEC_CHAT_LINKS = [
     "urls": [
       "https://unpkg.com/unblocking@1.0.4/index.html?#/search",
       "https://s3.amazonaws.com/cleverlearning/study"
-    ]
-  },
-  {
-    "category": "Mais links",
-    "name": "DogeUB",
-    "urls": [
-      "https://studygate.us-lax-4.linodeobjects.com/index.html",
-      "https://us-lax-4.linodeobjects.com/studygate/index.html",
-      "https://learnhive.us-lax-4.linodeobjects.com/index.html",
-      "https://us-lax-4.linodeobjects.com/learnhive/index.html",
-      "https://doge.ssurpropiedades.cl",
-      "https://doge.w9rix.com"
     ]
   },
   {
@@ -6680,8 +6653,8 @@ const UNBLOCKER_COLLECTIONS = new Set([
   'Estudos|Solara', 'Estudos|Astra', 'Estudos|Opium', 'Estudos|Tung Tung',
   'Estudos|StudyHub', 'Estudos|Refract', 'Estudos|Astral',
   'Mais links|Space', 'Mais links|Lunar', 'Mais links|Rook', 'Mais links|N7x',
-  'Mais links|Kite', 'Mais links|DogeUB', 'Mais links|C00lKid', 'Mais links|Glim',
-  'Mais links|Interstellar', 'Mais links|Velara', 'Mais links|Utopia',
+  'Mais links|Kite', 'Mais links|C00lKid',
+  'Mais links|Utopia',
   'Mais links|Xylora', 'Mais links|Cherri', 'Mais links|Stroberri',
   'Mais links|Galaxy', 'Mais links|Flver', 'Mais links|Selenite',
   'Mais links|Aether', 'Mais links|Voya', 'Mais links|Nebulo', 'Mais links|Fern',
@@ -6705,6 +6678,12 @@ document.querySelector('#links-site').dataset.theme = 'minimal';
 const grid = document.querySelector('#grid');
 const filters = document.querySelector('#filters');
 const search = document.querySelector('#search');
+const searchBox = document.querySelector('#search-box');
+const searchToggle = document.querySelector('#search-toggle');
+const searchActions = document.querySelector('#search-actions');
+const searchCopy = document.querySelector('#search-copy');
+const searchDownload = document.querySelector('#search-download');
+const searchExportStatus = document.querySelector('#search-export-status');
 // Endereços relatados como indisponíveis e que não carregaram nesta checagem.
 // Ocultação reversível: falhas de rede ou HTTP podem ser temporárias.
 const temporarilyUnavailable = new Set([
@@ -6766,6 +6745,46 @@ async function copyLinks(text, successMessage, status) {
     status.textContent = 'Não foi possível copiar. Verifique a permissão de acesso à área de transferência do navegador.';
   }
 }
+let matchedCollections = [];
+function serializeMatchedCollections() {
+  if (!matchedCollections.length) return '';
+  return matchedCollections.map(({name, urls}) => `${name}\n\n${httpsLinks(urls.join('\n'))}`).join('\n\n') + '\n';
+}
+function updateSearchActions() {
+  const available = Boolean(search.value.trim() && matchedCollections.length);
+  if (searchCopy) searchCopy.disabled = !available;
+  if (searchDownload) searchDownload.disabled = !available;
+  if (searchActions) searchActions.hidden = !searchToggle || searchToggle.getAttribute('aria-expanded') !== 'true';
+}
+if (searchCopy) searchCopy.addEventListener('click', async () => {
+  const text = serializeMatchedCollections();
+  if (!text) return;
+  try {
+    if (!navigator.clipboard || !navigator.clipboard.writeText) throw new Error('Área de transferência indisponível');
+    await navigator.clipboard.writeText(text);
+    if (searchExportStatus) searchExportStatus.textContent = 'Resultados da busca copiados.';
+  } catch (_) {
+    if (searchExportStatus) searchExportStatus.textContent = 'Não foi possível copiar. Verifique a permissão de acesso à área de transferência do navegador.';
+  }
+});
+if (searchDownload) searchDownload.addEventListener('click', () => {
+  const text = serializeMatchedCollections();
+  if (!text) return;
+  let objectUrl;
+  try {
+    const file = new Blob([text], {type: 'text/plain;charset=utf-8'});
+    objectUrl = URL.createObjectURL(file);
+    const anchor = document.createElement('a');
+    const slug = search.value.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 48) || 'resultados';
+    anchor.href = objectUrl; anchor.download = `links-${slug}.txt`;
+    document.body.append(anchor); anchor.click(); anchor.remove();
+    setTimeout(() => URL.revokeObjectURL(objectUrl), 1000);
+    if (searchExportStatus) searchExportStatus.textContent = 'Arquivo de resultados preparado para download.';
+  } catch (_) {
+    if (objectUrl) URL.revokeObjectURL(objectUrl);
+    if (searchExportStatus) searchExportStatus.textContent = 'Não foi possível criar o arquivo neste navegador.';
+  }
+});
 // O observer mede proximidade da viewport; o navegador decide o culling CSS.
 const overscanPixels = Number.isFinite(window.CULLING_OVERSCAN_PX) ? Math.max(0, window.CULLING_OVERSCAN_PX) : 200;
 const cullingCounter = document.createElement('p');
@@ -6797,6 +6816,8 @@ function render() {
   const query = search.value.trim().toLocaleLowerCase('pt-BR');
   const openGroups = new Set([...grid.querySelectorAll('.card')].filter(card => card.querySelector('details').open).map(card => card.dataset.group));
   grid.replaceChildren();
+  matchedCollections = [];
+  if (searchExportStatus) searchExportStatus.textContent = '';
   let count = 0;
   for (const group of groups) {
     if (category === 'Novos' && group.recent !== true) continue;
@@ -6808,6 +6829,7 @@ function render() {
     const eligible = category === 'Antigos' ? group.urls.filter(url => isOldLink(url)) : category === 'amazonaws.com' ? group.urls.filter(url => url.toLowerCase().includes('amazonaws.com')) : group.urls;
     const matching = eligible.filter(url => (category !== 'Favoritos' || favorites.has(url)) && (!query || `${group.name} ${group.category} ${url}`.toLocaleLowerCase('pt-BR').includes(query)));
     if (!matching.length) continue;
+    matchedCollections.push({name: group.name, urls: matching});
     count++;
     const card = document.createElement('article'); card.className = 'card'; card.dataset.group = JSON.stringify([group.category, group.name]);
     const head = document.createElement('div'); head.className = 'card-head';
@@ -6918,6 +6940,7 @@ function render() {
   document.querySelector('#empty').textContent = category === 'Favoritos' && !query ? 'Você ainda não favoritou nenhum link. ♡' : category === 'IA' && !query ? 'Nenhuma coleção com IA confirmada por enquanto. ♡' : category === 'Antigos' && !query ? 'Ainda não há links antigos com data confirmada.' : 'Nenhum link encontrado. Tente outra busca ♡';
   document.querySelector('#empty').hidden = count !== 0;
   observeCards();
+  updateSearchActions();
 }
 search.addEventListener('input', render); render();
 
@@ -6956,14 +6979,13 @@ document.addEventListener('click', event => {
 });
 
 // A busca pode ser aberta também pelo teclado; permanece aberta enquanto houver texto.
-const searchBox = document.querySelector('#search-box');
-const searchToggle = document.querySelector('#search-toggle');
 let searchCloseTimer;
 searchToggle.addEventListener('click', () => {
   const open = searchToggle.getAttribute('aria-expanded') !== 'true';
   clearTimeout(searchCloseTimer);
   searchToggle.setAttribute('aria-expanded', String(open));
   searchToggle.setAttribute('aria-label', open ? 'Fechar busca' : 'Abrir busca');
+  updateSearchActions();
   if (open) {
     search.hidden = false;
     requestAnimationFrame(() => { if (searchToggle.getAttribute('aria-expanded') === 'true') { searchBox.classList.add('is-open'); search.focus(); } });
@@ -7114,7 +7136,10 @@ rouletteButtons[1].addEventListener('click', () => drawLink('unblocker'));
     'Todos': ['All', 'Todos'], 'Favoritos': ['Favorites', 'Favoritos'], 'Antigos': ['Old', 'Antiguos'],
     'Mais links': ['More links', 'Más enlaces'], 'Melhores': ['Best', 'Mejores'], 'Filmes e séries': ['Movies and series', 'Películas y series'],
     'Baixar links (.txt)': ['Download links (.txt)', 'Descargar enlaces (.txt)'],
-    'Copiar': ['Copy', 'Copiar'], 'Copiar todos os links': ['Copy all links', 'Copiar todos los enlaces'],
+    'Copiar': ['Copy', 'Copiar'], 'Baixar': ['Download', 'Descargar'],
+    'Copiar resultados da busca': ['Copy search results', 'Copiar resultados de búsqueda'],
+    'Baixar resultados da busca': ['Download search results', 'Descargar resultados de búsqueda'],
+    'Copiar todos os links': ['Copy all links', 'Copiar todos los enlaces'],
     'Copiar todos os links antigos': ['Copy all old links', 'Copiar todos los enlaces antiguos'],
     'Link copiado.': ['Link copied.', 'Enlace copiado.'], 'Abrir em about:blank': ['Open in about:blank', 'Abrir en about:blank'],
     '♪ Som: desligado': ['♪ Sound: off', '♪ Sonido: apagado'], '♪ Som: ligado': ['♪ Sound: on', '♪ Sonido: encendido'],
@@ -7238,6 +7263,8 @@ rouletteButtons[1].addEventListener('click', () => drawLink('unblocker'));
     'Copie ou baixe os links disponíveis de todas as coleções, organizados por nome. Filtros e busca não alteram esta lista.': ['Copy or download the available links from every collection, organized by name. Filters and search do not change this list.', 'Copia o descarga los enlaces disponibles de todas las colecciones, organizados por nombre. Los filtros y la búsqueda no cambian esta lista.'],
     'Baixar todos os links (.txt)': ['Download all links (.txt)', 'Descargar todos los enlaces (.txt)'],
     'Todos os links foram copiados.': ['All links copied.', 'Todos los enlaces se copiaron.'],
+    'Resultados da busca copiados.': ['Search results copied.', 'Resultados de búsqueda copiados.'],
+    'Arquivo de resultados preparado para download.': ['Search results file is ready to download.', 'El archivo de resultados está listo para descargar.'],
     'Não foi possível copiar. Verifique a permissão de acesso à área de transferência do navegador.': ['Could not copy. Check your browser clipboard permissions.', 'No se pudo copiar. Comprueba los permisos del portapapeles del navegador.'],
     'O arquivo com todos os links foi preparado.': ['The file with all links is ready.', 'El archivo con todos los enlaces está listo.'],
     'Não foi possível criar o arquivo neste navegador.': ['Could not create the file in this browser.', 'No se pudo crear el archivo en este navegador.'],
@@ -7314,7 +7341,7 @@ rouletteButtons[1].addEventListener('click', () => drawLink('unblocker'));
   const attributeOriginals = new WeakMap();
   function updateAttributes(node) {
     let originals = attributeOriginals.get(node) || {};
-    for (const name of ['placeholder', 'aria-label']) {
+    for (const name of ['placeholder', 'aria-label', 'title']) {
       if (!node.hasAttribute(name)) continue;
       const current = node.getAttribute(name);
       let saved = originals[name];

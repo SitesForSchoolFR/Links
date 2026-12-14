@@ -1,6 +1,12 @@
 const grid = document.querySelector('#grid');
 const filters = document.querySelector('#filters');
 const search = document.querySelector('#search');
+const searchBox = document.querySelector('#search-box');
+const searchToggle = document.querySelector('#search-toggle');
+const searchActions = document.querySelector('#search-actions');
+const searchCopy = document.querySelector('#search-copy');
+const searchDownload = document.querySelector('#search-download');
+const searchExportStatus = document.querySelector('#search-export-status');
 // Endereços relatados como indisponíveis e que não carregaram nesta checagem.
 // Ocultação reversível: falhas de rede ou HTTP podem ser temporárias.
 const temporarilyUnavailable = new Set([
@@ -62,6 +68,46 @@ async function copyLinks(text, successMessage, status) {
     status.textContent = 'Não foi possível copiar. Verifique a permissão de acesso à área de transferência do navegador.';
   }
 }
+let matchedCollections = [];
+function serializeMatchedCollections() {
+  if (!matchedCollections.length) return '';
+  return matchedCollections.map(({name, urls}) => `${name}\n\n${httpsLinks(urls.join('\n'))}`).join('\n\n') + '\n';
+}
+function updateSearchActions() {
+  const available = Boolean(search.value.trim() && matchedCollections.length);
+  if (searchCopy) searchCopy.disabled = !available;
+  if (searchDownload) searchDownload.disabled = !available;
+  if (searchActions) searchActions.hidden = !searchToggle || searchToggle.getAttribute('aria-expanded') !== 'true';
+}
+if (searchCopy) searchCopy.addEventListener('click', async () => {
+  const text = serializeMatchedCollections();
+  if (!text) return;
+  try {
+    if (!navigator.clipboard || !navigator.clipboard.writeText) throw new Error('Área de transferência indisponível');
+    await navigator.clipboard.writeText(text);
+    if (searchExportStatus) searchExportStatus.textContent = 'Resultados da busca copiados.';
+  } catch (_) {
+    if (searchExportStatus) searchExportStatus.textContent = 'Não foi possível copiar. Verifique a permissão de acesso à área de transferência do navegador.';
+  }
+});
+if (searchDownload) searchDownload.addEventListener('click', () => {
+  const text = serializeMatchedCollections();
+  if (!text) return;
+  let objectUrl;
+  try {
+    const file = new Blob([text], {type: 'text/plain;charset=utf-8'});
+    objectUrl = URL.createObjectURL(file);
+    const anchor = document.createElement('a');
+    const slug = search.value.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 48) || 'resultados';
+    anchor.href = objectUrl; anchor.download = `links-${slug}.txt`;
+    document.body.append(anchor); anchor.click(); anchor.remove();
+    setTimeout(() => URL.revokeObjectURL(objectUrl), 1000);
+    if (searchExportStatus) searchExportStatus.textContent = 'Arquivo de resultados preparado para download.';
+  } catch (_) {
+    if (objectUrl) URL.revokeObjectURL(objectUrl);
+    if (searchExportStatus) searchExportStatus.textContent = 'Não foi possível criar o arquivo neste navegador.';
+  }
+});
 // O observer mede proximidade da viewport; o navegador decide o culling CSS.
 const overscanPixels = Number.isFinite(window.CULLING_OVERSCAN_PX) ? Math.max(0, window.CULLING_OVERSCAN_PX) : 200;
 const cullingCounter = document.createElement('p');
@@ -93,6 +139,8 @@ function render() {
   const query = search.value.trim().toLocaleLowerCase('pt-BR');
   const openGroups = new Set([...grid.querySelectorAll('.card')].filter(card => card.querySelector('details').open).map(card => card.dataset.group));
   grid.replaceChildren();
+  matchedCollections = [];
+  if (searchExportStatus) searchExportStatus.textContent = '';
   let count = 0;
   for (const group of groups) {
     if (category === 'Novos' && group.recent !== true) continue;
@@ -104,6 +152,7 @@ function render() {
     const eligible = category === 'Antigos' ? group.urls.filter(url => isOldLink(url)) : category === 'amazonaws.com' ? group.urls.filter(url => url.toLowerCase().includes('amazonaws.com')) : group.urls;
     const matching = eligible.filter(url => (category !== 'Favoritos' || favorites.has(url)) && (!query || `${group.name} ${group.category} ${url}`.toLocaleLowerCase('pt-BR').includes(query)));
     if (!matching.length) continue;
+    matchedCollections.push({name: group.name, urls: matching});
     count++;
     const card = document.createElement('article'); card.className = 'card'; card.dataset.group = JSON.stringify([group.category, group.name]);
     const head = document.createElement('div'); head.className = 'card-head';
@@ -214,6 +263,7 @@ function render() {
   document.querySelector('#empty').textContent = category === 'Favoritos' && !query ? 'Você ainda não favoritou nenhum link. ♡' : category === 'IA' && !query ? 'Nenhuma coleção com IA confirmada por enquanto. ♡' : category === 'Antigos' && !query ? 'Ainda não há links antigos com data confirmada.' : 'Nenhum link encontrado. Tente outra busca ♡';
   document.querySelector('#empty').hidden = count !== 0;
   observeCards();
+  updateSearchActions();
 }
 search.addEventListener('input', render); render();
 
@@ -252,14 +302,13 @@ document.addEventListener('click', event => {
 });
 
 // A busca pode ser aberta também pelo teclado; permanece aberta enquanto houver texto.
-const searchBox = document.querySelector('#search-box');
-const searchToggle = document.querySelector('#search-toggle');
 let searchCloseTimer;
 searchToggle.addEventListener('click', () => {
   const open = searchToggle.getAttribute('aria-expanded') !== 'true';
   clearTimeout(searchCloseTimer);
   searchToggle.setAttribute('aria-expanded', String(open));
   searchToggle.setAttribute('aria-label', open ? 'Fechar busca' : 'Abrir busca');
+  updateSearchActions();
   if (open) {
     search.hidden = false;
     requestAnimationFrame(() => { if (searchToggle.getAttribute('aria-expanded') === 'true') { searchBox.classList.add('is-open'); search.focus(); } });

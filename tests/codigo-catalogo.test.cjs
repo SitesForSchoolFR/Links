@@ -14,6 +14,8 @@ test('HTML gerado apresenta catálogo original diretamente, sem disfarce', () =>
   assert.ok(d.querySelectorAll('.card').length>0);
   assert.ok(d.querySelector('#source-details'));
   assert.ok([...d.querySelectorAll('#filters button')].some(b=>b.dataset.category==='OS'));
+  assert.ok(d.querySelector('#search-copy'));
+  assert.ok(d.querySelector('#search-download'));
   assert.equal(errors.length,0,errors.map(e=>e.message).join('\n'));
   dom.window.close();
 });
@@ -53,5 +55,9 @@ test('HTML copiável também inicia em inglês e com All e New primeiro',()=>{
   const dom=new JSDOM(html,{url:'https://example.org/',runScripts:'dangerously',virtualConsole:vc,beforeParse(w){w.matchMedia=()=>({matches:true});w.localStorage.setItem('links-language','pt-BR');}});
   const d=dom.window.document;assert.equal(d.documentElement.lang,'en-US');
   assert.deepEqual([...d.querySelectorAll('#filters button')].slice(0,2).map(b=>b.textContent),['All','New']);
+  assert.equal(d.querySelector('#search-copy').textContent,'Copy');
+  assert.equal(d.querySelector('#search-download').textContent,'Download');
+  assert.equal(d.querySelector('#search-copy').getAttribute('aria-label'),'Copy search results');
+  assert.equal(d.querySelector('#search-download').getAttribute('title'),'Download search results');
   assert.equal(errors.length,0,errors.map(e=>e.message).join('\n'));dom.window.close();
 });

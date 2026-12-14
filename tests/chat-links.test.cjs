@@ -16,8 +16,9 @@ test('lote completo de novembro/dezembro é preservado e não cria duplicatas',(
  for(const [map,groups] of [[before,c.before],[after,c.after]])for(const g of groups)for(const url of g.links.split('\n').filter(Boolean)){
    const k=key(url);if(!map.has(k))map.set(k,[]);map.get(k).push({url,group:g.name,recent:g.recent});
  }
- assert.equal(c.batches.reduce((n,b)=>n+b.urls.length,0),549);
- assert.equal([...after.keys()].filter(k=>!before.has(k)).length,488);
+ assert.equal(c.batches.reduce((n,b)=>n+b.urls.length,0),543);
+ assert.equal([...after.keys()].filter(k=>!before.has(k)).length,486);
+ assert.equal(c.batches.some(batch=>batch.name==='DogeUB'),false);
  for(const batch of c.batches)for(const url of batch.urls){
    const k=key(url), entries=after.get(k);
    assert.ok(entries,`${batch.name}: ${url}`);

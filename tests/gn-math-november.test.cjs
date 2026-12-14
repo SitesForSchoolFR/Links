@@ -14,7 +14,7 @@ test('GN-Math preserva links, datas e evita duplicatas', () => {
   }
   const datesMap = new Map(dates);
   const urls = received.flatMap(([date, lines]) => lines.split('\n').map(url => [date,url]));
-  assert.equal(urls.length, 98);
+  assert.equal(urls.length, 97);
   for (const [date,url] of urls) {
     const entries = counts.get(key(url));
     assert.ok(entries && entries.length === 1, url);
