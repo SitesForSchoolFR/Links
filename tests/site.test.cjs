@@ -13,7 +13,7 @@ function site(initial = {}, setup = '') {
   const errors = [];
   const virtualConsole = new VirtualConsole();
   virtualConsole.on('jsdomError', error => errors.push(error.message));
-  const dom = new JSDOM(load('index.html'), { url: 'https://sitesforschoolfr.github.io/Links/?test=1#test', runScripts: 'outside-only', pretendToBeVisual: true, virtualConsole });
+  const dom = new JSDOM(load('index.html'), { url: 'https://sitesforschoolfr.github.io/planos/?test=1#test', runScripts: 'outside-only', pretendToBeVisual: true, virtualConsole });
   const { window } = dom;
   window.matchMedia = query => ({ matches: query === '(pointer: fine)' });
   window.scrollTo = () => {};
@@ -32,7 +32,7 @@ function submit(window, value) {
 test('estudos, quiz, notas, progresso e cronômetro', () => {
   const { dom, window: w, document: d, errors } = site();
   try {
-    assert.equal(w.location.href, 'https://sitesforschoolfr.github.io/Links/');
+    assert.equal(w.location.href, 'https://sitesforschoolfr.github.io/Planos/');
     assert.equal(d.querySelector('#study-home').hidden, false);
     assert.equal(d.querySelector('#links-site').hidden, true);
     assert.equal(d.querySelectorAll('#grade option').length, 12);
@@ -261,7 +261,7 @@ test('navega e apresenta avisos quando o armazenamento local está bloqueado', (
   const virtualConsole = new VirtualConsole();
   const errors = [];
   virtualConsole.on('jsdomError', error => errors.push(error.message));
-  const dom = new JSDOM(load('index.html'), { url: 'https://sitesforschoolfr.github.io/Links/', runScripts: 'outside-only', pretendToBeVisual: true, virtualConsole });
+  const dom = new JSDOM(load('index.html'), { url: 'https://sitesforschoolfr.github.io/Planos/', runScripts: 'outside-only', pretendToBeVisual: true, virtualConsole });
   const w = dom.window, d = w.document;
   try {
     w.matchMedia = () => ({ matches: false });
@@ -568,7 +568,9 @@ test('tema minimalista é permanente e não contém imagens da série', () => {
     assert.doesNotMatch(load('assets/minimal.css'), /mentalista/i);
     assert.match(load('assets/minimal.css'), /prefers-reduced-motion:no-preference/);
     assert.match(load('assets/minimal.css'), /color-scheme:dark/);
-    assert.match(load('assets/minimal.css'), /filter:grayscale\(1\) invert\(1\)/);
+    assert.match(load('assets/minimal.css'), /filter:none !important/);
+    assert.doesNotMatch(load('assets/minimal.css'), /filter\s*:[^;]*(?:invert|grayscale)/i);
+    assert.match(load('assets/minimal.css'), /#links-site :is\(\.top,\.hero,\.roulette,\.card/);
     assert.equal(d.querySelector('.cursor-pointer, .cursor-ring, .sparkle-particle'), null);
     assert.doesNotMatch(load('assets/style.css'), /cursor:\s*(?:none|url\()/);
   } finally { dom.window.close(); }
@@ -727,12 +729,12 @@ test('abre o site em about:blank e trata bloqueio de pop-up', () => {
     d.querySelector('#open-blank').click();
     const frame = popup.window.document.querySelector('iframe');
     assert.ok(frame);
-    assert.equal(frame.src, 'https://sitesforschoolfr.github.io/Links/');
+    assert.equal(frame.src, 'https://sitesforschoolfr.github.io/Planos/');
     assert.equal(frame.title, 'Links for me');
     assert.equal(popup.window.document.title, 'Links for me');
     assert.ok(d.querySelector('.brand-logo').getAttribute('src').endsWith('logo.svg'));
     assert.ok(d.querySelector('.study-brand-logo').getAttribute('src').endsWith('logo.svg'));
-    assert.equal(popup.window.document.querySelector('link[rel=icon]').href, 'https://sitesforschoolfr.github.io/Links/assets/logo.svg');
+    assert.equal(popup.window.document.querySelector('link[rel=icon]').href, 'https://sitesforschoolfr.github.io/Planos/assets/logo.svg');
   } finally { popup.window.close(); dom.window.close(); }
 });
 

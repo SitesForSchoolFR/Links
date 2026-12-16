@@ -2479,6 +2479,7 @@ for (const [category, name, lines] of RECEIVED_MIXED_LINKS) {
   let group = LINK_GROUPS.find(item => item.category === category && item.name === name);
   if (!group) { group = { category, name, links: '' }; LINK_GROUPS.push(group); }
   group.recent = true;
+  if (category === 'Mais links' && name === 'Lucide') group.aiConfirmed = true;
   const key = url => url.replace(/^https?:\/\//i, '').replace(/\/$/, '');
   const known = new Set(group.links.split('\n').filter(Boolean).map(key));
   for (const url of lines.split(/\s+/).filter(Boolean)) {
@@ -5933,12 +5934,6 @@ http://nerdvpneaggggfdiurknszkbmhvjndks5z5k3g5yp4nhphflh3n3boad.onion/`]
       if (!youtube.links.split('\n').includes(url)) youtube.links += `${youtube.links ? '\n' : ''}${url}`;
     }
   }
-}
-
-// The user requested Lucide to appear in the AI-confirmed collection filter.
-{
-  const lucideCollection = LINK_GROUPS.find(group => group.category === 'Mais links' && group.name === 'Lucide');
-  if (lucideCollection) lucideCollection.aiConfirmed = true;
 }
 
 // Unique Open Study Notes logo endpoints supplied by the user; preserve the exact paths.

@@ -101,53 +101,74 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:10;op
 #snapshot-preview{display:block;width:100%;height:380px;border:1px solid #dce7de;border-radius:8px;background:#fff;margin-top:14px}
 @media(max-width:760px){.study-utility-grid{grid-template-columns:1fr}.utility-input-row{align-items:stretch;flex-direction:column}.utility-input-row input,.utility-input-row button{width:100%}}
 
-/* Visual monocromático permanente em ambos os modos. */
-html[data-theme="minimal"] { background:#000; color-scheme:dark; }
-html[data-theme="minimal"] body { background:#000; }
+/* Tema preto explícito: usa superfícies escuras reais, sem inverter a página inteira. */
+html[data-theme="minimal"] { background:#000; color:#f0f0f0; color-scheme:dark; }
+html[data-theme="minimal"] body { background:#000; color:#f0f0f0; color-scheme:dark; }
 html[data-theme="minimal"] #study,
-html[data-theme="minimal"] #links-site { filter:grayscale(1) invert(1); color-scheme:light; }
+html[data-theme="minimal"] #links-site {
+  background:#000 !important;
+  color:#f0f0f0 !important;
+  color-scheme:dark;
+  filter:none !important;
+}
+html[data-theme="minimal"] #study *,
+html[data-theme="minimal"] #links-site * {
+  background-color:transparent !important;
+  background-image:none !important;
+  border-color:#303030 !important;
+  box-shadow:none !important;
+  color:#e8e8e8 !important;
+}
+html[data-theme="minimal"] #study :is(.study-welcome,.study-benefits,.study-panel,.subject-card,.tool-card,.study-community,.study-calculator,.study-utility-card,.question,.study-result,.companions article),
+html[data-theme="minimal"] #links-site :is(.top,.hero,.roulette,.card,.notice,.source-section,.count) {
+  background:#0b0b0b !important;
+  border-color:#303030 !important;
+}
+html[data-theme="minimal"] #study :is(button,input,select,textarea),
+html[data-theme="minimal"] #links-site :is(button,input,select,textarea) {
+  background:#171717 !important;
+  color:#f5f5f5 !important;
+  border-color:#484848 !important;
+}
+html[data-theme="minimal"] #study a,
+html[data-theme="minimal"] #links-site a { color:#f5f5f5 !important; }
+html[data-theme="minimal"] #study :is(input,textarea)::placeholder,
+html[data-theme="minimal"] #links-site :is(input,textarea)::placeholder { color:#a0a0a0 !important; }
+html[data-theme="minimal"] #study :is(input[type="checkbox"],input[type="radio"]),
+html[data-theme="minimal"] #links-site :is(input[type="checkbox"],input[type="radio"]) { accent-color:#ddd; }
 html[data-theme="minimal"] #study .study-welcome-art,
 html[data-theme="minimal"] #links-site .hero-art,
 html[data-theme="minimal"] #links-site .hero:before,
 html[data-theme="minimal"] #links-site .hero:after,
 html[data-theme="minimal"] .study-welcome { grid-template-columns:1fr; }
 html[data-theme="minimal"] .study-welcome-copy { padding-right:8%; }
-html[data-theme="minimal"] #links-site .hero { background:#f1f1f1; }
-html[data-theme="minimal"] #links-site .hero h1,
-html[data-theme="minimal"] #links-site .hero h1 em,
-html[data-theme="minimal"] #links-site .hero .intro,
-html[data-theme="minimal"] #links-site .hero .eyebrow,
-html[data-theme="minimal"] #links-site .hero-bottom { color:#191919; }
-html[data-theme="minimal"] :is(.hero,.study-welcome,.card,.study-panel,.subject-card,.tool-card,.study-benefits,.study-community) { border-radius:4px; box-shadow:none; }
-html[data-theme="minimal"] :is(.card,.subject-card):hover { transform:none; animation:none; box-shadow:none; }
-html[data-theme="minimal"] :is(button,a,input,select,textarea,summary):focus-visible { outline:3px solid #777; outline-offset:3px; }
+html[data-theme="minimal"] :is(.hero,.study-welcome,.card,.study-panel,.subject-card,.tool-card,.study-benefits,.study-community) { border-radius:4px; }
+html[data-theme="minimal"] :is(.card,.subject-card):hover { transform:none; animation:none; }
+html[data-theme="minimal"] :is(button,a,input,select,textarea,summary):focus-visible { outline:3px solid #888; outline-offset:3px; }
+
 /* Movimentos discretos, sem alterar o layout, com respeito a movimento reduzido. */
 @media (hover:hover) and (prefers-reduced-motion:no-preference) {
   html[data-theme="minimal"] :is(button, .hero-button, .roulette-open) { transition:transform .18s ease, box-shadow .18s ease, background-color .18s ease; }
-  html[data-theme="minimal"] :is(button, .hero-button, .roulette-open):not(:disabled):hover { transform:translateY(-2px); box-shadow:0 4px 12px #0002; }
+  html[data-theme="minimal"] :is(button, .hero-button, .roulette-open):not(:disabled):hover { transform:translateY(-2px); box-shadow:0 4px 12px #fff2; }
   html[data-theme="minimal"] :is(button, .hero-button, .roulette-open):not(:disabled):active { transform:translateY(0) scale(.98); }
 }
 
-/* O seletor de idioma permanece fora do filtro para preservar as bandeiras. */
-.language-control { position:fixed; z-index:1000; right:16px; bottom:16px; font: 14px system-ui,sans-serif; }
+/* O seletor de idioma permanece fora das superfícies da página. */
+.language-control { position:fixed; z-index:1000; right:16px; bottom:16px; font:14px system-ui,sans-serif; }
 .language-control > button { border:1px solid #aaa; border-radius:30px; background:#303030; color:#f0f0f0; padding:10px 15px; box-shadow:0 5px 20px #0002; cursor:pointer; }
 .language-menu { position:absolute; bottom:52px; right:0; width:min(340px,calc(100vw - 32px)); padding:18px; background:#292929; color:#f0f0f0; border:1px solid #555; border-radius:18px; box-shadow:0 15px 45px #0003; }
 .language-menu[hidden] { display:none; }
 .language-menu p { margin:0 0 14px; font-weight:600; }
 .language-flags { display:flex; gap:8px; perspective:500px; }
 .language-flags button { flex:1; background:#383838; color:#f0f0f0; border:1px solid #666; border-radius:12px; padding:12px 4px; font-size:32px; cursor:pointer; animation:flag-arrive .65s cubic-bezier(.2,.7,.2,1) both; }
-.language-flags button:nth-child(2) { animation-delay:.08s; }.language-flags button:nth-child(3) { animation-delay:.16s; }
+.language-flags button:nth-child(2) { animation-delay:.08s; }
+.language-flags button:nth-child(3) { animation-delay:.16s; }
 .language-flags button:hover,.language-flags button:focus-visible { transform:translateY(-4px); border-color:#555; }
 .language-flags button[aria-pressed=true] { outline:2px solid #ededed; }
 .language-flags small { display:block; font-size:11px; margin-top:5px; }
 @keyframes flag-arrive { from { opacity:0; transform:translateZ(-240px) scale(.35); } to { opacity:1; transform:translateZ(0) scale(1); } }
 @media (prefers-reduced-motion:reduce) { .language-flags button { animation:none; } }
-
 .language-menu .language-note { font-size:11px; line-height:1.4; font-weight:400; color:#ccc; }
-/* Antes da inversão, o texto secundário mantém contraste com as superfícies. */
-html[data-theme="minimal"] :is(.study-welcome-copy>p:not(.study-pill),.study-welcome-note,.study-benefits small,.study-section-title p,.tool-heading p,.tool-status,.study-muted,.progress-label,.study-site-footer,.intro,.results,.roulette p,.notice p,.card li a) { color:#515151; }
-html[data-theme="minimal"] :is(.filters button,.card summary,.tag,.eyebrow,.study-kicker,.subject-tag,.subject-link) { color:#494949; }
-html[data-theme="minimal"] :is(.study-page,.shell) { color:#222; }
 
 </style></head><body><div class="language-control"><button type="button" id="language-toggle" aria-expanded="true" aria-controls="language-menu">🌐 <span>Language</span></button><div id="language-menu" class="language-menu" role="group" aria-label="Language"><p>Choose your language</p><p class="language-note">Portuguese quiz examples remain in Portuguese.</p><div class="language-flags"><button type="button" data-lang="pt-BR" aria-label="Brasil — Português" aria-pressed="false">🇧🇷 <small>Português</small></button><button type="button" data-lang="en-US" aria-label="United States — English" aria-pressed="true">🇺🇸 <small>English</small></button><button type="button" data-lang="es-ES" aria-label="España — Español" aria-pressed="false">🇪🇸 <small>Español</small></button></div></div></div><div class="shell" id="links-site" data-theme="minimal"><header class="top"><a class="brand" href="./"><img class="brand-logo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJMaW5rcyBmb3IgbWUiPjxyZWN0IHg9IjIiIHk9IjIiIHdpZHRoPSI2MCIgaGVpZ2h0PSI2MCIgcng9IjE2IiBmaWxsPSIjMTExIi8+PHBhdGggZD0iTTI2IDM5bDEyLTE0TTIzIDQ1aC0yYTEwIDEwIDAgMDEwLTIwaDZNNDEgMTloMmExMCAxMCAwIDAxMCAyMGgtNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxjaXJjbGUgY3g9IjQ4IiBjeT0iMTYiIHI9IjMiIGZpbGw9IiNmZmYiLz48L3N2Zz4K" alt=""><span>links for me<small>a little corner of the internet</small></span></a><div class="top-actions"><button class="blank-toggle" id="open-blank" type="button">Open in about:blank</button><button class="sound-toggle" id="sound" type="button" aria-pressed="false">♪ Sound: off</button></div></header>
 <main><p id="blank-status" class="blank-status" role="status"></p><section class="hero"><div class="hero-copy"><p class="eyebrow"><span>✦</span> YOUR ONLINE COLLECTION</p><h1>A world of links,<br><em>one place.</em> <span class="sparkle">✳</span></h1><p class="intro">Play, study, and discover new things.<br>Choose your next destination and have fun!</p><a class="hero-button" href="./" data-scroll="colecao">Explore the collection <span>↗</span></a></div><div class="hero-art" aria-hidden="true"><span class="art-star star-one">✳</span><span class="art-star star-two">✧</span><div class="art-window"><div class="window-bar"><span>● ● ●</span><span>♡</span></div><div class="art-content"><div class="cloud">☁</div><div class="face"><span>•</span><span>ᴗ</span><span>•</span></div><div class="art-caption">happy browsing!</div></div></div><span class="art-heart">♥</span><span class="art-spark">✦</span></div><div class="hero-bottom">ONE CLICK AT A TIME <span>♡</span></div></section>
@@ -2636,6 +2657,7 @@ for (const [category, name, lines] of RECEIVED_MIXED_LINKS) {
   let group = LINK_GROUPS.find(item => item.category === category && item.name === name);
   if (!group) { group = { category, name, links: '' }; LINK_GROUPS.push(group); }
   group.recent = true;
+  if (category === 'Mais links' && name === 'Lucide') group.aiConfirmed = true;
   const key = url => url.replace(/^https?:\/\//i, '').replace(/\/$/, '');
   const known = new Set(group.links.split('\n').filter(Boolean).map(key));
   for (const url of lines.split(/\s+/).filter(Boolean)) {
@@ -6092,12 +6114,6 @@ http://nerdvpneaggggfdiurknszkbmhvjndks5z5k3g5yp4nhphflh3n3boad.onion/`]
   }
 }
 
-// The user requested Lucide to appear in the AI-confirmed collection filter.
-{
-  const lucideCollection = LINK_GROUPS.find(group => group.category === 'Mais links' && group.name === 'Lucide');
-  if (lucideCollection) lucideCollection.aiConfirmed = true;
-}
-
 // Unique Open Study Notes logo endpoints supplied by the user; preserve the exact paths.
 {
   const urls = [
@@ -7362,9 +7378,9 @@ document.querySelectorAll('[data-scroll]').forEach(link => link.addEventListener
   if (link.dataset.scroll === 'top') window.scrollTo({ top: 0, behavior: 'smooth' });
   else document.getElementById(link.dataset.scroll).scrollIntoView({ behavior: 'smooth' });
 }));
-// Só normaliza o endereço no domínio oficial; previews locais continuam utilizáveis.
-if (location.hostname.toLowerCase() === 'sitesforschoolfr.github.io' && location.pathname.toLowerCase().startsWith('/links/')) {
-  history.replaceState(null, '', '/Links/');
+// Normaliza os dois endereços do Pages após a renomeação do repositório; previews locais continuam utilizáveis.
+if (location.hostname.toLowerCase() === 'sitesforschoolfr.github.io' && /^\/(?:links|planos)\/?$/i.test(location.pathname) && location.pathname !== '/Planos/') {
+  history.replaceState(null, '', '/Planos/');
 }
 
 // Sorteio uniforme entre coleções, seguido de sorteio uniforme entre seus links.
