@@ -1,47 +1,68 @@
-/* Visual monocromático permanente em ambos os modos. */
-html[data-theme="minimal"] { background:#000; color-scheme:dark; }
-html[data-theme="minimal"] body { background:#000; }
+/* Tema preto explícito: usa superfícies escuras reais, sem inverter a página inteira. */
+html[data-theme="minimal"] { background:#000; color:#f0f0f0; color-scheme:dark; }
+html[data-theme="minimal"] body { background:#000; color:#f0f0f0; color-scheme:dark; }
 html[data-theme="minimal"] #study,
-html[data-theme="minimal"] #links-site { filter:grayscale(1) invert(1); color-scheme:light; }
+html[data-theme="minimal"] #links-site {
+  background:#000 !important;
+  color:#f0f0f0 !important;
+  color-scheme:dark;
+  filter:none !important;
+}
+html[data-theme="minimal"] #study *,
+html[data-theme="minimal"] #links-site * {
+  background-color:transparent !important;
+  background-image:none !important;
+  border-color:#303030 !important;
+  box-shadow:none !important;
+  color:#e8e8e8 !important;
+}
+html[data-theme="minimal"] #study :is(.study-welcome,.study-benefits,.study-panel,.subject-card,.tool-card,.study-community,.study-calculator,.study-utility-card,.question,.study-result,.companions article),
+html[data-theme="minimal"] #links-site :is(.top,.hero,.roulette,.card,.notice,.source-section,.count) {
+  background:#0b0b0b !important;
+  border-color:#303030 !important;
+}
+html[data-theme="minimal"] #study :is(button,input,select,textarea),
+html[data-theme="minimal"] #links-site :is(button,input,select,textarea) {
+  background:#171717 !important;
+  color:#f5f5f5 !important;
+  border-color:#484848 !important;
+}
+html[data-theme="minimal"] #study a,
+html[data-theme="minimal"] #links-site a { color:#f5f5f5 !important; }
+html[data-theme="minimal"] #study :is(input,textarea)::placeholder,
+html[data-theme="minimal"] #links-site :is(input,textarea)::placeholder { color:#a0a0a0 !important; }
+html[data-theme="minimal"] #study :is(input[type="checkbox"],input[type="radio"]),
+html[data-theme="minimal"] #links-site :is(input[type="checkbox"],input[type="radio"]) { accent-color:#ddd; }
 html[data-theme="minimal"] #study .study-welcome-art,
 html[data-theme="minimal"] #links-site .hero-art,
 html[data-theme="minimal"] #links-site .hero:before,
 html[data-theme="minimal"] #links-site .hero:after,
 html[data-theme="minimal"] .study-welcome { grid-template-columns:1fr; }
 html[data-theme="minimal"] .study-welcome-copy { padding-right:8%; }
-html[data-theme="minimal"] #links-site .hero { background:#f1f1f1; }
-html[data-theme="minimal"] #links-site .hero h1,
-html[data-theme="minimal"] #links-site .hero h1 em,
-html[data-theme="minimal"] #links-site .hero .intro,
-html[data-theme="minimal"] #links-site .hero .eyebrow,
-html[data-theme="minimal"] #links-site .hero-bottom { color:#191919; }
-html[data-theme="minimal"] :is(.hero,.study-welcome,.card,.study-panel,.subject-card,.tool-card,.study-benefits,.study-community) { border-radius:4px; box-shadow:none; }
-html[data-theme="minimal"] :is(.card,.subject-card):hover { transform:none; animation:none; box-shadow:none; }
-html[data-theme="minimal"] :is(button,a,input,select,textarea,summary):focus-visible { outline:3px solid #777; outline-offset:3px; }
+html[data-theme="minimal"] :is(.hero,.study-welcome,.card,.study-panel,.subject-card,.tool-card,.study-benefits,.study-community) { border-radius:4px; }
+html[data-theme="minimal"] :is(.card,.subject-card):hover { transform:none; animation:none; }
+html[data-theme="minimal"] :is(button,a,input,select,textarea,summary):focus-visible { outline:3px solid #888; outline-offset:3px; }
+
 /* Movimentos discretos, sem alterar o layout, com respeito a movimento reduzido. */
 @media (hover:hover) and (prefers-reduced-motion:no-preference) {
   html[data-theme="minimal"] :is(button, .hero-button, .roulette-open) { transition:transform .18s ease, box-shadow .18s ease, background-color .18s ease; }
-  html[data-theme="minimal"] :is(button, .hero-button, .roulette-open):not(:disabled):hover { transform:translateY(-2px); box-shadow:0 4px 12px #0002; }
+  html[data-theme="minimal"] :is(button, .hero-button, .roulette-open):not(:disabled):hover { transform:translateY(-2px); box-shadow:0 4px 12px #fff2; }
   html[data-theme="minimal"] :is(button, .hero-button, .roulette-open):not(:disabled):active { transform:translateY(0) scale(.98); }
 }
 
-/* O seletor de idioma permanece fora do filtro para preservar as bandeiras. */
-.language-control { position:fixed; z-index:1000; right:16px; bottom:16px; font: 14px system-ui,sans-serif; }
+/* O seletor de idioma permanece fora das superfícies da página. */
+.language-control { position:fixed; z-index:1000; right:16px; bottom:16px; font:14px system-ui,sans-serif; }
 .language-control > button { border:1px solid #aaa; border-radius:30px; background:#303030; color:#f0f0f0; padding:10px 15px; box-shadow:0 5px 20px #0002; cursor:pointer; }
 .language-menu { position:absolute; bottom:52px; right:0; width:min(340px,calc(100vw - 32px)); padding:18px; background:#292929; color:#f0f0f0; border:1px solid #555; border-radius:18px; box-shadow:0 15px 45px #0003; }
 .language-menu[hidden] { display:none; }
 .language-menu p { margin:0 0 14px; font-weight:600; }
 .language-flags { display:flex; gap:8px; perspective:500px; }
 .language-flags button { flex:1; background:#383838; color:#f0f0f0; border:1px solid #666; border-radius:12px; padding:12px 4px; font-size:32px; cursor:pointer; animation:flag-arrive .65s cubic-bezier(.2,.7,.2,1) both; }
-.language-flags button:nth-child(2) { animation-delay:.08s; }.language-flags button:nth-child(3) { animation-delay:.16s; }
+.language-flags button:nth-child(2) { animation-delay:.08s; }
+.language-flags button:nth-child(3) { animation-delay:.16s; }
 .language-flags button:hover,.language-flags button:focus-visible { transform:translateY(-4px); border-color:#555; }
 .language-flags button[aria-pressed=true] { outline:2px solid #ededed; }
 .language-flags small { display:block; font-size:11px; margin-top:5px; }
 @keyframes flag-arrive { from { opacity:0; transform:translateZ(-240px) scale(.35); } to { opacity:1; transform:translateZ(0) scale(1); } }
 @media (prefers-reduced-motion:reduce) { .language-flags button { animation:none; } }
-
 .language-menu .language-note { font-size:11px; line-height:1.4; font-weight:400; color:#ccc; }
-/* Antes da inversão, o texto secundário mantém contraste com as superfícies. */
-html[data-theme="minimal"] :is(.study-welcome-copy>p:not(.study-pill),.study-welcome-note,.study-benefits small,.study-section-title p,.tool-heading p,.tool-status,.study-muted,.progress-label,.study-site-footer,.intro,.results,.roulette p,.notice p,.card li a) { color:#515151; }
-html[data-theme="minimal"] :is(.filters button,.card summary,.tag,.eyebrow,.study-kicker,.subject-tag,.subject-link) { color:#494949; }
-html[data-theme="minimal"] :is(.study-page,.shell) { color:#222; }

@@ -33,7 +33,7 @@ test('a coleção YouTube aparece em Mais links e contém o endereço solicitado
 
 test('o clique no download dá retorno visível ao visitante', () => {
   const dom = new JSDOM(read('index.html'), {
-    url: 'https://sitesforschoolfr.github.io/Links/',
+    url: 'https://sitesforschoolfr.github.io/Planos/',
     runScripts: 'outside-only'
   });
   const window = dom.window;
@@ -53,7 +53,7 @@ test('o HTML completo tem download nativo com nome .html, sem depender de CORS',
     [read('index.html'), 'assets/codigo-catalogo.txt'],
     [artifact, '']
   ]) {
-    const dom = new JSDOM(html, { url: 'https://sitesforschoolfr.github.io/Links/' });
+    const dom = new JSDOM(html, { url: 'https://sitesforschoolfr.github.io/Planos/' });
     const download = dom.window.document.querySelector('#source-download');
     assert.ok(download, 'link de download do HTML');
     assert.equal(download.getAttribute('href'), expectedHref);

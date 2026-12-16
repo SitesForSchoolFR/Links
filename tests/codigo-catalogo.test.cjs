@@ -16,6 +16,9 @@ test('HTML gerado apresenta catálogo original diretamente, sem disfarce', () =>
   assert.ok([...d.querySelectorAll('#filters button')].some(b=>b.dataset.category==='OS'));
   assert.ok(d.querySelector('#search-copy'));
   assert.ok(d.querySelector('#search-download'));
+  const aiFilter=[...d.querySelectorAll('#filters button')].find(button=>button.dataset.category==='IA');
+  assert.ok(aiFilter,'AI filter');aiFilter.click();
+  assert.ok([...d.querySelectorAll('#grid .card h3')].some(title=>title.textContent==='Lucide'),'Lucide appears in AI');
   assert.equal(errors.length,0,errors.map(e=>e.message).join('\n'));
   dom.window.close();
 });
@@ -39,7 +42,7 @@ test('botão HTML baixa conteúdo permitido e informa bloqueio CORS', async()=>{
 });
 
 test('área do site original mostra e copia o HTML integral', async()=>{
-  const dom=new JSDOM('<details id="source-details"><summary>mostrar</summary><textarea id="source-code"></textarea><p id="source-status"></p><button id="source-copy" disabled>copiar</button><button id="source-select" disabled>selecionar</button></details>',{url:'https://example.org/Links/',runScripts:'outside-only'});
+  const dom=new JSDOM('<details id="source-details"><summary>mostrar</summary><textarea id="source-code"></textarea><p id="source-status"></p><button id="source-copy" disabled>copiar</button><button id="source-select" disabled>selecionar</button></details>',{url:'https://example.org/Planos/',runScripts:'outside-only'});
   const w=dom.window; const html=fs.readFileSync('assets/codigo-catalogo.txt','utf8'); let copied;
   w.fetch=async url=>{assert.equal(url,'assets/codigo-catalogo.txt');return {ok:true,text:async()=>html}};
   Object.defineProperty(w.navigator,'clipboard',{value:{writeText:async value=>{copied=value}}});

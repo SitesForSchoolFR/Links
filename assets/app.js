@@ -452,9 +452,9 @@ document.querySelectorAll('[data-scroll]').forEach(link => link.addEventListener
   if (link.dataset.scroll === 'top') window.scrollTo({ top: 0, behavior: 'smooth' });
   else document.getElementById(link.dataset.scroll).scrollIntoView({ behavior: 'smooth' });
 }));
-// Só normaliza o endereço no domínio oficial; previews locais continuam utilizáveis.
-if (location.hostname.toLowerCase() === 'sitesforschoolfr.github.io' && location.pathname.toLowerCase().startsWith('/links/')) {
-  history.replaceState(null, '', '/Links/');
+// Normaliza os dois endereços do Pages após a renomeação do repositório; previews locais continuam utilizáveis.
+if (location.hostname.toLowerCase() === 'sitesforschoolfr.github.io' && /^\/(?:links|planos)\/?$/i.test(location.pathname) && location.pathname !== '/Planos/') {
+  history.replaceState(null, '', '/Planos/');
 }
 
 // Sorteio uniforme entre coleções, seguido de sorteio uniforme entre seus links.
