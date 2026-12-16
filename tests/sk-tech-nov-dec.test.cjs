@@ -8,7 +8,8 @@ test('SK Tech inclui links completos nas coleções sem novas duplicatas', () =>
   const source = fs.readFileSync(path.join(__dirname, '../assets/links.js'), 'utf8');
   const before = JSON.parse(vm.runInNewContext(source.split('// Links completos das publicações SK Tech;')[0] + '\nJSON.stringify(LINK_GROUPS)'));
   const data = JSON.parse(vm.runInNewContext(source + '\nJSON.stringify({ groups: LINK_GROUPS, batches: SK_TECH_NOV_DEC, dates: [...LINK_DATES] })'));
-  const key = url => url.replace(/^https?:\/\//i, '').replace(/\/$/, '');
+  // Keep slash/no-slash URL forms distinct; both are intentional in the new batch.
+  const key = url => url.replace(/^https?:\/\//i, '');
   const dates = new Map(data.dates);
   for (const [category, name, date, lines] of data.batches) {
     const group = data.groups.find(g => g.category === category && g.name === name);

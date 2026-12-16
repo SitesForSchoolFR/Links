@@ -1,8 +1,8 @@
 /* Visual monocromático permanente em ambos os modos. */
-html[data-theme="minimal"] { background:#202020; color-scheme:dark; }
-html[data-theme="minimal"] body { background:#202020; }
+html[data-theme="minimal"] { background:#000; color-scheme:dark; }
+html[data-theme="minimal"] body { background:#000; }
 html[data-theme="minimal"] #study,
-html[data-theme="minimal"] #links-site { filter:grayscale(1) invert(.88); color-scheme:light; }
+html[data-theme="minimal"] #links-site { filter:grayscale(1) invert(1); color-scheme:light; }
 html[data-theme="minimal"] #study .study-welcome-art,
 html[data-theme="minimal"] #links-site .hero-art,
 html[data-theme="minimal"] #links-site .hero:before,

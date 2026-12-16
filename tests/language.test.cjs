@@ -78,6 +78,27 @@ test('traduções da página inicial, atributos e textos dinâmicos são revers�
   } finally { w.close(); }
 });
 
+test('HTML original é inglês dos EUA e ainda traduz para português e espanhol', () => {
+  const html = fs.readFileSync('index.html', 'utf8');
+  const dom = new JSDOM(html, { url:'https://example.com/', runScripts:'outside-only' });
+  const w = dom.window, d = w.document;
+  try {
+    assert.equal(d.documentElement.lang, 'en-US');
+    assert.equal(d.querySelector('#study-title').textContent.replace(/\s+/g, ' ').trim(), 'Your next step starts here.');
+    assert.equal(d.querySelector('[data-study-tab="home"]').textContent, 'Home');
+    w.eval(fs.readFileSync('assets/language.js', 'utf8'));
+    assert.equal(d.documentElement.lang, 'en-US');
+    assert.equal(d.querySelector('[data-study-tab="home"]').textContent, 'Home');
+    d.querySelector('[data-lang="pt-BR"]').click();
+    assert.equal(d.querySelector('#study-title').textContent.replace(/\s+/g, ' ').trim(), 'Seu próximo passo começa aqui.');
+    assert.equal(d.querySelector('[data-study-tab="home"]').textContent, 'Início');
+    d.querySelector('[data-lang="es-ES"]').click();
+    assert.equal(d.querySelector('#study-title').textContent.replace(/\s+/g, ' ').trim(), 'Tu próximo paso empieza aquí.');
+    d.querySelector('[data-lang="en-US"]').click();
+    assert.equal(d.querySelector('#study-title').textContent.replace(/\s+/g, ' ').trim(), 'Your next step starts here.');
+  } finally { w.close(); }
+});
+
 test('inicia sempre em inglês, mesmo com idioma salvo, e permite mudar nesta visita', () => {
   const source=fs.readFileSync('assets/language.js','utf8');
   for (const saved of ['pt-BR','es-ES','en-US']) {

@@ -169,7 +169,7 @@ document.addEventListener('study-language-change', () => showQuestions()); showQ
 const studyTabs = document.querySelectorAll('[data-study-tab]');
 function openStudyTab(name) {
  for (const tab of studyTabs) tab.setAttribute('aria-pressed', String(tab.dataset.studyTab === name));
- for (const [key, id] of [['home','study-home'],['practice','study-practice'],['search','study-search-panel'],['companions','study-companions']]) document.getElementById(id).hidden = key !== name;
+ for (const [key, id] of [['home','study-home'],['practice','study-practice'],['search','study-search-panel'],['tools','study-tools-panel'],['companions','study-companions']]) document.getElementById(id).hidden = key !== name;
 }
 for (const tab of studyTabs) tab.addEventListener('click', () => openStudyTab(tab.dataset.studyTab));
 for (const button of document.querySelectorAll('[data-study-go]')) button.addEventListener('click', () => { openStudyTab(button.dataset.studyGo); window.scrollTo({top: 0, behavior: 'smooth'}); });

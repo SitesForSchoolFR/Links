@@ -4,7 +4,12 @@
   const status = document.querySelector('#source-status');
   const copy = document.querySelector('#source-copy');
   const select = document.querySelector('#source-select');
+  const download = document.querySelector('#source-download');
+  const downloadStatus = document.querySelector('#source-download-status');
   if (!details || !box || !status || !copy || !select) return;
+  if (download && downloadStatus) download.addEventListener('click', () => {
+    downloadStatus.textContent = 'Download iniciado: links-for-me.html. Confira a pasta de downloads do navegador.';
+  });
   let request;
   details.addEventListener('toggle', () => {
     if (!details.open || request) return;
