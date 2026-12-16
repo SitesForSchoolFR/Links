@@ -23,18 +23,19 @@ test('HTML gerado apresenta catálogo original diretamente, sem disfarce', () =>
 test('botão HTML baixa conteúdo permitido e informa bloqueio CORS', async()=>{
   const dom=new JSDOM('<div id="filters"></div><input id="search"><span id="total"></span><div id="grid"></div><span id="results"></span><span id="empty"></span><span id="favorite-status"></span>',{url:'https://example.org/',runScripts:'outside-only'});
   const w=dom.window; let blob, name, opts;
-  w.fetch=async (url,options)=>{opts=options;return {ok:true,headers:{get:()=> 'text/html; charset=utf-8'},text:async()=>'<html>teste</html>'}};
+  w.fetch=async (url,options)=>{opts=options;return {ok:true,headers:{get:()=> ''},text:async()=>'<html>teste</html>'}};
   w.URL.createObjectURL=b=>{blob=b;return 'blob:test'};w.URL.revokeObjectURL=()=>{};
   w.HTMLAnchorElement.prototype.click=function(){name=this.download};
   const source=fs.readFileSync('assets/app.js','utf8').split('// O som é opt-in')[0];
   w.eval(`const LINK_GROUPS=[{category:'Jogos',name:'Teste',links:'https://example.com/test'}];const UNBLOCKER_COLLECTIONS=new Set();function isOldLink(){return false;}\n${source}`);
   const d=w.document,details=d.querySelector('details');details.open=true;details.dispatchEvent(new w.Event('toggle'));
+  assert.equal(d.querySelector('.download-html').textContent,'Baixar HTML');
   d.querySelector('.download-html').click();await new Promise(r=>setImmediate(r));
-  assert.equal(opts.credentials,'omit');assert.equal(name,'example.com.html');assert.match(d.querySelector('.copy-status').textContent,/HTML baixado/);
+  assert.equal(opts.credentials,'omit');assert.equal(name,'example.com.html');assert.match(d.querySelector('.copy-status').textContent,/Download do HTML iniciado/);
   const contents=await new Promise((resolve,reject)=>{const r=new w.FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsText(blob)});
   assert.equal(contents,'<html>teste</html>');
   w.fetch=async()=>{throw new TypeError('blocked')};d.querySelector('.download-html').click();await new Promise(r=>setImmediate(r));
-  assert.match(d.querySelector('.copy-status').textContent,/CORS/);dom.window.close();
+  assert.match(d.querySelector('.copy-status').textContent,/CORS/);assert.match(d.querySelector('.copy-status').textContent,/Salvar página/);dom.window.close();
 });
 
 test('área do site original mostra e copia o HTML integral', async()=>{

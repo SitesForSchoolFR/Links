@@ -306,7 +306,7 @@ https://c00lkid.eglobaltravelmedia.asia/`},
 space.xzolx.org
 utopia.trustpty.com
 utopia.rublconxray.com`},
-{category:'Mais links',name:'Xylora',links:`baseapi.amazingmath.style
+{category:'Mais links',name:'Xylora',aiConfirmed:true,links:`baseapi.amazingmath.style
 woup.woodvilleweather.com
 art.pound4poundmma.ca
 ah.myk.sh
@@ -5745,6 +5745,220 @@ https://study.plumaroja.com.ar/`]
         featured.links += `${featured.links ? '\n' : ''}${url}`;
         known.add(url);
       }
+    }
+  }
+}
+
+LINK_GROUPS.push({ category: 'Mais links', name: 'YouTube', links: 'https://yt.chocolatemoo53.com' });
+
+// Consolida grafias inconsistentes no nome canônico Strawberri, sem perder os espelhos.
+{
+  const aliases = new Map([['Stroberri', 'Strawberri'], ['Steobrrii', 'Strawberri']]);
+  for (const [aliasName, canonicalName] of aliases) {
+    const canonical = LINK_GROUPS.find(group => group.category === 'Mais links' && group.name === canonicalName);
+    if (!canonical) continue;
+    const aliasGroups = LINK_GROUPS.filter(group => group.category === 'Mais links' && group.name === aliasName);
+    const links = new Set(canonical.links.split('\n').map(value => value.trim()).filter(Boolean));
+    for (const alias of aliasGroups) {
+      for (const value of alias.links.split('\n').map(value => value.trim()).filter(Boolean)) links.add(value);
+      if (alias.recent === true) canonical.recent = true;
+      if (alias.aiConfirmed === true) canonical.aiConfirmed = true;
+      LINK_GROUPS.splice(LINK_GROUPS.indexOf(alias), 1);
+    }
+    canonical.links = [...links].join('\n');
+  }
+}
+
+// Links recebidos nesta atualização. Cada URL é incluída com e sem barra final;
+// os endereços são mantidos sem verificação de disponibilidade.
+const RECEIVED_TRAILING_SLASH_LINKS = [
+  ['Estudos', 'Opium', `tinyurl.com/opiumdotbest
+s3.amazonaws.com/cleverlearning/study
+storage.googleapis.com/gclassroom/study.html`],
+  ['Mais links', 'Cherri', `chridec.s3.amazonaws.com/index.html
+chridec.s3.us-east-1.amazonaws.com/index.html
+chridec.s3.dualstack.us-east-1.amazonaws.com/index.html
+s3.amazonaws.com/chridec/index.html
+s3.us-east-1.amazonaws.com/chridec/index.html
+s3.dualstack.us-east-1.amazonaws.com/chridec/index.html
+chridec.s3.amazonaws.com/math.html
+chridec.s3.us-east-1.amazonaws.com/math.html
+chridec.s3.dualstack.us-east-1.amazonaws.com/math.html
+s3.amazonaws.com/chridec/math.html
+s3.us-east-1.amazonaws.com/chridec/math.html
+s3.dualstack.us-east-1.amazonaws.com/chridec/math.html`],
+  ['Jogos', 'NYX', `css.coedhs.help
+childcare.cancerhealth.help/studies.html
+block.si.seniorsupports.help/studies.html
+worship.saintpatricahealth.xyz/studies.html
+parentalove.lovehealthforkids.xyz`],
+  ['Mais links', 'Rook', `rookquiz.us-lax-4.linodeobjects.com/index.svg
+rookgrade.us-lax-4.linodeobjects.com/index.svg
+rookexam.us-lax-4.linodeobjects.com/index.svg
+rooknote.us-lax-4.linodeobjects.com/index.svg
+rookpage.us-lax-4.linodeobjects.com/index.svg`],
+  ['Mais links', 'Kite', `classbay.us-lax-4.linodeobjects.com/index.html
+learnpad.us-lax-4.linodeobjects.com/index.html
+studynook.us-lax-4.linodeobjects.com/index.html
+notegrid.us-lax-4.linodeobjects.com/index.html
+lessondesk.us-lax-4.linodeobjects.com/index.html`],
+  ['Mais links', 'Interstellar', `pineloft.us-lax-4.linodeobjects.com/index.html
+ashprep.us-lax-4.linodeobjects.com/index.html
+willowstudy.us-lax-4.linodeobjects.com/index.html
+elmloft.us-lax-4.linodeobjects.com/index.html
+cedardesk.us-lax-4.linodeobjects.com/index.html
+is5y.z13.web.core.windows.net
+isf78r.z13.web.core.windows.net
+iscka2.z13.web.core.windows.net
+is51jb9.z13.web.core.windows.net`],
+  ['Mais links', 'DogeUB', `studybase.us-lax-4.linodeobjects.com/index.html
+learngate.us-lax-4.linodeobjects.com/index.html
+notehub.us-lax-4.linodeobjects.com/index.html
+classgrid.us-lax-4.linodeobjects.com/index.html
+studywell.us-lax-4.linodeobjects.com/index.html`],
+  ['Estudos', 'Tung Tung', `thinkbaby4.us-lax-4.linodeobjects.com/index.html
+thinkbaby5.us-lax-4.linodeobjects.com/index.html
+thinkbaby6.us-lax-4.linodeobjects.com/index.html
+thinkbaby7.us-lax-4.linodeobjects.com/index.html
+thinkbaby8.us-lax-4.linodeobjects.com/index.html`],
+  ['Mais links', 'TungTung Stella', `educationals.b-cdn.net`],
+  ['Mais links', 'Flver', `nerve.newapatrakar.org.np
+guru.sangguru.id
+dirty.schillingcompanies.com
+saeco.servicecafe.ro
+lease.sixxysensations.com`],
+  ['Estudos', 'StudyHub', `d3or697j9f4xqe.cloudfront.net
+d3ucodflcfzisg.cloudfront.net
+d1tqnocz0lgdeg.cloudfront.net
+d36yrfrbgi2kuu.cloudfront.net
+d1e2zo084cz3w4.cloudfront.net`],
+  ['Mais links', 'Rook Mochi', `usemochi.b-cdn.net`],
+  ['Mais links', 'Truffled', `linewize.ferreindustrialtocome.com.ve
+santaxmas.thevoiceexchange.com`],
+  ['Mais links', 'Lunar v3', `gw1q.z9.web.core.windows.net
+haq9.z21.web.core.windows.net
+utcm.z13.web.core.windows.net`],
+  ['Mais links', 'Sumi', `quillstudy.s3.amazonaws.com/index.html
+s3.amazonaws.com/quillstudy/index.html
+sumimath.s3.us-east-1.amazonaws.com/index.html
+sumimath.s3.amazonaws.com/index.html`],
+  ['Mais links', 'Glim', `s3.amazonaws.com/deskloft/index.html
+s3.us-east-1.amazonaws.com/deskloft/index.html`],
+  ['Mais links', 'Onyx', `s3.amazonaws.com/onyxstudy/index.html`],
+  ['Mais links', 'SolaraOS', `s3.amazonaws.com/quizharbor/index.svg
+s3.us-east-1.amazonaws.com/quizharbor/index.svg`],
+  ['Mais links', 'Links without names ig', `farms.bistrivet.eu
+diets.grandevet.ro
+victor.incatel.net
+brief.tophatfox.net
+eschoolr.com
+eagleartsacademy.com
+celestialuniversity.com
+thelaunchpadschoolhouse.com
+stonebridge-classwork-9.s3.us-east-2.amazonaws.com/index.html
+cedarhollow-learndesk-6.s3.us-east-2.amazonaws.com/index.html
+foxglen-homework-11.s3.us-east-2.amazonaws.com/index.html
+meadowlark-studyzone-3.s3.us-east-2.amazonaws.com/index.html
+pinecrest-classzone-12.s3.us-east-2.amazonaws.com/index.html
+worship.saintpatricahealth.xyz/studies.html
+parentalove.lovehealthforkids.xyz
+cancer.hardinmt.com
+cancerhealth.hardinmt.com
+health.hardinmt.com`],
+  ['Mais links', 'YouTube', `http://inv.nadeko.net
+http://invidious.nerdvpn.de
+https://yt.chocolatemoo53.com
+http://invidious.tiekoetter.com
+http://nadekoohummkxncchcsylr3eku36ze4waq4kdrhcqupckc3pe5qq.b32.i2p/
+http://invidious-nerdvpn.i2p/
+http://inv-ygg.nadeko.net
+https://inv.nadeko.ygg/`],
+  ['Mais links', 'Tor', `http://inv.nadekonw7plitnjuawu6ytjsl7jlglk2t6pyq6eftptmiv3dvqndwvyd.onion/
+http://nerdvpneaggggfdiurknszkbmhvjndks5z5k3g5yp4nhphflh3n3boad.onion/`]
+];
+{
+  function parseReceivedAddress(value) {
+    const raw = value.trim();
+    const input = /^https?:\/\//i.test(raw) ? raw : `https://${raw}`;
+    const match = input.match(/^(https?):\/\/([^/?#]+)([^?#]*)(\?[^#]*)?(#.*)?$/i);
+    if (!match || match[2].includes('@')) throw new Error(`Invalid received link: ${value}`);
+    const protocol = match[1].toLowerCase();
+    const host = match[2].toLowerCase();
+    return {
+      host,
+      origin: `${protocol}://${host}`,
+      pathname: match[3],
+      search: match[4] || '',
+      hash: match[5] || ''
+    };
+  }
+  function receivedAddressKey(value) {
+    const address = parseReceivedAddress(value);
+    return `${address.host}${address.pathname}${address.search}${address.hash}`;
+  }
+  function receivedAddressVariants(value) {
+    const address = parseReceivedAddress(value);
+    const path = address.pathname.replace(/\/+$/, '');
+    const suffix = `${address.search}${address.hash}`;
+    return [
+      `${address.origin}${path}${suffix}`,
+      `${address.origin}${path || ''}/${suffix}`
+    ];
+  }
+  for (const [category, name, entries] of RECEIVED_TRAILING_SLASH_LINKS) {
+    let group = LINK_GROUPS.find(item => item.category === category && item.name === name);
+    if (!group) {
+      group = { category, name, links: '' };
+      LINK_GROUPS.push(group);
+    }
+    const known = new Set(group.links.split(/\s+/).filter(Boolean).map(receivedAddressKey));
+    for (const entry of entries.split('\n').filter(Boolean)) {
+      for (const address of receivedAddressVariants(entry)) {
+        const key = receivedAddressKey(address);
+        if (!known.has(key)) {
+          group.links += `${group.links ? '\n' : ''}${address}`;
+          known.add(key);
+        }
+      }
+    }
+  }
+}
+
+// Preserve the HTTP endpoint as a separate YouTube variant; the general received-link
+// deduplicator intentionally ignores schemes, so add these exact HTTP forms explicitly.
+{
+  const youtube = LINK_GROUPS.find(group => group.category === 'Mais links' && group.name === 'YouTube');
+  if (youtube) {
+    for (const url of ['http://yt.chocolatemoo53.com', 'http://yt.chocolatemoo53.com/']) {
+      if (!youtube.links.split('\n').includes(url)) youtube.links += `${youtube.links ? '\n' : ''}${url}`;
+    }
+  }
+}
+
+// The user requested Lucide to appear in the AI-confirmed collection filter.
+{
+  const lucideCollection = LINK_GROUPS.find(group => group.category === 'Mais links' && group.name === 'Lucide');
+  if (lucideCollection) lucideCollection.aiConfirmed = true;
+}
+
+// Unique Open Study Notes logo endpoints supplied by the user; preserve the exact paths.
+{
+  const urls = [
+    'https://s3.amazonaws.com/open-study-notes/logo.svg',
+    'https://d1czzqae7i9rj6.cloudfront.net/logo.svg',
+    'https://cdn.jsdelivr.net/gh/Stellite-Games/cdn-build@master/logo.svg',
+    'https://pub-a83c2e2eca084e1c9363042179f3f71b.r2.dev/logo.svg'
+  ];
+  let group = LINK_GROUPS.find(item => item.category === 'Estudos' && item.name === 'Open Study Notes');
+  if (!group) {
+    group = { category: 'Estudos', name: 'Open Study Notes', links: '' };
+    LINK_GROUPS.push(group);
+  }
+  const known = new Set(group.links.split('\n').filter(Boolean));
+  for (const url of urls) {
+    if (!known.has(url)) {
+      group.links += `${group.links ? '\n' : ''}${url}`;
+      known.add(url);
     }
   }
 }

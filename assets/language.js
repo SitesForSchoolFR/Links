@@ -1,4 +1,4 @@
-// Traduções da interface; conteúdo pedagógico e nomes próprios permanecem no idioma original.
+// English (US) is the authored default; this dictionary also translates legacy Portuguese UI strings.
 (() => {
   const dictionary = {
     'Novos': ['New', 'Nuevos'], 'Jogos': ['Games', 'Juegos'], 'Estudos': ['Study', 'Estudios'],
@@ -139,6 +139,9 @@
     'Não foi possível criar o arquivo neste navegador.': ['Could not create the file in this browser.', 'No se pudo crear el archivo en este navegador.'],
     'Código HTML completo': ['Complete HTML code', 'Código HTML completo'],
     'Copie o catálogo original em um único HTML, sem a página de disfarce.': ['Copy the original catalog as a single HTML file, without the cover page.', 'Copia el catálogo original en un solo archivo HTML, sin la página de portada.'],
+    'Baixe o catálogo original como um arquivo HTML independente ou abra a seção abaixo para copiar o código.': ['Download the original catalog as a standalone HTML file, or open the section below to copy the code.', 'Descarga el catálogo original como un archivo HTML independiente o abre la sección de abajo para copiar el código.'],
+    'Baixar HTML completo (.html)': ['Download complete HTML (.html)', 'Descargar HTML completo (.html)'],
+    'Download iniciado: links-for-me.html. Confira a pasta de downloads do navegador.': ['Download started: links-for-me.html. Check your browser downloads folder.', 'Descarga iniciada: links-for-me.html. Revisa la carpeta de descargas del navegador.'],
     'Mostrar código HTML completo': ['Show complete HTML code', 'Mostrar código HTML completo'],
     'Se não conseguir copiar pelo botão, selecione a caixa e pressione Ctrl+C.': ['If the button cannot copy, select the box and press Ctrl+C.', 'Si el botón no copia, selecciona el cuadro y pulsa Ctrl+C.'],
     'Copiar HTML completo': ['Copy complete HTML', 'Copiar HTML completo'], 'Selecionar código': ['Select code', 'Seleccionar código'],
@@ -148,10 +151,57 @@
     'Código selecionado. Pressione Ctrl+C.': ['Code selected. Press Ctrl+C.', 'Código seleccionado. Pulsa Ctrl+C.'],
     'HTML completo copiado!': ['Complete HTML copied!', '¡HTML completo copiado!'],
     'Não foi possível carregar o código. Feche e abra esta seção para tentar novamente.': ['Could not load the code. Close and reopen this section to try again.', 'No se pudo cargar el código. Cierra y abre esta sección para volver a intentarlo.'],
+    'Baixar HTML': ['Download HTML', 'Descargar HTML'],
     'Tentando baixar o HTML…': ['Trying to download HTML…', 'Intentando descargar el HTML…'],
     'HTML baixado. Arquivos externos podem não estar incluídos.': ['HTML downloaded. External files may not be included.', 'HTML descargado. Es posible que los archivos externos no estén incluidos.'],
-    'Não foi possível baixar: o site pode bloquear CORS, não oferecer HTML ou estar indisponível.': ['Could not download: the site may block CORS, not provide HTML, or be unavailable.', 'No se pudo descargar: el sitio puede bloquear CORS, no ofrecer HTML o no estar disponible.']
+    'Download do HTML iniciado. Confira a pasta de downloads; arquivos externos podem não estar incluídos.': ['HTML download started. Check your downloads folder; external files may not be included.', 'Descarga del HTML iniciada. Revisa la carpeta de descargas; es posible que no se incluyan archivos externos.'],
+    'Não foi possível baixar: o site pode bloquear CORS, não oferecer HTML ou estar indisponível.': ['Could not download: the site may block CORS, not provide HTML, or be unavailable.', 'No se pudo descargar: el sitio puede bloquear CORS, no ofrecer HTML o no estar disponible.'],
+    'O navegador não conseguiu baixar automaticamente (CORS, indisponibilidade ou resposta sem HTML). Abra o link acima e use a opção Salvar página do navegador.': ['The browser could not download automatically (CORS, unavailable site, or non-HTML response). Open the link above and use the browser’s Save page option.', 'El navegador no pudo descargar automáticamente (CORS, sitio no disponible o respuesta sin HTML). Abre el enlace de arriba y usa la opción Guardar página del navegador.']
   });
+  Object.assign(dictionary, {
+    'Ferramentas': ['Tools', 'Herramientas'],
+    'FERRAMENTAS WEB PRÁTICAS': ['PRACTICAL WEB TOOLS', 'HERRAMIENTAS WEB PRÁCTICAS'],
+    'Ferramentas web úteis': ['Helpful web tools', 'Herramientas web útiles'],
+    'Pequenas utilidades que rodam no navegador. Nenhum proxy externo é usado.': ['Small utilities that run in your browser. No external proxy is used.', 'Pequeñas utilidades que funcionan en tu navegador. No se usa ningún proxy externo.'],
+    'Limpar uma lista de links': ['Clean a link list', 'Limpiar una lista de enlaces'],
+    'Cole URLs ou texto com links. URLs HTTP(S) válidas são normalizadas e duplicatas removidas.': ['Paste URLs or text containing links. Valid HTTP(S) URLs are normalized and duplicates are removed.', 'Pega URLs o texto con enlaces. Las URLs HTTP(S) válidas se normalizan y se eliminan los duplicados.'],
+    'URLs ou texto': ['URLs or text', 'URLs o texto'],
+    'Cole uma URL por linha ou uma lista de links...': ['Paste one URL per line or a list of links...', 'Pega una URL por línea o una lista de enlaces...'],
+    'Limpar links': ['Clean links', 'Limpiar enlaces'],
+    'Nenhuma lista processada ainda.': ['No list processed yet.', 'Todavía no se ha procesado ninguna lista.'],
+    'Links limpos': ['Cleaned links', 'Enlaces limpios'],
+    'Seus links limpos aparecerão aqui.': ['Your cleaned links will appear here.', 'Tus enlaces limpios aparecerán aquí.'],
+    'Copiar lista': ['Copy list', 'Copiar lista'],
+    'Baixar .txt': ['Download .txt', 'Descargar .txt'],
+    'Cópia estática segura': ['Safe static page snapshot', 'Copia estática segura de una página'],
+    'Crie uma cópia HTML simplificada e sem scripts de uma página que você possui ou tem permissão para arquivar.': ['Make a simplified, script-free snapshot of a page you own or have permission to archive.', 'Crea una copia HTML simplificada y sin scripts de una página propia o que tengas permiso para archivar.'],
+    'URL pública da página': ['Public page URL', 'URL pública de la página'],
+    'Buscar e pré-visualizar': ['Fetch and preview', 'Obtener y previsualizar'],
+    'Ou escolha um arquivo HTML salvo': ['Or choose a saved HTML file', 'O elige un archivo HTML guardado'],
+    'Isto cria uma cópia estática simplificada, não um espelho completo do site nem um proxy. A busca só funciona se o site permitir CORS no navegador. Formulários, scripts, CSS, quadros, imagens e mídia remota são removidos. Use apenas páginas que você possui ou pode arquivar.': ['This creates a simplified static snapshot, not a full site mirror or proxy. Fetching only works when a site permits browser CORS. Forms, scripts, styles, frames, images, and remote media are removed. Use only pages you own or may archive.', 'Esto crea una copia estática simplificada, no un espejo completo del sitio ni un proxy. La obtención solo funciona si el sitio permite CORS en el navegador. Se eliminan formularios, scripts, CSS, marcos, imágenes y medios remotos. Úsala solo en páginas propias o que tengas permiso para archivar.'],
+    'Pronto. Se um site bloquear CORS, salve o HTML localmente primeiro.': ['Ready. If a site blocks CORS, save its HTML locally first.', 'Listo. Si un sitio bloquea CORS, guarda primero su HTML localmente.'],
+    'Baixar cópia segura': ['Download safe snapshot', 'Descargar copia segura'],
+    'Prévia da cópia estática segura': ['Safe static snapshot preview', 'Vista previa de la copia estática segura'],
+    'Incorporar página em um iframe': ['Embed page in an iframe', 'Incrustar una página en un iframe'],
+    'Gere um HTML para exibir uma URL pública. Ele carrega a página original; não é um proxy nem uma cópia real.': ['Generate a downloadable HTML wrapper for a public URL. It loads the original page; it is not a proxy or a real copy.', 'Genera un HTML para mostrar una URL pública. Carga la página original; no es un proxy ni una copia real.'],
+    'Título do quadro': ['Frame title', 'Título del marco'],
+    'Página incorporada': ['Embedded page', 'Página incrustada'],
+    'Gerar invólucro': ['Generate wrapper', 'Generar invólucro'],
+    'O site de origem pode bloquear a incorporação com Content Security Policy (CSP) frame-ancestors ou X-Frame-Options. Esta ferramenta não contorna essas regras. Incorpore apenas páginas em que você confia.': ['The source site may block embedding with Content Security Policy (CSP) frame-ancestors or X-Frame-Options. This tool does not bypass those rules. Only embed pages you trust.', 'El sitio de origen puede bloquear la incrustación mediante Content Security Policy (CSP) frame-ancestors o X-Frame-Options. Esta herramienta no evita esas reglas. Incrusta solo páginas en las que confíes.'],
+    'Nenhum invólucro foi gerado ainda.': ['No wrapper generated yet.', 'Todavía no se ha generado ningún invólucro.'],
+    'HTML do invólucro': ['HTML wrapper', 'HTML del invólucro'],
+    'Gere um invólucro para ver o HTML aqui.': ['Generate a wrapper to see its HTML here.', 'Genera un invólucro para ver aquí su HTML.'],
+    'Copiar HTML': ['Copy HTML', 'Copiar HTML'],
+    'Baixar invólucro': ['Download wrapper', 'Descargar invólucro']
+  });
+  // The static page is authored in English. Keep reverse mappings so the picker can
+  // still translate those English source strings back into Portuguese or Spanish.
+  const englishSourceTranslations = new Map();
+  for (const [source, [english, spanish]] of Object.entries(dictionary)) {
+    if (english !== source && !englishSourceTranslations.has(english)) {
+      englishSourceTranslations.set(english, { portuguese: source, spanish });
+    }
+  }
   const toggle = document.querySelector('#language-toggle'), menu = document.querySelector('#language-menu');
   const originals = new WeakMap();
   // Cada abertura começa em inglês; a escolha manual permanece disponível durante a visita.
@@ -160,6 +210,10 @@
   try { if (localStorage.getItem('links-language')) { menu.hidden = true; toggle.setAttribute('aria-expanded', 'false'); } } catch (_) {}
   function translation(text) {
     const trimmed = text.trim(); const index = language === 'en-US' ? 0 : 1;
+    const fromEnglish = englishSourceTranslations.get(trimmed);
+    if (language !== 'en-US' && fromEnglish) {
+      return text.replace(trimmed, language === 'pt-BR' ? fromEnglish.portuguese : fromEnglish.spanish);
+    }
     if (language === 'pt-BR') return text;
     let result = dictionary[trimmed]?.[index];
     if (!result && trimmed.startsWith('Muito bem! ')) {

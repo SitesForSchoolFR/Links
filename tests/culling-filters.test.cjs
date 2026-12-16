@@ -26,6 +26,7 @@ test('filtros grandes e amazon filtram links e observador conta sem remover cart
   observers[0].callback([{target:card,isIntersecting:false}]);
   assert.equal(card.querySelector('details').open,true); assert.equal(card.querySelector('a'),first);
   filter('Mais de 1.000 links').click();
+  assert.equal(observers.length,1, 'filter renders reuse the existing IntersectionObserver');
   assert.equal(observers[0].disconnected,true);
   assert.deepEqual([...d.querySelectorAll('.card h3')].map(x=>x.textContent),['Grande']);
   filter('amazonaws.com').click();

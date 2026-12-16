@@ -7,7 +7,9 @@ const index = read('index.html');
 const control = index.slice(index.indexOf('<div class="language-control">'), index.indexOf('<section id="study"'));
 let site = index.slice(index.indexOf('<div class="shell" id="links-site"'), index.lastIndexOf('</body>'));
 if (!control || !site.startsWith('<div class="shell"')) throw new Error('Estrutura original não encontrada');
-site = site.replace('data-theme="minimal" hidden>', 'data-theme="minimal">');
+site = site.replace(/data-theme="minimal" hidden(?:="")?>/, 'data-theme="minimal">');
+// No HTML portátil, o link de download aponta para o próprio arquivo, então também funciona offline.
+site = site.replace('href="assets/codigo-catalogo.txt" download="links-for-me.html"', 'href="" download="links-for-me.html"');
 const logo = `data:image/svg+xml;base64,${fs.readFileSync(path.join(root,'assets/logo.svg')).toString('base64')}`;
 site = site.replaceAll('assets/logo.svg', logo);
 const css = ['assets/style.css','assets/study.css','assets/minimal.css'].map(read).join('\n');

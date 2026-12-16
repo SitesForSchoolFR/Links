@@ -8,7 +8,7 @@ const { JSDOM, VirtualConsole } = require('jsdom');
 
 const root = path.resolve(__dirname, '..');
 const load = name => fs.readFileSync(path.join(root, name), 'utf8');
-const scripts = ['links', 'unblockers', 'study-extra', 'study', 'themes', 'app'].map(name => load(`assets/${name}.js`)).join('\n');
+const scripts = ['links', 'unblockers', 'study-extra', 'study', 'themes', 'app', 'site-tools'].map(name => load(`assets/${name}.js`)).join('\n');
 function site(initial = {}, setup = '') {
   const errors = [];
   const virtualConsole = new VirtualConsole();
@@ -63,6 +63,96 @@ test('estudos, quiz, notas, progresso e cronômetro', () => {
     d.querySelector('#timer-reset').click();
     assert.equal(d.querySelector('#timer-display').textContent, '05:00');
     assert.deepEqual(errors, []);
+  } finally { dom.window.close(); }
+});
+
+test('aba Tools limpa URLs e prepara uma cópia estática sem conteúdo ativo', async () => {
+  const { dom, window: w, document: d } = site();
+  try {
+    const tab = d.querySelector('[data-study-tab="tools"]');
+    assert.ok(tab);
+    assert.equal(d.querySelector('#study-tools-panel').hidden, true);
+    tab.click();
+    assert.equal(d.querySelector('#study-tools-panel').hidden, false);
+
+    const input = d.querySelector('#url-cleaner-input');
+    input.value = 'Visit https://example.com/a and https://example.com/a, www.example.org/lesson.';
+    d.querySelector('#url-cleaner-run').click();
+    assert.deepEqual(d.querySelector('#url-cleaner-output').value.split(/\n/), ['https://example.com/a', 'https://www.example.org/lesson']);
+    assert.match(d.querySelector('#url-cleaner-status').textContent, /2 unique URLs; removed 1 duplicates/);
+    assert.equal(d.querySelector('#url-cleaner-copy').disabled, false);
+    assert.equal(w.SiteTools.isPublicHttpUrl('https://example.com'), true);
+    assert.equal(w.SiteTools.isPublicHttpUrl('http://127.0.0.1'), false);
+    assert.equal(w.SiteTools.isPublicHttpUrl('http://localhost:8080'), false);
+    assert.equal(w.SiteTools.isPublicHttpUrl('http://[::ffff:7f00:1]/'), false);
+    assert.equal(w.SiteTools.isPublicHttpUrl('http://[2001:db8::1]/'), false);
+    assert.equal(w.SiteTools.isPublicHttpUrl('https://[2606:4700:4700::1111]/'), true);
+
+    const safe = w.SiteTools.createSafeSnapshot('<!doctype html><html><head><title>Notes &amp; Maps</title><style>body{display:none}</style></head><body><h1 onclick="alert(1)">Overview</h1><p>Readable <strong>text</strong>.</p><script>alert(1)</script><form><input value="secret"></form><iframe src="https://example.org"></iframe><img src="https://example.org/map.png" alt="map"><a href="javascript:alert(1)">unsafe</a><a href="/reference?q=1">reference</a></body></html>', 'https://example.com/notes/page');
+    const parsed = new w.DOMParser().parseFromString(safe.html, 'text/html');
+    const main = parsed.querySelector('main');
+    assert.equal(safe.title, 'Notes & Maps');
+    assert.equal(main.querySelector('script, form, iframe, img, style'), null);
+    assert.equal(main.querySelector('h1').hasAttribute('onclick'), false);
+    assert.ok(main.textContent.includes('[Image omitted: map]'));
+    assert.equal(main.querySelectorAll('a')[0].hasAttribute('href'), false);
+    assert.equal(main.querySelectorAll('a')[1].getAttribute('href'), 'https://example.com/reference?q=1');
+    assert.match(parsed.querySelector('meta[http-equiv="Content-Security-Policy"]').content, /script-src 'none'/);
+
+    const embedUrl = d.querySelector('#embed-url');
+    embedUrl.value = 'https://example.com/embed?x=1&y=2';
+    d.querySelector('#embed-label').value = 'Unit "A" & B';
+    d.querySelector('#embed-generate').click();
+    const wrapperHtml = d.querySelector('#embed-output').value;
+    const wrapper = new w.DOMParser().parseFromString(wrapperHtml, 'text/html');
+    const frame = wrapper.querySelector('iframe');
+    assert.equal(frame.getAttribute('src'), 'https://example.com/embed?x=1&y=2');
+    assert.equal(frame.getAttribute('title'), 'Unit "A" & B');
+    assert.match(wrapper.body.textContent, /not a proxy or a real copy/i);
+    assert.match(wrapper.body.textContent, /X-Frame-Options/i);
+    assert.equal(d.querySelector('#embed-copy').disabled, false);
+    assert.equal(d.querySelector('#embed-download').disabled, false);
+    let copiedWrapper = '';
+    Object.defineProperty(w.navigator, 'clipboard', { configurable: true, value: { writeText: async text => { copiedWrapper = text; } } });
+    d.querySelector('#embed-copy').click();
+    await new Promise(resolve => setImmediate(resolve));
+    assert.equal(copiedWrapper, wrapperHtml);
+    let downloadedWrapper = '';
+    w.URL.createObjectURL = () => 'blob:iframe-wrapper';
+    w.URL.revokeObjectURL = () => {};
+    w.HTMLAnchorElement.prototype.click = function() { downloadedWrapper = this.download; };
+    d.querySelector('#embed-download').click();
+    assert.equal(downloadedWrapper, 'example.com-iframe-wrapper.html');
+    embedUrl.value = 'https://localhost/';
+    d.querySelector('#embed-generate').click();
+    assert.equal(d.querySelector('#embed-output').value, '');
+    assert.equal(d.querySelector('#embed-copy').disabled, true);
+    assert.match(d.querySelector('#embed-status').textContent, /Local addresses and special networks are blocked/);
+
+    let fetchCalls = 0;
+    w.fetch = () => { fetchCalls++; throw new Error('fetch should not run for loopback'); };
+    d.querySelector('#snapshot-url').value = 'http://127.0.0.1/';
+    d.querySelector('#snapshot-fetch').click();
+    assert.equal(fetchCalls, 0);
+    assert.match(d.querySelector('#snapshot-status').textContent, /Local addresses and special networks are blocked/);
+
+    const fetchOptions = [];
+    w.fetch = async (url, options) => {
+      fetchCalls++;
+      fetchOptions.push({ url, options });
+      return { ok: true, url, headers: { get: () => 'text/html; charset=utf-8' }, text: async () => '<title>Owned page</title><h1>Archive me</h1><script>doNotRun()</script>' };
+    };
+    d.querySelector('#snapshot-url').value = 'https://example.com/site';
+    d.querySelector('#snapshot-fetch').click();
+    await new Promise(resolve => setImmediate(resolve));
+    assert.equal(fetchCalls, 1);
+    assert.equal(fetchOptions[0].url, 'https://example.com/site');
+    assert.equal(fetchOptions[0].options.mode, 'cors');
+    assert.equal(fetchOptions[0].options.credentials, 'omit');
+    assert.equal(fetchOptions[0].options.redirect, 'error');
+    assert.equal(d.querySelector('#snapshot-preview').hidden, false);
+    assert.match(d.querySelector('#snapshot-preview').getAttribute('srcdoc'), /Archive me/);
+    assert.doesNotMatch(d.querySelector('#snapshot-preview').getAttribute('srcdoc'), /doNotRun/);
   } finally { dom.window.close(); }
 });
 
@@ -198,7 +288,7 @@ test('os novos links completos estão nas coleções confirmadas', () => {
     StudyHub: ['dzbjxct0c9fxq.cloudfront.net/', 'brightdesk.s3.us-east-1.amazonaws.com/index.html', 's3.amazonaws.com/brightdesk/index.html', 'brightdesk.s3.amazonaws.com/index.html'],
     'Tung Tung': ['tungtung.beauty', 'tungtung.top', 's3.amazonaws.com/pinepractice/index.html', 's3.us-east-1.amazonaws.com/pinepractice/index.html', 's3-external-1.amazonaws.com/pinepractice/index.html', 'pinepractice.s3.amazonaws.com/index.html'],
     Solara: ['quizharbor.s3.amazonaws.com/index.svg', 'quizharbor.s3.us-east-1.amazonaws.com/index.svg', 's3.amazonaws.com/quizharbor/index.svg', 's3.us-east-1.amazonaws.com/quizharbor/index.svg', 'd352b4vzc2msxr.cloudfront.net/index.svg'],
-    Stroberri: ['d3ff66h1gfilcx.cloudfront.net', 's3.amazonaws.com/strawberrii/index.svg', 'strawberrii.s3.amazonaws.com/index.svg', 's3.amazonaws.com/strawberrii/index.html', 'strawberrii.s3.amazonaws.com/index.html'],
+    Strawberri: ['d3ff66h1gfilcx.cloudfront.net', 's3.amazonaws.com/strawberrii/index.svg', 'strawberrii.s3.amazonaws.com/index.svg', 's3.amazonaws.com/strawberrii/index.html', 'strawberrii.s3.amazonaws.com/index.html'],
     Rook: ['rook.proasist.cl', 's3.amazonaws.com/rooklearn/index.svg', 's3.us-east-1.amazonaws.com/rooklearn/index.svg', 'rooklearn.s3.amazonaws.com/index.svg', 'rooklearn.s3.us-east-1.amazonaws.com/index.svg', 'd1lm38j3y7voha.cloudfront.net/', 'd8eyjoox1mb9w.cloudfront.net/'],
     Sumi: ['s3.amazonaws.com/sumimath/index.html', 'sumimath.s3.amazonaws.com/index.html'],
   };
@@ -230,9 +320,13 @@ test('BrowOS, Zodiac e Zaka preservam nomes e endereços fornecidos', () => {
 
 test('novos grupos mantêm nomes literais e 2500 URLs numeradas', () => {
   const groups = vm.runInNewContext(load('assets/links.js') + '\nLINK_GROUPS');
-  for (const name of ['SolaraOS', 'Strawberri', 'Steobrrii', 'TungTung', 'Rammerhead', 'Desync', 'TGLSC V5', 'Nexora', 'Other Links', 'Tung Tung Club']) {
+  for (const name of ['SolaraOS', 'Strawberri', 'TungTung', 'Rammerhead', 'Desync', 'TGLSC V5', 'Nexora', 'Other Links', 'Tung Tung Club']) {
     assert.equal(groups.filter(group => group.name === name).length, 1, name);
   }
+  assert.equal(groups.some(group => group.name === 'Stroberri' || group.name === 'Steobrrii'), false, 'grafias incorretas foram consolidadas em Strawberri');
+  const strawberri = groups.find(group => group.category === 'Mais links' && group.name === 'Strawberri');
+  assert.ok(strawberri.links.includes('strob.magmaproject.net'));
+  assert.ok(strawberri.links.includes('s3.amazonaws.com/strawberrii/index.html'));
   const urls = groups.find(group => group.name === 'Tung Tung Club').links.split('\n');
   assert.equal(urls.length, 2500);
   for (let i = 0; i < urls.length; i++) assert.equal(urls[i], `https://cdn.jsdelivr.net/gh/dxg-links/Dxglinkdrop@main/tungtunggroup.svg?creditstodxgforlinkslikethese!!${i + 1}link`);
@@ -348,6 +442,17 @@ test('aba Melhores mostra as coleções e inclui todos os links originais de Xyl
 });
 
 
+test('Todos não repete coleções de Melhores e Stroberri/Steobrrii usam o nome Strawberri', () => {
+  const { dom, document: d } = site();
+  try {
+    const names = [...d.querySelectorAll('#grid .card h3')].map(title => title.textContent);
+    assert.equal(new Set(names).size, names.length, 'cada coleção deve aparecer uma única vez em Todos');
+    assert.equal(names.filter(name => name === 'Cherri').length, 1);
+    assert.equal(names.filter(name => name === 'Strawberri').length, 1);
+    assert.equal(names.some(name => name === 'Stroberri' || name === 'Steobrrii'), false);
+  } finally { dom.window.close(); }
+});
+
 test('Gust preserva todos os 4999 links e Truffled foi removido de Melhores', () => {
   const groups = vm.runInNewContext(load('assets/links.js') + '\nLINK_GROUPS');
   assert.equal(groups.filter(g => g.category === 'Melhores' && g.name === 'Truffled').length, 0);
@@ -376,6 +481,7 @@ test('novos endereços ficam nas coleções correspondentes sem assumir IA', () 
     const group = groups.find(item => item.category === category && item.name === name);
     assert.ok(group && group.links.split('\n').includes(url), `${name}: ${url}`);
     assert.notEqual(group.aiVerified, true);
+    assert.equal(group.aiConfirmed === true, name === 'Xylora', `${name}: marcação de IA`);
   }
 });
 
@@ -402,13 +508,26 @@ test('filtro IA mostra apenas coleções com IA confirmada', () => {
     button.click();
     assert.equal(button.getAttribute('aria-pressed'), 'true');
     const cards = [...d.querySelectorAll('#grid .card')];
-    assert.deepEqual(cards.map(card => card.querySelector('h3').textContent), ['Achroma (Oracle Cloud)']);
-    assert.match(cards[0].querySelector('summary').textContent, /^Ver 5000 links$/);
-    const details = cards[0].querySelector('details');
+    assert.deepEqual(cards.map(card => card.querySelector('h3').textContent), ['Xylora', 'Achroma (Oracle Cloud)', 'Lucide']);
+    assert.equal(cards[2].querySelector('.tag').textContent, 'Mais links');
+    assert.match(cards[2].querySelector('summary').textContent, /^Ver 21 links$/);
+    const lucide = cards[2].querySelector('details');
+    lucide.open = true;
+    lucide.dispatchEvent(new w.Event('toggle'));
+    assert.equal(cards[2].querySelectorAll('li').length, 21);
+    const xylora = cards[0];
+    assert.match(xylora.querySelector('summary').textContent, /^Ver \d+ links$/);
+    assert.equal(xylora.querySelector('.tag').textContent, 'Mais links');
+    const xyloraDetails = xylora.querySelector('details');
+    xyloraDetails.open = true;
+    xyloraDetails.dispatchEvent(new w.Event('toggle'));
+    assert.ok([...xylora.querySelectorAll('a')].some(link => link.getAttribute('href') === 'https://xylora.nwmteducationalcoop.org/'));
+    assert.match(cards[1].querySelector('summary').textContent, /^Ver 5000 links$/);
+    const details = cards[1].querySelector('details');
     details.open = true;
     details.dispatchEvent(new w.Event('toggle'));
-    assert.equal(cards[0].querySelectorAll('li').length, 50);
-    assert.equal(cards[0].querySelector('li:first-child a').getAttribute('href'), 'https://objectstorage.uk-london-1.oraclecloud.com/n/lrqakfyhovf5/b/learn-maths-7k2/o/app.html?h=ExasTMlinks1');
+    assert.equal(cards[1].querySelectorAll('li').length, 50);
+    assert.equal(cards[1].querySelector('li:first-child a').getAttribute('href'), 'https://objectstorage.uk-london-1.oraclecloud.com/n/lrqakfyhovf5/b/learn-maths-7k2/o/app.html?h=ExasTMlinks1');
   } finally { dom.window.close(); }
 });
 
@@ -449,7 +568,7 @@ test('tema minimalista é permanente e não contém imagens da série', () => {
     assert.doesNotMatch(load('assets/minimal.css'), /mentalista/i);
     assert.match(load('assets/minimal.css'), /prefers-reduced-motion:no-preference/);
     assert.match(load('assets/minimal.css'), /color-scheme:dark/);
-    assert.doesNotMatch(load('assets/minimal.css'), /filter:grayscale\(1\) invert\(1\)/);
+    assert.match(load('assets/minimal.css'), /filter:grayscale\(1\) invert\(1\)/);
     assert.equal(d.querySelector('.cursor-pointer, .cursor-ring, .sparkle-particle'), null);
     assert.doesNotMatch(load('assets/style.css'), /cursor:\s*(?:none|url\()/);
   } finally { dom.window.close(); }

@@ -29,7 +29,44 @@ function linkIsAvailableForDisplay(value) {
     return !temporarilyUnavailable.has(`${host}${url.pathname}`);
   } catch (_) { return false; }
 }
-const groups = LINK_GROUPS.map(group => ({ ...group, urls: [...new Set(group.links.split('\n').map(x => x.trim()).filter(Boolean).map(x => /^https?:\/\//i.test(x) ? x : `https://${x}`).filter(linkIsAvailableForDisplay))] })).filter(group => group.urls.length);
+// Os destaques em Melhores reutilizam a coleção original; só a lista curta destacada muda no filtro.
+// Isso evita cartões duplicados em Todos e na exportação, sem perder os endereços selecionados.
+const groups = [];
+let featuredOrder = 0;
+for (const sourceGroup of LINK_GROUPS) {
+  const group = {
+    ...sourceGroup,
+    urls: [...new Set(sourceGroup.links.split('\n').map(value => value.trim()).filter(Boolean)
+      .map(value => /^https?:\/\//i.test(value) ? value : `https://${value}`).filter(linkIsAvailableForDisplay))]
+  };
+  if (!group.urls.length) continue;
+  if (group.category === 'Melhores') {
+    group.featured = true;
+    group.featuredOrder = featuredOrder++;
+    group.featuredUrls = group.urls;
+    const original = groups.find(item => item.category !== 'Melhores' && item.name === group.name);
+    if (original) {
+      original.featured = true;
+      original.featuredOrder = group.featuredOrder;
+      original.featuredUrls = [...new Set([...(original.featuredUrls || []), ...group.urls])];
+      original.urls = [...new Set([...original.urls, ...group.urls])];
+      if (group.recent === true) original.recent = true;
+      if (group.aiConfirmed === true) original.aiConfirmed = true;
+      if (group.aiVerified === true) original.aiVerified = true;
+      continue;
+    }
+  }
+  groups.push(group);
+}
+// Cache each collection's lowercase search strings once instead of rebuilding and
+// locale-lowercasing tens of thousands of URLs on every keystroke.
+for (const group of groups) {
+  const searchPrefix = `${group.name} ${group.category} `;
+  group.searchTerms = new Map();
+  for (const url of group.urls) {
+    group.searchTerms.set(url, `${searchPrefix}${url}`.toLocaleLowerCase('pt-BR'));
+  }
+}
 let category = 'Todos';
 const favoritesKey = 'links-for-me-favorites-v1';
 let favorites = new Set();
@@ -37,7 +74,9 @@ try { const saved = JSON.parse(localStorage.getItem(favoritesKey) || '[]'); if (
 const priorityCategories = ['Todos', 'Novos', 'Jogos', 'Unblocker', 'Estudos', 'OS'];
 // Primeiro as categorias principais, depois filtros gerais e demais categorias, sem repetição.
 const fixedCategories = [...priorityCategories, 'Favoritos', 'IA', 'Mais de 1.000 links', 'amazonaws.com'];
-const otherCategories = [...new Set(groups.map(g => g.category))]
+const availableCategories = groups.map(group => group.category);
+if (groups.some(group => group.featured)) availableCategories.push('Melhores');
+const otherCategories = [...new Set(availableCategories)]
   .filter(name => !fixedCategories.includes(name) && name !== 'Antigos')
   .sort((a, b) => a.localeCompare(b, 'pt-BR'));
 const categories = [...fixedCategories, ...otherCategories, 'Antigos'];
@@ -56,7 +95,16 @@ document.querySelector('#total').textContent = `♡ ${groups.reduce((n,g) => n +
 function httpsLinks(text) {
   return text.split('\n').map(value => {
     const url = value.trim();
-    return url ? `https://${url.replace(/^https?:\/\//i, '')}` : '';
+    if (!url) return '';
+    const address = url.replace(/^https?:\/\//i, '');
+    const host = address.split(/[/?#]/, 1)[0].toLowerCase();
+    // Keep the explicitly supplied HTTP/HTTPS YouTube mirror variants distinct.
+    if (host === 'yt.chocolatemoo53.com') return /^https?:\/\//i.test(url) ? url : `https://${address}`;
+    // Don't rewrite network-specific endpoints: Tor/I2P services may be HTTP-only.
+    if (host.endsWith('.onion') || host.endsWith('.i2p') || host.endsWith('.ygg') || host === 'inv-ygg.nadeko.net') {
+      return /^https?:\/\//i.test(url) ? url : `${host.endsWith('.ygg') ? 'https' : 'http'}://${address}`;
+    }
+    return `https://${address}`;
   }).join('\n');
 }
 async function copyLinks(text, successMessage, status) {
@@ -115,42 +163,63 @@ cullingCounter.className = 'results culling-counter';
 cullingCounter.setAttribute('aria-live', 'off');
 document.querySelector('#results').after(cullingCounter);
 let cullingObserver = null;
+let cullingTargets = new Set();
+let nearbyCards = new Set();
+let observedCardCount = 0;
+function updateCullingCounter() {
+  cullingCounter.textContent = `Coleções na viewport + margem de ${overscanPixels}px: ${nearbyCards.size} / ${observedCardCount} no DOM`;
+}
 function observeCards() {
-  if (cullingObserver) cullingObserver.disconnect();
   const cards = [...grid.querySelectorAll('.card')];
-  if (!('IntersectionObserver' in window)) {
+  if (typeof window.IntersectionObserver !== 'function') {
     cullingCounter.textContent = `Coleções no DOM: ${cards.length} (observação da viewport indisponível)`;
     return;
   }
-  const nearby = new Set();
-  const update = () => { cullingCounter.textContent = `Coleções na viewport + margem de ${overscanPixels}px: ${nearby.size} / ${cards.length} no DOM`; };
-  const observer = new window.IntersectionObserver(entries => {
-    if (observer !== cullingObserver) return;
-    for (const entry of entries) {
-      if (entry.isIntersecting) nearby.add(entry.target); else nearby.delete(entry.target);
-    }
-    update();
-  }, { rootMargin: `${overscanPixels}px 0px` });
-  cullingObserver = observer;
-  update();
-  cards.forEach(card => observer.observe(card));
+  if (!cullingObserver) {
+    cullingObserver = new window.IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!cullingTargets.has(entry.target)) continue;
+        if (entry.isIntersecting) nearbyCards.add(entry.target); else nearbyCards.delete(entry.target);
+      }
+      updateCullingCounter();
+    }, { rootMargin: `${overscanPixels}px 0px` });
+  }
+  cullingObserver.disconnect();
+  cullingTargets = new Set(cards);
+  nearbyCards.clear();
+  observedCardCount = cards.length;
+  updateCullingCounter();
+  for (const card of cards) cullingObserver.observe(card);
 }
+let queuedSearchFrame = 0;
 function render() {
+  if (queuedSearchFrame) {
+    window.cancelAnimationFrame?.(queuedSearchFrame);
+    queuedSearchFrame = 0;
+  }
   const query = search.value.trim().toLocaleLowerCase('pt-BR');
   const openGroups = new Set([...grid.querySelectorAll('.card')].filter(card => card.querySelector('details').open).map(card => card.dataset.group));
   grid.replaceChildren();
   matchedCollections = [];
   if (searchExportStatus) searchExportStatus.textContent = '';
   let count = 0;
-  for (const group of groups) {
+  const renderGroups = category === 'Melhores'
+    ? groups.filter(group => group.featured).sort((a, b) => a.featuredOrder - b.featuredOrder)
+    : groups;
+  for (const group of renderGroups) {
     if (category === 'Novos' && group.recent !== true) continue;
     if (category === 'Mais de 1.000 links' && group.urls.length <= 1000) continue;
     if (category === 'OS' && !OS_COLLECTIONS.has(`${group.category}|${group.name}`)) continue;
     if (category === 'IA' && group.aiVerified !== true && group.aiConfirmed !== true) continue;
     if (category === 'Unblocker' && !UNBLOCKER_COLLECTIONS.has(`${group.category}|${group.name}`)) continue;
-    if (category !== 'Todos' && category !== 'Favoritos' && category !== 'Novos' && category !== 'IA' && category !== 'OS' && category !== 'Unblocker' && category !== 'Antigos' && category !== 'Mais de 1.000 links' && category !== 'amazonaws.com' && group.category !== category) continue;
-    const eligible = category === 'Antigos' ? group.urls.filter(url => isOldLink(url)) : category === 'amazonaws.com' ? group.urls.filter(url => url.toLowerCase().includes('amazonaws.com')) : group.urls;
-    const matching = eligible.filter(url => (category !== 'Favoritos' || favorites.has(url)) && (!query || `${group.name} ${group.category} ${url}`.toLocaleLowerCase('pt-BR').includes(query)));
+    if (category !== 'Todos' && category !== 'Favoritos' && category !== 'Novos' && category !== 'IA' && category !== 'OS' && category !== 'Unblocker' && category !== 'Antigos' && category !== 'Mais de 1.000 links' && category !== 'amazonaws.com' && category !== 'Melhores' && group.category !== category) continue;
+    const sourceUrls = category === 'Melhores' && group.featuredUrls ? group.featuredUrls : group.urls;
+    let eligible = sourceUrls;
+    if (category === 'Antigos') eligible = group.oldUrls || (group.oldUrls = sourceUrls.filter(url => isOldLink(url)));
+    else if (category === 'amazonaws.com') eligible = group.amazonUrls || (group.amazonUrls = sourceUrls.filter(url => url.toLowerCase().includes('amazonaws.com')));
+    const matching = !query && category !== 'Favoritos'
+      ? eligible
+      : eligible.filter(url => (category !== 'Favoritos' || favorites.has(url)) && (!query || group.searchTerms.get(url).includes(query)));
     if (!matching.length) continue;
     matchedCollections.push({name: group.name, urls: matching});
     count++;
@@ -158,7 +227,7 @@ function render() {
     const head = document.createElement('div'); head.className = 'card-head';
     const icon = document.createElement('span'); icon.className = 'card-icon'; icon.textContent = icons[group.category] || '✦';
     const info = document.createElement('div');
-    const tag = document.createElement('span'); tag.className = 'tag'; tag.textContent = group.category;
+    const tag = document.createElement('span'); tag.className = 'tag'; tag.textContent = category === 'Melhores' ? 'Melhores' : group.category;
     const title = document.createElement('h3'); title.textContent = group.name;
     info.append(tag, title); head.append(icon, info);
     const details = document.createElement('details'); details.open = openGroups.has(card.dataset.group);
@@ -225,21 +294,22 @@ function render() {
       copy.textContent = 'Copiar'; copy.setAttribute('aria-label', `Copiar link: ${url}`);
       copy.addEventListener('click', () => copyLinks(url, 'Link copiado.', copyStatus));
       const htmlDownload = document.createElement('button'); htmlDownload.type = 'button'; htmlDownload.className = 'download-html';
-      htmlDownload.textContent = 'HTML'; htmlDownload.setAttribute('aria-label', `Baixar HTML de ${url}`);
+      htmlDownload.textContent = 'Baixar HTML'; htmlDownload.setAttribute('aria-label', `Baixar HTML de ${url}`);
       htmlDownload.addEventListener('click', async () => {
         htmlDownload.disabled = true; copyStatus.textContent = 'Tentando baixar o HTML…';
         try {
           const response = await fetch(url, { mode: 'cors', credentials: 'omit' });
           if (!response.ok) throw new Error('HTTP');
           const type = response.headers.get('content-type') || '';
-          if (!/^(text\/html|application\/xhtml\+xml)(?:\s*;|\s*$)/i.test(type)) throw new Error('Não é HTML');
+          if (type && !/^(text\/html|application\/xhtml\+xml)(?:\s*;|\s*$)/i.test(type)) throw new Error('Não é HTML');
           const source = await response.text();
+          if (!/^\s*(?:<!doctype\s+html\b|<html\b)/i.test(source)) throw new Error('Não é HTML');
           const objectUrl = URL.createObjectURL(new Blob([source], { type: 'text/html;charset=utf-8' }));
           const anchor = document.createElement('a'); anchor.href = objectUrl;
           anchor.download = `${new URL(url).hostname.replace(/[^a-zA-Z0-9.-]/g, '-') || 'pagina'}.html`;
           document.body.append(anchor); anchor.click(); anchor.remove(); setTimeout(() => URL.revokeObjectURL(objectUrl), 1000);
-          copyStatus.textContent = 'HTML baixado. Arquivos externos podem não estar incluídos.';
-        } catch (_) { copyStatus.textContent = 'Não foi possível baixar: o site pode bloquear CORS, não oferecer HTML ou estar indisponível.'; }
+          copyStatus.textContent = 'Download do HTML iniciado. Confira a pasta de downloads; arquivos externos podem não estar incluídos.';
+        } catch (_) { copyStatus.textContent = 'O navegador não conseguiu baixar automaticamente (CORS, indisponibilidade ou resposta sem HTML). Abra o link acima e use a opção Salvar página do navegador.'; }
         finally { htmlDownload.disabled = false; }
       });
       li.append(link, copy, htmlDownload, favorite); fragment.append(li);
@@ -265,7 +335,13 @@ function render() {
   observeCards();
   updateSearchActions();
 }
-search.addEventListener('input', render); render();
+search.addEventListener('input', event => {
+  // Coalesce trusted keystrokes to at most one expensive list render per frame.
+  if (!event.isTrusted || typeof window.requestAnimationFrame !== 'function') { render(); return; }
+  if (queuedSearchFrame) return;
+  queuedSearchFrame = window.requestAnimationFrame(() => { queuedSearchFrame = 0; render(); });
+});
+render();
 
 // O som é opt-in e só é criado depois da interação do visitante.
 const soundButton = document.querySelector('#sound');
