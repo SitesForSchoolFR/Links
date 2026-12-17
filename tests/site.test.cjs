@@ -743,7 +743,7 @@ test('abas prioritárias e Antigos por endereço confirmado', async () => {
   const { dom, window: w, document: d } = site({}, "OLD_LINKS.add('https://readinghelpsyouthink.ignorelist.com/');");
   try {
     const buttons = [...d.querySelectorAll('#filters button')];
-    assert.deepEqual(buttons.slice(0, 6).map(b => b.dataset.category), ['Todos', 'Novos', 'Jogos', 'Unblocker', 'Estudos', 'OS']);
+    assert.deepEqual(buttons.slice(0, 7).map(b => b.dataset.category), ['Todos', 'Novos', 'Jogos', 'Roblox', 'Unblocker', 'Estudos', 'OS']);
     assert.equal(buttons.at(-1).dataset.category, 'Antigos');
     buttons.find(b => b.dataset.category === 'Unblocker').click();
     assert.ok([...d.querySelectorAll('#grid h3')].some(h => h.textContent === 'Petezah'));

@@ -5957,3 +5957,11 @@ http://nerdvpneaggggfdiurknszkbmhvjndks5z5k3g5yp4nhphflh3n3boad.onion/`]
     }
   }
 }
+
+// FIGUREBLOX entry for the Roblox tab.
+LINK_GROUPS.push({
+  category: 'Roblox',
+  name: 'Figureblox',
+  recent: true,
+  links: 'https://engine.fage-softwares.workers.dev/'
+});
